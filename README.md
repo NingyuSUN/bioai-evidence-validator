@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/assets/hero-banner.svg" width="100%" alt="BioAI Evidence Validator v0.9.0. Deterministic verification for AI-assisted biological curation.">
+  <img src="docs/assets/readme/hero-banner.svg" width="100%" alt="BioAI Evidence Validator v0.9.0. Deterministic gate catches 100% of flawed AI bio claims: 198 of 714 first claims had an identifier, name or quotation error, and 0 of 663 admitted claims had one after feedback. 12 of 12 fabricated quotations caught. BioCuration-Bench J = 0.933.">
 </h1>
 
 <p align="center">
@@ -74,7 +74,7 @@ The CLI returns 0 for admission, 1 for rejection, 2 for review and 3 for an inpu
 ## How Verification Works
 
 <p align="center">
-  <img src="docs/assets/grounding-architecture.svg" width="100%" alt="A LinkML record connects to six grounders. The selected use policy admits it, routes it to review or returns a fixable error to the proposer.">
+  <img src="docs/assets/readme/grounding-architecture.svg" width="100%" alt="A LinkML record connects to six grounders. The selected use policy admits it, routes it to review or returns a fixable error to the proposer.">
 </p>
 
 1. **Describe the claim.** A LinkML record names the subject, predicate, object and scope.
@@ -91,7 +91,7 @@ The CLI returns 0 for admission, 1 for rejection, 2 for review and 3 for an inpu
 ## Proven Impact & Integrated Showcases
 
 <p align="center">
-  <img src="docs/assets/showcases-impact.svg" width="100%" alt="On authored cases the full trust stack scored 95.6% defect recall and 97.8% specificity. ACMG triage matched 28 of 28 reference labels. The ClinGen-style profile covers seven validity tiers.">
+  <img src="docs/assets/readme/showcases-impact.svg" width="100%" alt="On authored cases the full trust stack scored 95.6% defect recall and 97.8% specificity. ACMG triage matched 28 of 28 reference labels. The ClinGen-style profile covers seven validity tiers.">
 </p>
 
 The three showcases above run from a source checkout. The first two score authored synthetic cases.

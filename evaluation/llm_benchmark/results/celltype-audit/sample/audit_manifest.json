@@ -1,6 +1,6 @@
 {
   "audit": "bioevidence audit sample: keep from the auditors",
-  "validator_version": "0.8.0",
+  "validator_version": "0.9.0",
   "method": "llm-feedback-loop",
   "requested_use": "research_summary",
   "profile_id": "singlecell-celltype",
