@@ -15,7 +15,14 @@ from mkdocs.structure.files import File
 REPO = Path(__file__).resolve().parents[1]
 BLOB = "https://github.com/NingyuSUN/bioai-evidence-validator/blob/main/"
 RAW = "https://raw.githubusercontent.com/NingyuSUN/bioai-evidence-validator/main/"
-EXTRA_PAGES = {  # repository path -> site path
+EXTRA_FILES = {  # repository path -> site path
+    "evaluation/biocuration_bench/README.md": "benchmarks/biocuration-bench.md",
+    "evaluation/biocuration_bench/docs/BENCHMARK_SPEC.md": "benchmarks/biocuration-bench-spec.md",
+    "evaluation/biocuration_bench/docs/leaderboard/index.html": "leaderboard/index.html",
+    "evaluation/biocuration_bench/figures/track_comparison.svg": "assets/biocuration-bench-track-comparison.svg",
+    "evaluation/biocuration_bench/results/baseline_leaderboard.json": "leaderboard/baseline_leaderboard.json",
+    "examples/acmg_triage/README.md": "benchmarks/acmg-triage.md",
+    "examples/acmg_triage/docs/ACMG_RULES.md": "benchmarks/acmg-rules.md",
     "examples/clinvar_germline/README.md": "benchmarks/clinvar.md",
     "examples/vbo_canine/README.md": "benchmarks/vbo-canine.md",
     "examples/civic_literature/README.md": "benchmarks/civic-literature.md",
@@ -33,22 +40,22 @@ LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)\s]+)((?:\s+\"[^\"]*\")?)\)")
 
 
 def on_files(files, config):
-    for source, dest in EXTRA_PAGES.items():
+    for source, dest in EXTRA_FILES.items():
         files.append(File.generated(config, dest, abs_src_path=str(REPO / source)))
     return files
 
 
 def _repo_path(src_uri: str) -> str:
     """Where a site page really lives in the repository."""
-    for source, dest in EXTRA_PAGES.items():
+    for source, dest in EXTRA_FILES.items():
         if dest == src_uri:
             return source
     return f"docs/{src_uri}"
 
 
 def _site_path(repo_path: str) -> str | None:
-    if repo_path in EXTRA_PAGES:
-        return EXTRA_PAGES[repo_path]
+    if repo_path in EXTRA_FILES:
+        return EXTRA_FILES[repo_path]
     if repo_path.startswith("docs/") and repo_path.endswith(".md"):
         return repo_path.removeprefix("docs/")
     return None

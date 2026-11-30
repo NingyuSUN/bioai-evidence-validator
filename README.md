@@ -17,6 +17,7 @@
 <p align="center">
   <a href="#quickstart">Quickstart</a> ·
   <a href="#results-at-a-glance">Results</a> ·
+  <a href="#offline-showcases">Offline showcases</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#real-data-cases">Cases</a> ·
   <a href="#works-with-evidport">EvidPort</a> ·
@@ -34,14 +35,23 @@ Their output looks right, and it often is not. Some typical errors:
 
 Bioevidence checks every AI-produced record against pinned sources and reference releases, and decides,
 for each intended use, whether it is **admitted**, needs **review**, or is **rejected**. Errors the model
-can fix go back to it with the exact correction; findings that need judgment go to a person. Every claim
-below is measured on real data with six models from Anthropic, OpenAI and Google.
+can fix go back to it with the exact correction; findings that need judgment go to a person. The
+real-data experiments include six models from Anthropic, OpenAI and Google.
 
 ![AI validation results: in single-cell annotation of held-out clusters, the feedback loop raises answers compatible with the authors' term from 176 to 205 of 276 while sending 21 to a person; across four experiments, models alone produced invalid identifiers or citations in 10–76% of answers, and bioevidence admitted none](https://raw.githubusercontent.com/NingyuSUN/bioai-evidence-validator/main/docs/assets/ai_validation_results.svg)
 
 **Review the project:** [methods, measured results, contributions and reproducibility](docs/PROJECT_EVIDENCE.md).
 This project compares model-only output, a validation gate and a feedback loop,
 including a failed external test. Independent human evaluation remains open.
+
+## Offline showcases
+
+| Showcase | Result on authored synthetic cases |
+|---|---|
+| [BioCuration-Bench](evaluation/biocuration_bench/README.md) tests quote provenance, semantic support and curation policy on 90 SHA-256-sealed items. | `full_trust_stack` held 43 of 45 defects and admitted 44 of 45 clean controls. Across the three tracks, Youden’s J was **0.933**, recall **95.6%**, specificity **97.8%** and hallucination leakage **4.8%**, compared with **100%** leakage for `naive_accept`. [Static leaderboard](https://ningyusun.github.io/bioai-evidence-validator/leaderboard/) |
+| [ACMG/AMP Evidence-Grounded Clinical Variant Triage](examples/acmg_triage/README.md) applies 15 rules, reports Richards classifications and Tavtigian-derived Bayesian points, and exports a clinician-readable evidence card. | Across 28 vignettes, five-class agreement with the authored labels rose from **22/28 to 28/28**. EvidPort quote checks, BEV027 semantic review and study eligibility checks quarantined seven invalid claims. False pathogenic or likely pathogenic calls fell from **6/6 to 0/6** on the adversarial cases. |
+
+Both run from this checkout. The triage benchmark measures replay of synthetic cases for research and education.
 
 ## Quickstart
 
@@ -159,8 +169,8 @@ flowchart LR
   - Conflicts and policy decisions go to a person unchanged.
   - Verified evidence cannot be withdrawn in a revision, so an agent cannot drop the evidence against
     its own answer.
-- **Audit:** every report records the input, schema and profile hashes and versions. There are 26
-  documented rule codes, each with a fixed severity.
+- **Audit:** every report records the input, schema and profile hashes and versions. The
+  [engineering contract](docs/ENGINEERING.md) lists each rule code and its severity, including BEV027 for semantic review.
 
 ## End to end: LLM → tool calling → structured output → evaluation → failure handling
 
@@ -294,11 +304,15 @@ keep actual machine configuration out of Git.
 
 ## Reproduce every number
 
+The [BioCuration-Bench instructions](evaluation/biocuration_bench/README.md#reproduce-locally)
+rebuild its leaderboard. The [ACMG/AMP example](examples/acmg_triage/README.md#run-the-example)
+replays the triage benchmark and exports a case report.
+
 ```bash
 uv run --frozen --with matplotlib==3.11.2 python tools/reproduce.py
 ```
 
-One command regenerates every committed benchmark table, summary and figure, offline, in about three minutes,
+This command regenerates the real-data benchmark tables, summaries and figures offline in about three minutes,
 and compares each with the repository byte for byte (text files with line endings normalised). It runs 22 steps,
 also run in CI on every change:
 - the three real-data cases;

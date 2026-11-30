@@ -36,6 +36,22 @@ What the benchmarks already show:
   snapshots and admits none of the 80 trust-boundary forgeries in the two benchmarks, without
   changing any real-source decision.
 
+## Offline evaluations with authored labels
+
+- [BioCuration-Bench](../evaluation/biocuration_bench/README.md) measures quote provenance,
+  semantic fidelity and curation policy on 90 SHA-256-sealed items. Averaged across tracks,
+  `full_trust_stack` achieved Youden’s J **0.933**, defect recall **95.6%** and clean specificity
+  **97.8%**. Hallucination leakage was **4.8%**, compared with **100%** for `naive_accept`.
+  Two text-layer substitutions passed the full stack. [Leaderboard](../evaluation/biocuration_bench/docs/leaderboard/index.html)
+- [ACMG/AMP Evidence-Grounded Clinical Variant Triage](../examples/acmg_triage/README.md)
+  tests how a disputed claim changes a variant’s Bayesian point total. On 28 authored cases,
+  EvidPort quote checks, BEV027 semantic review and study eligibility checks raised five-class
+  agreement from **22/28 to 28/28**. False pathogenic or likely pathogenic calls on the six
+  adversarial cases fell from **6/6 to 0/6**. Each evidence card records which claims contributed points.
+
+Both evaluations measure behavior on fixed synthetic inputs. Estimating clinical accuracy or
+error rates on naturally occurring claims still requires independent expert labels.
+
 ## The chain
 
 ```text
@@ -102,7 +118,8 @@ source → structured extraction → provenance → deterministic validation
 
 - No claim of regulatory or clinical validity. Admission means a record meets a profile, not
   that a claim is true.
-- Not a variant classifier and not a replacement for expert curation of high-consequence decisions.
+- The core validator assesses evidence for an intended use. The ACMG/AMP example demonstrates
+  point-based classification on synthetic cases for research and education.
 - No training of new models. Models are used and evaluated as they are, pinned by version and
   date.
 

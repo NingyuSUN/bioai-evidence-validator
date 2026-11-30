@@ -1,0 +1,12 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "gold.jsonl": "5ee81debe54580982dc84e25b397d7cdfbd409cdd3f6d1cf9cc967f4f686d211",
+    "inputs/policy.jsonl": "c41248f6ecb1797e081ec929ab0acd270ebaf4d8bfcd35f0ace423b82f27177b",
+    "inputs/provenance.jsonl": "7d14ed52e464550e463497f3e7d73dfde820ceb38dd013802ef646065c5e4e06",
+    "inputs/semantic.jsonl": "67235344e6249c47fcce95afba3c40cfe582046b42d1dc9c53e7b335835a0ba5",
+    "profiles/clingen.yaml": "cffe710fd98497fa492cddf93da3d70354ff261471ac925685cf0c812f492403",
+    "profiles/clinvar.yaml": "c53be41ea3e726c2793f945ef73eec9eca2682308d8b2c439195675a4da329d4"
+  },
+  "release": "1.0.0"
+}

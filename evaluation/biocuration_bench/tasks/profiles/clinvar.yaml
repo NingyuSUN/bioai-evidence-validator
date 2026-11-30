@@ -1,0 +1,13 @@
+id: clinvar-germline-benchmark
+version: "1.0"
+description: A reviewed synthetic germline variant classification for a specified condition.
+predicates: [pathogenic, likely_pathogenic, uncertain_significance, likely_benign, benign]
+subject_types: [sequence_variant]
+object_types: [disease]
+uses:
+  curated_catalog:
+    required_evidence_types: [classification_record, publication_result]
+    verified_evidence_types: [classification_record, publication_result]
+    require_human_acceptance: true
+    allow_llm_only: false
+    allow_string_match_only: false

@@ -1,5 +1,31 @@
 # BioAI Evidence Validator — project index
 
+## Integrated offline showcases — 2026-11-30
+
+The `feat/consolidate-bench-and-acmg` worktree adds two MIT-licensed showcases to the
+validator checkout at `7ad6a2a`. Both use the local BEV027 implementation and the
+span-aware quote checks in EvidPort `cbeaddb813cdfc55723c31fdf3f25629d3e84827`.
+
+| Source snapshot | Measured result |
+|---|---|
+| [BioCuration-Bench v1.0.0](evaluation/biocuration_bench/README.md), imported from `78d5ea9`. The [manifest](evaluation/biocuration_bench/tasks/manifest.sha256.json) seals 90 items across provenance, semantic fidelity and curation policy. | `full_trust_stack` achieved macro Youden’s J **0.933**, recall **95.6%**, specificity **97.8%** and hallucination leakage **4.8%**, compared with **100%** for `naive_accept`. [Reference scores](evaluation/biocuration_bench/results/baseline_leaderboard.json) |
+| [ACMG/AMP Evidence-Grounded Clinical Variant Triage v0.1.0](examples/acmg_triage/README.md), imported from `0b5344f`. The engine applies 15 criterion codes and exports a Markdown evidence card and JSON audit. | On 28 synthetic cases, five-class agreement rose from **22/28 to 28/28**. EvidPort, BEV027 and study eligibility checks quarantined seven invalid claims. False pathogenic or likely pathogenic calls on the six adversarial cases fell from **6/6 to 0/6**. [Cases and authored labels](examples/acmg_triage/src/acmg_triage/data/benchmark.yaml) |
+
+The leaderboard, figures and scores reproduced byte for byte. The strict MkDocs build
+serves the [static leaderboard](evaluation/biocuration_bench/docs/leaderboard/index.html)
+at `leaderboard/`. The wheel and source archive contain the core package, schema, profiles
+and packaging metadata. Both showcases run from source. Their measurements describe
+authored synthetic cases. Clinical accuracy remains unmeasured.
+
+Local verification on Python 3.12.14 passed 778 core tests, 29 BioCuration-Bench tests
+and 155 ACMG tests, with zero failures or skips. The core run exercised the real MCP
+stdio round trip. The golden contract fixture retained its original SHA-256. Ruff, mypy,
+the public-tree and distribution scans, and the installed-wheel CLI checks passed.
+
+The existing CI matrix exercises the core against its published EvidPort pin. The showcase
+commands in the two READMEs use the newer local revision above. At verification time, the
+latest advertised EvidPort main was `ca2235e`, the parent of that revision.
+
 ## Semantic support and gene–disease validity — 2026-11-30
 
 The `feat/semantic-and-clingen` worktree contains the Unreleased implementations for

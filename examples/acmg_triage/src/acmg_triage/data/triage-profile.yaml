@@ -1,0 +1,13 @@
+id: acmg-literature-triage
+version: "1.0"
+description: Research admission of an allele-specific study result from a frozen passage.
+predicates: []
+subject_types: [sequence_variant]
+object_types: [study_outcome]
+uses:
+  research_summary:
+    required_evidence_types: [study_result]
+    verified_evidence_types: [study_result]
+    require_human_acceptance: false
+    allow_llm_only: true
+    allow_string_match_only: false

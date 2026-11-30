@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software and the relevant ACMG/ClinGen recommendations."
+title: "acmg-evidence-triage — An Evidence-Grounded ACMG/AMP Clinical Variant Triage Engine"
+type: software
+version: "0.1.0"
+authors:
+  - name: "acmg-evidence-triage contributors"
+license: MIT
+keywords:
+  - germline genomics
+  - evidence provenance
+  - variant interpretation

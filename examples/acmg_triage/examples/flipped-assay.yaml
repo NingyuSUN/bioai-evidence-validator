@@ -1,0 +1,35 @@
+id: SYN-08
+variant:
+  locus: chr7:107660056:G>A
+  assembly: GRCh38
+  gene: SLC26A4
+  transcript: NM_000441.2
+  hgvs_c: c.700G>A
+  consequence: missense
+  hgvs_p: p.(Val234Met)
+  gnomad_release: synthetic gnomAD-v4-like
+  adequate_population_coverage: true
+  gnomad:
+    afr:
+      af: 0
+      allele_number: 100000
+    nfe:
+      af: 0
+      allele_number: 120000
+  scores:
+    revel: 0.67
+disease:
+  name: Pendred syndrome
+  inheritance: AR
+  lof_mechanism: true
+literature:
+- id: claim:SYN-08-1
+  criterion: PS3
+  proposed_strength: strong
+  source_id: fixture:SYN-08-1
+  source_accessed_at: '2026-01-01T00:00:00Z'
+  source_sha256: 7264fc9fde4f81bebf4dc3691ef966a257b6158a15b10819d5062dfa6c36ecd9
+  scope: condition:the calibrated assay
+  predicate: decreased
+  outcome: anion transport
+  quote: In the calibrated assay, SLC26A4 chr7:107660056:G>A increased anion transport.

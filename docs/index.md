@@ -11,8 +11,8 @@ Their output looks right, and it often is not. Some typical errors:
 
 Bioevidence checks every AI-produced record against pinned sources and reference releases, and decides,
 for each intended use, whether it is **admitted**, needs **review**, or is **rejected**. Errors the model
-can fix go back to it with the exact correction; findings that need judgment go to a person. Every claim
-below is measured on real data with six models from Anthropic, OpenAI and Google.
+can fix go back to it with the exact correction; findings that need judgment go to a person. The
+real-data experiments include six models from Anthropic, OpenAI and Google.
 
 ![AI validation results: in single-cell annotation of held-out clusters, the feedback loop raises answers compatible with the authors' term from 176 to 205 of 276 while sending 21 to a person; across four experiments, models alone produced invalid identifiers or citations in 10–76% of answers, and bioevidence admitted none](assets/ai_validation_results.svg)
 
@@ -23,6 +23,11 @@ pip install bioai-evidence-validator
 From version 0.8.0 the package includes the grounders and the feedback loop described below.
 Try it without installing anything:
 [quickstart notebook on Colab](https://colab.research.google.com/github/NingyuSUN/bioai-evidence-validator/blob/main/examples/quickstart.ipynb).
+
+Explore two offline evaluations with authored labels. Four agents score the same 90 sealed items in
+[BioCuration-Bench](../evaluation/biocuration_bench/README.md). The
+[ACMG/AMP triage example](../examples/acmg_triage/README.md) follows a disputed assay quote through
+semantic review to its effect on a variant’s point total and evidence card.
 
 ## Results at a glance
 

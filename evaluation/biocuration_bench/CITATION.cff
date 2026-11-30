@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the benchmark release used in your evaluation."
+title: "biocuration-bench: An Open, Contamination-Resistant Evaluation Harness and Static Leaderboard for Trustworthy Biological Curation Agents"
+type: software
+authors:
+  - name: biocuration-bench contributors
+version: 1.0.0
+date-released: 2026-11-30
+license: MIT
+keywords: [biocuration, provenance, benchmarking, calibration, AI4Science]

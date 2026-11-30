@@ -14,6 +14,13 @@ htmlcov/
 
 # Machine-owned evidence and MCP configuration
 data/
+# Public, authored inputs for the offline ACMG example.
+!/examples/acmg_triage/src/acmg_triage/data/
+/examples/acmg_triage/src/acmg_triage/data/*
+!/examples/acmg_triage/src/acmg_triage/data/benchmark.yaml
+!/examples/acmg_triage/src/acmg_triage/data/passages.yaml
+!/examples/acmg_triage/src/acmg_triage/data/triage-profile.yaml
+/evaluation/biocuration_bench/.cache/
 .mcp.json
 local-mcp.json
 .env

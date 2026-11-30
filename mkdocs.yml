@@ -46,6 +46,10 @@ nav:
       - Semantic support: SEMANTIC_SUPPORT.md
       - Community profiles: community-profiles.md
   - Benchmarks:
+      - BioCuration-Bench: benchmarks/biocuration-bench.md
+      - BioCuration-Bench specification: benchmarks/biocuration-bench-spec.md
+      - ACMG/AMP evidence-grounded variant triage: benchmarks/acmg-triage.md
+      - ACMG/AMP rules and evidence contract: benchmarks/acmg-rules.md
       - ClinVar germline classifications: benchmarks/clinvar.md
       - VBO canine name mapping: benchmarks/vbo-canine.md
       - CIViC literature grounding: benchmarks/civic-literature.md

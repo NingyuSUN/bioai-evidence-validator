@@ -69,6 +69,10 @@ exclude = [
 [tool.hatch.build.targets.wheel]
 packages = ["src/bioevidence_validator"]
 
+[tool.hatch.build.targets.sdist]
+# The evaluation suites and worked examples run from the repository checkout.
+only-include = ["src/bioevidence_validator", "README.md", "LICENSE", "pyproject.toml"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
@@ -85,6 +89,7 @@ fail_under = 95
 [tool.ruff]
 line-length = 120
 target-version = "py311"
+src = ["src", "evaluation/biocuration_bench/src", "examples/acmg_triage/src"]
 extend-exclude = ["examples/quickstart.ipynb"]
 
 [tool.ruff.lint]

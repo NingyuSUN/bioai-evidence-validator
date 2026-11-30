@@ -28,7 +28,7 @@ jobs:
         run: uv run --frozen mypy
 
   reproduce:
-    # Every committed benchmark table, summary and figure, regenerated offline and compared with the repository.
+    # Rebuild the frozen result groups covered by tools/reproduce.py.
     timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
@@ -40,7 +40,7 @@ jobs:
         run: python -m pip install uv==0.12.17
       - name: Install locked project
         run: uv sync --frozen --extra dev
-      - name: Reproduce every result and figure
+      - name: Reproduce the frozen real-data benchmarks
         run: uv run --frozen --with matplotlib==3.11.2 python tools/reproduce.py
 
   verify:

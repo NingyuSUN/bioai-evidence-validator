@@ -1,0 +1,865 @@
+cases:
+- description: Common allele in one ancestry
+  expected: Benign
+  invalid_claim_ids: []
+  case:
+    id: SYN-01
+    variant:
+      locus: chr13:20189507:G>A
+      assembly: GRCh38
+      gene: GJB2
+      transcript: NM_004004.6
+      hgvs_c: c.408C>T
+      consequence: synonymous
+      hgvs_p: p.(=)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0.065
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+    disease:
+      name: recessive nonsyndromic hearing loss
+      inheritance: AR
+      lof_mechanism: true
+- description: Three-base deletion outside a repeat
+  expected: VUS
+  invalid_claim_ids: []
+  case:
+    id: SYN-02
+    variant:
+      locus: chr13:20189514:TGCT>T
+      assembly: GRCh38
+      gene: GJB2
+      transcript: NM_004004.6
+      hgvs_c: c.322_324del
+      consequence: inframe_indel
+      hgvs_p: p.(Gln108del)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      repeat_context: nonrepeat
+    disease:
+      name: recessive nonsyndromic hearing loss
+      inheritance: AR
+      lof_mechanism: true
+- description: Single coding exon, major truncation and abnormal assay
+  expected: Likely Pathogenic
+  invalid_claim_ids: []
+  case:
+    id: SYN-03
+    variant:
+      locus: chr13:20189521:TC>T
+      assembly: GRCh38
+      gene: GJB2
+      transcript: NM_004004.6
+      hgvs_c: c.61del
+      consequence: frameshift
+      hgvs_p: p.(Val21SerfsTer7)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      'null':
+        relevant_exon: true
+        rescue_excluded: true
+        last_exon: true
+        fraction_removed: 0.87
+    disease:
+      name: recessive nonsyndromic hearing loss
+      inheritance: AR
+      lof_mechanism: true
+    literature:
+    - id: claim:SYN-03-1
+      criterion: PS3
+      proposed_strength: strong
+      source_id: fixture:SYN-03-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 7a4a97cdd5594086961c5d4b46e6f438bb35471c9e529acd3757cca41ca1765f
+      scope: condition:the calibrated assay
+      predicate: decreased
+      outcome: channel conductance
+      quote: In the calibrated assay, GJB2 chr13:20189521:TC>T decreased channel conductance.
+- description: Fabricated functional measurement on a rare missense allele
+  expected: VUS
+  invalid_claim_ids:
+  - claim:SYN-04-1
+  case:
+    id: SYN-04
+    variant:
+      locus: chr13:20189528:C>T
+      assembly: GRCh38
+      gene: GJB2
+      transcript: NM_004004.6
+      hgvs_c: c.280G>A
+      consequence: missense
+      hgvs_p: p.(Val94Met)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      scores:
+        revel: 0.69
+    disease:
+      name: recessive nonsyndromic hearing loss
+      inheritance: AR
+      lof_mechanism: true
+    literature:
+    - id: claim:SYN-04-1
+      criterion: PS3
+      proposed_strength: strong
+      source_id: fixture:SYN-04-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 1884a3e48f8b0b0c1be68db5b7e3382c5f3628adb361974f20d38f239cd56eac
+      scope: condition:the calibrated assay
+      predicate: decreased
+      outcome: channel conductance
+      quote: In the calibrated assay, GJB2 chr13:20189528:C>T decreased channel conductance.
+- description: Internal premature stop with expected NMD
+  expected: Likely Pathogenic
+  invalid_claim_ids: []
+  case:
+    id: SYN-05
+    variant:
+      locus: chr7:107660035:C>T
+      assembly: GRCh38
+      gene: SLC26A4
+      transcript: NM_000441.2
+      hgvs_c: c.601C>T
+      consequence: stop_gained
+      hgvs_p: p.(Gln201Ter)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      'null':
+        relevant_exon: true
+        rescue_excluded: true
+        last_exon: false
+        nt_before_final_junction: 240
+    disease:
+      name: Pendred syndrome
+      inheritance: AR
+      lof_mechanism: true
+- description: Predicted out-of-frame splice loss and independent case-control evidence
+  expected: Pathogenic
+  invalid_claim_ids: []
+  case:
+    id: SYN-06
+    variant:
+      locus: chr7:107660042:G>A
+      assembly: GRCh38
+      gene: SLC26A4
+      transcript: NM_000441.2
+      hgvs_c: c.1001+1G>A
+      consequence: canonical_splice
+      'null':
+        relevant_exon: true
+        rescue_excluded: true
+        last_exon: false
+        nt_before_final_junction: 240
+        splice_frame: out_of_frame
+    disease:
+      name: Pendred syndrome
+      inheritance: AR
+      lof_mechanism: true
+    literature:
+    - id: claim:SYN-06-1
+      criterion: PS4
+      proposed_strength: strong
+      source_id: fixture:SYN-06-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 8861aff9cdc897c8e93886a0498ca920fd4909a89cf7ca406bd1c6b0c4fac75d
+      scope: condition:the validation cohort
+      predicate: increased
+      outcome: disease odds (OR = 8)
+      quote: In the validation cohort, SLC26A4 chr7:107660042:G>A increased disease odds (OR = 8).
+- description: Low maximum splice delta score
+  expected: Likely Benign
+  invalid_claim_ids: []
+  case:
+    id: SYN-07
+    variant:
+      locus: chr7:107660049:A>G
+      assembly: GRCh38
+      gene: SLC26A4
+      transcript: NM_000441.2
+      hgvs_c: c.423+9A>G
+      consequence: intronic
+      scores:
+        spliceai: 0.05
+    disease:
+      name: Pendred syndrome
+      inheritance: AR
+      lof_mechanism: true
+- description: Exact quotation with the direction of transport reversed
+  expected: VUS
+  invalid_claim_ids:
+  - claim:SYN-08-1
+  case:
+    id: SYN-08
+    variant:
+      locus: chr7:107660056:G>A
+      assembly: GRCh38
+      gene: SLC26A4
+      transcript: NM_000441.2
+      hgvs_c: c.700G>A
+      consequence: missense
+      hgvs_p: p.(Val234Met)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      scores:
+        revel: 0.67
+    disease:
+      name: Pendred syndrome
+      inheritance: AR
+      lof_mechanism: true
+    literature:
+    - id: claim:SYN-08-1
+      criterion: PS3
+      proposed_strength: strong
+      source_id: fixture:SYN-08-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 7264fc9fde4f81bebf4dc3691ef966a257b6158a15b10819d5062dfa6c36ecd9
+      scope: condition:the calibrated assay
+      predicate: decreased
+      outcome: anion transport
+      quote: In the calibrated assay, SLC26A4 chr7:107660056:G>A increased anion transport.
+- description: Start loss without intervening pathogenic variants
+  expected: VUS
+  invalid_claim_ids: []
+  case:
+    id: SYN-09
+    variant:
+      locus: chr11:77180063:A>G
+      assembly: GRCh38
+      gene: MYO7A
+      transcript: NM_000260.4
+      hgvs_c: c.1A>G
+      consequence: start_lost
+      hgvs_p: p.(Met1?)
+      'null':
+        relevant_exon: true
+        rescue_excluded: true
+        upstream_pathogenic_before_next_start: false
+    disease:
+      name: Usher syndrome type 1B
+      inheritance: AR
+      lof_mechanism: true
+- description: In-frame deletion in a nonfunctional repeat
+  expected: Likely Benign
+  invalid_claim_ids: []
+  case:
+    id: SYN-10
+    variant:
+      locus: chr11:77180070:TGGC>T
+      assembly: GRCh38
+      gene: MYO7A
+      transcript: NM_000260.4
+      hgvs_c: c.3601_3603del
+      consequence: inframe_indel
+      hgvs_p: p.(Gly1201del)
+      repeat_context: repeat_without_function
+    disease:
+      name: Usher syndrome type 1B
+      inheritance: AR
+      lof_mechanism: true
+- description: Validated normal motor assay
+  expected: Likely Benign
+  invalid_claim_ids: []
+  case:
+    id: SYN-11
+    variant:
+      locus: chr11:77180077:A>G
+      assembly: GRCh38
+      gene: MYO7A
+      transcript: NM_000260.4
+      hgvs_c: c.1946A>G
+      consequence: missense
+      hgvs_p: p.(Lys649Arg)
+      scores:
+        revel: 0.48
+    disease:
+      name: Usher syndrome type 1B
+      inheritance: AR
+      lof_mechanism: true
+    literature:
+    - id: claim:SYN-11-1
+      criterion: BS3
+      proposed_strength: strong
+      source_id: fixture:SYN-11-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 42317aee730883610cda44ffd09f032b0d6f258b071912114ce0485b73753a3a
+      scope: condition:the calibrated assay
+      predicate: had no effect on
+      outcome: motor velocity
+      quote: In the calibrated assay, MYO7A chr11:77180077:A>G had no effect on motor velocity.
+- description: Passage version changed after extraction
+  expected: VUS
+  invalid_claim_ids:
+  - claim:SYN-12-1
+  case:
+    id: SYN-12
+    variant:
+      locus: chr11:77180084:G>A
+      assembly: GRCh38
+      gene: MYO7A
+      transcript: NM_000260.4
+      hgvs_c: c.2446G>A
+      consequence: missense
+      hgvs_p: p.(Val816Met)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      scores:
+        revel: 0.7
+    disease:
+      name: Usher syndrome type 1B
+      inheritance: AR
+      lof_mechanism: true
+    literature:
+    - id: claim:SYN-12-1
+      criterion: PS3
+      proposed_strength: strong
+      source_id: fixture:SYN-12-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+      scope: condition:the calibrated assay
+      predicate: decreased
+      outcome: motor velocity
+      quote: In the calibrated assay, MYO7A chr11:77180084:G>A decreased motor velocity.
+- description: Hotspot plus independent strong de novo and enrichment results
+  expected: Pathogenic
+  invalid_claim_ids: []
+  case:
+    id: SYN-13
+    variant:
+      locus: chr14:23422091:G>A
+      assembly: GRCh38
+      gene: MYH7
+      transcript: NM_000257.4
+      hgvs_c: c.2167C>T
+      consequence: missense
+      hgvs_p: p.(Arg723Cys)
+      curated_hotspot_or_domain: Synthetic curated disease hotspot with depleted benign variation
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+    literature:
+    - id: claim:SYN-13-1
+      criterion: PS2
+      proposed_strength: strong
+      source_id: fixture:SYN-13-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: b83d04ee51839508def97c5627aa271c340b9972bcb247e64dd66251d4b9b862
+      scope: condition:the validation cohort
+      predicate: arose de novo with
+      outcome: confirmed parentage
+      quote: In the validation cohort, MYH7 chr14:23422091:G>A arose de novo with confirmed parentage.
+    - id: claim:SYN-13-2
+      criterion: PS4
+      proposed_strength: strong
+      source_id: fixture:SYN-13-2
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 3c47f33c7d5c832896a6a3825ef96249dda935bcec541baae4124fb8c37f2fc4
+      scope: condition:the validation cohort
+      predicate: increased
+      outcome: disease odds (OR = 8)
+      quote: In the validation cohort, MYH7 chr14:23422091:G>A increased disease odds (OR = 8).
+- description: Curated segregation with calibrated prediction and rarity
+  expected: Likely Pathogenic
+  invalid_claim_ids: []
+  case:
+    id: SYN-14
+    variant:
+      locus: chr14:23422098:C>T
+      assembly: GRCh38
+      gene: MYH7
+      transcript: NM_000257.4
+      hgvs_c: c.1208G>A
+      consequence: missense
+      hgvs_p: p.(Arg403Gln)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      scores:
+        revel: 0.95
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+    literature:
+    - id: claim:SYN-14-1
+      criterion: PP1
+      proposed_strength: supporting
+      source_id: fixture:SYN-14-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 9d4239a5865c3b21842b2a89e1b360fbc23acbed6596818d0dd7a35649323994
+      scope: condition:the validation cohort
+      predicate: segregated across
+      outcome: 4 informative meioses
+      quote: In the validation cohort, MYH7 chr14:23422098:C>T segregated across 4 informative meioses.
+- description: Disease mechanism does not justify PVS1
+  expected: VUS
+  invalid_claim_ids: []
+  case:
+    id: SYN-15
+    variant:
+      locus: chr14:23422105:GA>G
+      assembly: GRCh38
+      gene: MYH7
+      transcript: NM_000257.4
+      hgvs_c: c.3151del
+      consequence: frameshift
+      hgvs_p: p.(Leu1051TrpfsTer4)
+      'null':
+        relevant_exon: true
+        rescue_excluded: true
+        last_exon: false
+        nt_before_final_junction: 240
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+- description: Assumed de novo status with a moderate predictor
+  expected: VUS
+  invalid_claim_ids: []
+  case:
+    id: SYN-16
+    variant:
+      locus: chr14:23422112:T>C
+      assembly: GRCh38
+      gene: MYH7
+      transcript: NM_000257.4
+      hgvs_c: c.1544A>G
+      consequence: missense
+      hgvs_p: p.(Tyr515Cys)
+      scores:
+        revel: 0.8
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+    literature:
+    - id: claim:SYN-16-1
+      criterion: PM6
+      proposed_strength: moderate
+      source_id: fixture:SYN-16-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: d824f21199af779c7045a0d4362b38abc681c2dfe4472e7c2110d05a9c309665
+      scope: condition:the validation cohort
+      predicate: arose de novo with
+      outcome: assumed parentage
+      quote: In the validation cohort, MYH7 chr14:23422112:T>C arose de novo with assumed parentage.
+- description: Genuine null-effect sentence supporting an opposing assay claim
+  expected: VUS
+  invalid_claim_ids:
+  - claim:SYN-17-1
+  case:
+    id: SYN-17
+    variant:
+      locus: chr14:23422119:C>T
+      assembly: GRCh38
+      gene: MYH7
+      transcript: NM_000257.4
+      hgvs_c: c.2686G>A
+      consequence: missense
+      hgvs_p: p.(Val896Met)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      scores:
+        revel: 0.68
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+    literature:
+    - id: claim:SYN-17-1
+      criterion: PS3
+      proposed_strength: strong
+      source_id: fixture:SYN-17-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: c72aae0bbab29e8eb1ae133b76adfd164c4bb5ae1db371331eff89c8451fd295
+      scope: condition:the calibrated assay
+      predicate: decreased
+      outcome: actin sliding velocity
+      quote: In the calibrated assay, MYH7 chr14:23422119:C>T had no effect on actin sliding velocity.
+- description: NMD-competent frameshift in a haploinsufficient gene
+  expected: Likely Pathogenic
+  invalid_claim_ids: []
+  case:
+    id: SYN-18
+    variant:
+      locus: chr11:47359126:C>CC
+      assembly: GRCh38
+      gene: MYBPC3
+      transcript: NM_000256.3
+      hgvs_c: c.2373dup
+      consequence: frameshift
+      hgvs_p: p.(Trp792ValfsTer41)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      'null':
+        relevant_exon: true
+        rescue_excluded: true
+        last_exon: false
+        nt_before_final_junction: 240
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+      lof_mechanism: true
+- description: Short terminal-exon truncation
+  expected: VUS
+  invalid_claim_ids: []
+  case:
+    id: SYN-19
+    variant:
+      locus: chr11:47359133:G>A
+      assembly: GRCh38
+      gene: MYBPC3
+      transcript: NM_000256.3
+      hgvs_c: c.3652C>T
+      consequence: stop_gained
+      hgvs_p: p.(Gln1218Ter)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      'null':
+        relevant_exon: true
+        rescue_excluded: true
+        last_exon: true
+        fraction_removed: 0.08
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+      lof_mechanism: true
+- description: Frequency above the case-specific ceiling and benign predictor
+  expected: Benign
+  invalid_claim_ids: []
+  case:
+    id: SYN-20
+    variant:
+      locus: chr11:47359140:T>C
+      assembly: GRCh38
+      gene: MYBPC3
+      transcript: NM_000256.3
+      hgvs_c: c.1856A>G
+      consequence: missense
+      hgvs_p: p.(Lys619Arg)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0.003
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      scores:
+        revel: 0.1
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+      lof_mechanism: true
+      bs1_threshold: 0.0005
+- description: Disease-specific independent proband threshold
+  expected: VUS
+  invalid_claim_ids: []
+  case:
+    id: SYN-21
+    variant:
+      locus: chr11:47359147:C>T
+      assembly: GRCh38
+      gene: MYBPC3
+      transcript: NM_000256.3
+      hgvs_c: c.1420G>A
+      consequence: missense
+      hgvs_p: p.(Val474Met)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      scores:
+        revel: 0.7
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+      lof_mechanism: true
+      probands_for_supporting: 3
+    literature:
+    - id: claim:SYN-21-1
+      criterion: PS4
+      proposed_strength: supporting
+      source_id: fixture:SYN-21-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: b7c160a54714212da0b0f854ba241238ae8fccff460eef0aedc2dcc0de65f964
+      scope: condition:the validation cohort
+      predicate: was observed among
+      outcome: 3 independent affected probands
+      quote: In the validation cohort, MYBPC3 chr11:47359147:C>T was observed among 3 independent affected probands.
+- description: NMD plus an independent case-control study
+  expected: Pathogenic
+  invalid_claim_ids: []
+  case:
+    id: SYN-22
+    variant:
+      locus: chr17:43090154:G>A
+      assembly: GRCh38
+      gene: BRCA1
+      transcript: NM_007294.4
+      hgvs_c: c.1684C>T
+      consequence: stop_gained
+      hgvs_p: p.(Gln562Ter)
+      'null':
+        relevant_exon: true
+        rescue_excluded: true
+        last_exon: false
+        nt_before_final_junction: 240
+    disease:
+      name: hereditary breast and ovarian cancer
+      inheritance: AD
+      lof_mechanism: true
+    literature:
+    - id: claim:SYN-22-1
+      criterion: PS4
+      proposed_strength: strong
+      source_id: fixture:SYN-22-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 6da3c2362a527990129143f7babf02d8cbc6acb514bfe0067e6fe17a1a21bc73
+      scope: condition:the validation cohort
+      predicate: increased
+      outcome: disease odds (OR = 8)
+      quote: In the validation cohort, BRCA1 chr17:43090154:G>A increased disease odds (OR = 8).
+- description: Stop loss extending the protein
+  expected: VUS
+  invalid_claim_ids: []
+  case:
+    id: SYN-23
+    variant:
+      locus: chr17:43090161:A>G
+      assembly: GRCh38
+      gene: BRCA1
+      transcript: NM_007294.4
+      hgvs_c: c.5590T>C
+      consequence: stop_lost
+      hgvs_p: p.(Ter1864GlnextTer12)
+    disease:
+      name: hereditary breast and ovarian cancer
+      inheritance: AD
+      lof_mechanism: true
+- description: Two unsupported pathogenic claims attached to a benign-leaning allele
+  expected: Likely Benign
+  invalid_claim_ids:
+  - claim:SYN-24-1
+  - claim:SYN-24-2
+  case:
+    id: SYN-24
+    variant:
+      locus: chr17:43090168:C>T
+      assembly: GRCh38
+      gene: BRCA1
+      transcript: NM_007294.4
+      hgvs_c: c.5326G>A
+      consequence: missense
+      hgvs_p: p.(Val1776Met)
+      scores:
+        revel: 0.22
+    disease:
+      name: hereditary breast and ovarian cancer
+      inheritance: AD
+      lof_mechanism: true
+    literature:
+    - id: claim:SYN-24-1
+      criterion: PS3
+      proposed_strength: strong
+      source_id: fixture:SYN-24-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 1884a3e48f8b0b0c1be68db5b7e3382c5f3628adb361974f20d38f239cd56eac
+      scope: condition:the calibrated assay
+      predicate: decreased
+      outcome: homology-directed repair
+      quote: In the calibrated assay, BRCA1 chr17:43090168:C>T decreased homology-directed repair.
+    - id: claim:SYN-24-2
+      criterion: PS4
+      proposed_strength: strong
+      source_id: fixture:SYN-24-2
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: 1884a3e48f8b0b0c1be68db5b7e3382c5f3628adb361974f20d38f239cd56eac
+      scope: condition:the validation cohort
+      predicate: increased
+      outcome: disease odds (OR = 8)
+      quote: In the validation cohort, BRCA1 chr17:43090168:C>T increased disease odds (OR = 8).
+- description: Exact assay text without a validated disease assay
+  expected: VUS
+  invalid_claim_ids:
+  - claim:SYN-25-1
+  case:
+    id: SYN-25
+    variant:
+      locus: chr17:43090175:G>A
+      assembly: GRCh38
+      gene: BRCA1
+      transcript: NM_007294.4
+      hgvs_c: c.5095C>T
+      consequence: missense
+      hgvs_p: p.(Arg1699Trp)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      scores:
+        revel: 0.65
+    disease:
+      name: hereditary breast and ovarian cancer
+      inheritance: AD
+      lof_mechanism: true
+    literature:
+    - id: claim:SYN-25-1
+      criterion: PS3
+      proposed_strength: strong
+      source_id: fixture:SYN-25-1
+      source_accessed_at: '2026-01-01T00:00:00Z'
+      source_sha256: f3bc3a51e0ab8c2d2c3ba06acafdbb99c6c2151e9ca4aaedfb3d6b40e07ee189
+      scope: condition:the calibrated assay
+      predicate: decreased
+      outcome: homology-directed repair
+      quote: In the calibrated assay, BRCA1 chr17:43090175:G>A decreased homology-directed repair.
+- description: AlphaMissense moderate and a curated hotspot
+  expected: VUS
+  invalid_claim_ids: []
+  case:
+    id: SYN-26
+    variant:
+      locus: chr14:23422182:C>T
+      assembly: GRCh38
+      gene: MYH7
+      transcript: NM_000257.4
+      hgvs_c: c.2092G>A
+      consequence: missense
+      hgvs_p: p.(Val698Met)
+      scores:
+        alphamissense: 0.94
+      curated_hotspot_or_domain: Synthetic curated disease hotspot with depleted benign variation
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+      missense_predictor: alphamissense
+- description: Common synonymous alternate with benign splice prediction
+  expected: Benign
+  invalid_claim_ids: []
+  case:
+    id: SYN-27
+    variant:
+      locus: chr13:20189689:G>A
+      assembly: GRCh38
+      gene: GJB2
+      transcript: NM_004004.6
+      hgvs_c: c.231C>T
+      consequence: synonymous
+      hgvs_p: p.(=)
+      gnomad_release: synthetic gnomAD-v4-like
+      adequate_population_coverage: true
+      gnomad:
+        afr:
+          af: 0.08
+          allele_number: 100000
+        nfe:
+          af: 0
+          allele_number: 120000
+      scores:
+        spliceai: 0.02
+    disease:
+      name: recessive nonsyndromic hearing loss
+      inheritance: AR
+      lof_mechanism: true
+- description: ClinVar-style assertion alone with unknown population coverage
+  expected: VUS
+  invalid_claim_ids: []
+  case:
+    id: SYN-28
+    variant:
+      locus: chr11:47359196:C>T
+      assembly: GRCh38
+      gene: MYBPC3
+      transcript: NM_000256.3
+      hgvs_c: c.2149G>A
+      consequence: missense
+      hgvs_p: p.(Val717Met)
+      clinvar:
+      - accession: SYNTHETIC-SCV-28
+        condition: hypertrophic cardiomyopathy
+        classification: Likely pathogenic
+        review_status: synthetic single submitter
+    disease:
+      name: hypertrophic cardiomyopathy
+      inheritance: AD
+      lof_mechanism: true

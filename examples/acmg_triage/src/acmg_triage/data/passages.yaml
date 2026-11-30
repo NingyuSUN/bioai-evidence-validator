@@ -1,0 +1,311 @@
+passages:
+- id: fixture:SYN-03-1
+  title: Synthetic study SYN-03-1
+  uri: urn:acmg-triage:synthetic:SYN-03-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the calibrated assay, GJB2 chr13:20189521:TC>T decreased channel conductance.
+  sha256: 7a4a97cdd5594086961c5d4b46e6f438bb35471c9e529acd3757cca41ca1765f
+  subject: GJB2 chr13:20189521:TC>T
+  assembly: GRCh38
+  transcript: NM_004004.6
+  condition: recessive nonsyndromic hearing loss
+  independence_group: SYN-03-1
+  study:
+    design: functional
+    validated_disease_assay: true
+    odds_path: 24
+    endpoint: channel conductance
+    effect: decreased
+- id: fixture:SYN-04-1
+  title: Synthetic study SYN-04-1
+  uri: urn:acmg-triage:synthetic:SYN-04-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. No functional measurement was reported for this allele.
+  sha256: 1884a3e48f8b0b0c1be68db5b7e3382c5f3628adb361974f20d38f239cd56eac
+  subject: GJB2 chr13:20189528:C>T
+  assembly: GRCh38
+  transcript: NM_004004.6
+  condition: recessive nonsyndromic hearing loss
+  independence_group: SYN-04-1
+  study:
+    design: functional
+    validated_disease_assay: true
+    odds_path: 24
+    endpoint: channel conductance
+    effect: decreased
+- id: fixture:SYN-06-1
+  title: Synthetic study SYN-06-1
+  uri: urn:acmg-triage:synthetic:SYN-06-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the validation cohort, SLC26A4 chr7:107660042:G>A increased disease
+    odds (OR = 8).
+  sha256: 8861aff9cdc897c8e93886a0498ca920fd4909a89cf7ca406bd1c6b0c4fac75d
+  subject: SLC26A4 chr7:107660042:G>A
+  assembly: GRCh38
+  transcript: NM_000441.2
+  condition: Pendred syndrome
+  independence_group: SYN-06-1
+  study:
+    design: case_control
+    matched_controls: true
+    odds_ratio: 8
+    ci95_lower: 2.1
+    ci95_upper: 25
+- id: fixture:SYN-08-1
+  title: Synthetic study SYN-08-1
+  uri: urn:acmg-triage:synthetic:SYN-08-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the calibrated assay, SLC26A4 chr7:107660056:G>A increased anion transport.
+  sha256: 7264fc9fde4f81bebf4dc3691ef966a257b6158a15b10819d5062dfa6c36ecd9
+  subject: SLC26A4 chr7:107660056:G>A
+  assembly: GRCh38
+  transcript: NM_000441.2
+  condition: Pendred syndrome
+  independence_group: SYN-08-1
+  study:
+    design: functional
+    validated_disease_assay: true
+    odds_path: 24
+    endpoint: anion transport
+    effect: increased
+- id: fixture:SYN-11-1
+  title: Synthetic study SYN-11-1
+  uri: urn:acmg-triage:synthetic:SYN-11-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the calibrated assay, MYO7A chr11:77180077:A>G had no effect on motor
+    velocity.
+  sha256: 42317aee730883610cda44ffd09f032b0d6f258b071912114ce0485b73753a3a
+  subject: MYO7A chr11:77180077:A>G
+  assembly: GRCh38
+  transcript: NM_000260.4
+  condition: Usher syndrome type 1B
+  independence_group: SYN-11-1
+  study:
+    design: functional
+    validated_disease_assay: true
+    odds_path: 0.035
+    endpoint: motor velocity
+    effect: had no effect on
+- id: fixture:SYN-12-1
+  title: Synthetic study SYN-12-1
+  uri: urn:acmg-triage:synthetic:SYN-12-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the calibrated assay, MYO7A chr11:77180084:G>A decreased motor velocity.
+  sha256: 1a4dd3da9cff8eae751e8719701a3f59a744f357e1cd8cd88306452ac6d49424
+  subject: MYO7A chr11:77180084:G>A
+  assembly: GRCh38
+  transcript: NM_000260.4
+  condition: Usher syndrome type 1B
+  independence_group: SYN-12-1
+  study:
+    design: functional
+    validated_disease_assay: true
+    odds_path: 24
+    endpoint: motor velocity
+    effect: decreased
+- id: fixture:SYN-13-1
+  title: Synthetic study SYN-13-1
+  uri: urn:acmg-triage:synthetic:SYN-13-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the validation cohort, MYH7 chr14:23422091:G>A arose de novo with
+    confirmed parentage.
+  sha256: b83d04ee51839508def97c5627aa271c340b9972bcb247e64dd66251d4b9b862
+  subject: MYH7 chr14:23422091:G>A
+  assembly: GRCh38
+  transcript: NM_000257.4
+  condition: hypertrophic cardiomyopathy
+  independence_group: SYN-13-1
+  study:
+    design: de_novo
+    both_parents_negative: true
+    parentage_confirmed: true
+    family_history_negative: true
+    phenotype: highly_specific
+- id: fixture:SYN-13-2
+  title: Synthetic study SYN-13-2
+  uri: urn:acmg-triage:synthetic:SYN-13-2
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the validation cohort, MYH7 chr14:23422091:G>A increased disease odds
+    (OR = 8).
+  sha256: 3c47f33c7d5c832896a6a3825ef96249dda935bcec541baae4124fb8c37f2fc4
+  subject: MYH7 chr14:23422091:G>A
+  assembly: GRCh38
+  transcript: NM_000257.4
+  condition: hypertrophic cardiomyopathy
+  independence_group: SYN-13-2
+  study:
+    design: case_control
+    matched_controls: true
+    odds_ratio: 8
+    ci95_lower: 2.1
+    ci95_upper: 25
+- id: fixture:SYN-14-1
+  title: Synthetic study SYN-14-1
+  uri: urn:acmg-triage:synthetic:SYN-14-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the validation cohort, MYH7 chr14:23422098:C>T segregated across 4
+    informative meioses.
+  sha256: 9d4239a5865c3b21842b2a89e1b360fbc23acbed6596818d0dd7a35649323994
+  subject: MYH7 chr14:23422098:C>T
+  assembly: GRCh38
+  transcript: NM_000257.4
+  condition: hypertrophic cardiomyopathy
+  independence_group: SYN-14-1
+  study:
+    design: segregation
+    informative_meioses: 4
+    family_reviewed: true
+- id: fixture:SYN-16-1
+  title: Synthetic study SYN-16-1
+  uri: urn:acmg-triage:synthetic:SYN-16-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the validation cohort, MYH7 chr14:23422112:T>C arose de novo with
+    assumed parentage.
+  sha256: d824f21199af779c7045a0d4362b38abc681c2dfe4472e7c2110d05a9c309665
+  subject: MYH7 chr14:23422112:T>C
+  assembly: GRCh38
+  transcript: NM_000257.4
+  condition: hypertrophic cardiomyopathy
+  independence_group: SYN-16-1
+  study:
+    design: de_novo
+    both_parents_negative: true
+    parentage_confirmed: false
+    family_history_negative: true
+    phenotype: highly_specific
+- id: fixture:SYN-17-1
+  title: Synthetic study SYN-17-1
+  uri: urn:acmg-triage:synthetic:SYN-17-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the calibrated assay, MYH7 chr14:23422119:C>T had no effect on actin
+    sliding velocity.
+  sha256: c72aae0bbab29e8eb1ae133b76adfd164c4bb5ae1db371331eff89c8451fd295
+  subject: MYH7 chr14:23422119:C>T
+  assembly: GRCh38
+  transcript: NM_000257.4
+  condition: hypertrophic cardiomyopathy
+  independence_group: SYN-17-1
+  study:
+    design: functional
+    validated_disease_assay: true
+    odds_path: 24
+    endpoint: actin sliding velocity
+    effect: had no effect on
+- id: fixture:SYN-21-1
+  title: Synthetic study SYN-21-1
+  uri: urn:acmg-triage:synthetic:SYN-21-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the validation cohort, MYBPC3 chr11:47359147:C>T was observed among
+    3 independent affected probands.
+  sha256: b7c160a54714212da0b0f854ba241238ae8fccff460eef0aedc2dcc0de65f964
+  subject: MYBPC3 chr11:47359147:C>T
+  assembly: GRCh38
+  transcript: NM_000256.3
+  condition: hypertrophic cardiomyopathy
+  independence_group: SYN-21-1
+  study:
+    design: probands
+    independent_affected: 3
+    phenotype_specific: true
+- id: fixture:SYN-22-1
+  title: Synthetic study SYN-22-1
+  uri: urn:acmg-triage:synthetic:SYN-22-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the validation cohort, BRCA1 chr17:43090154:G>A increased disease
+    odds (OR = 8).
+  sha256: 6da3c2362a527990129143f7babf02d8cbc6acb514bfe0067e6fe17a1a21bc73
+  subject: BRCA1 chr17:43090154:G>A
+  assembly: GRCh38
+  transcript: NM_007294.4
+  condition: hereditary breast and ovarian cancer
+  independence_group: SYN-22-1
+  study:
+    design: case_control
+    matched_controls: true
+    odds_ratio: 8
+    ci95_lower: 2.1
+    ci95_upper: 25
+- id: fixture:SYN-24-1
+  title: Synthetic study SYN-24-1
+  uri: urn:acmg-triage:synthetic:SYN-24-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. No functional measurement was reported for this allele.
+  sha256: 1884a3e48f8b0b0c1be68db5b7e3382c5f3628adb361974f20d38f239cd56eac
+  subject: BRCA1 chr17:43090168:C>T
+  assembly: GRCh38
+  transcript: NM_007294.4
+  condition: hereditary breast and ovarian cancer
+  independence_group: SYN-24-1
+  study:
+    design: functional
+    validated_disease_assay: true
+    odds_path: 24
+    endpoint: homology-directed repair
+    effect: decreased
+- id: fixture:SYN-24-2
+  title: Synthetic study SYN-24-2
+  uri: urn:acmg-triage:synthetic:SYN-24-2
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. No functional measurement was reported for this allele.
+  sha256: 1884a3e48f8b0b0c1be68db5b7e3382c5f3628adb361974f20d38f239cd56eac
+  subject: BRCA1 chr17:43090168:C>T
+  assembly: GRCh38
+  transcript: NM_007294.4
+  condition: hereditary breast and ovarian cancer
+  independence_group: SYN-24-2
+  study:
+    design: case_control
+    matched_controls: true
+    odds_ratio: 8
+    ci95_lower: 2.1
+    ci95_upper: 25
+- id: fixture:SYN-25-1
+  title: Synthetic study SYN-25-1
+  uri: urn:acmg-triage:synthetic:SYN-25-1
+  version: '1'
+  retrieved_at: '2026-01-01T00:00:00Z'
+  locator: Results, paragraph 1
+  text: This is a synthetic study excerpt. In the calibrated assay, BRCA1 chr17:43090175:G>A decreased homology-directed
+    repair.
+  sha256: f3bc3a51e0ab8c2d2c3ba06acafdbb99c6c2151e9ca4aaedfb3d6b40e07ee189
+  subject: BRCA1 chr17:43090175:G>A
+  assembly: GRCh38
+  transcript: NM_007294.4
+  condition: hereditary breast and ovarian cancer
+  independence_group: SYN-25-1
+  study:
+    design: functional
+    validated_disease_assay: false
+    odds_path: 24
+    endpoint: homology-directed repair
+    effect: decreased
