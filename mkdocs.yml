@@ -45,6 +45,7 @@ nav:
       - Local MCP validation: EVIDENCE_MCP.md
       - Semantic support: SEMANTIC_SUPPORT.md
       - Community profiles: community-profiles.md
+      - Scope and limitations: LIMITATIONS.md
   - Benchmarks:
       - BioCuration-Bench: benchmarks/biocuration-bench.md
       - BioCuration-Bench specification: benchmarks/biocuration-bench-spec.md

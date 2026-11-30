@@ -1,5 +1,17 @@
 # BioAI Evidence Validator — project index
 
+## README and scope guide — 2026-11-30
+
+The [README](README.md) now pairs a runnable v0.9.0 example with diagrams of the
+validator, its six grounders and the three offline showcases. The
+[limitations guide](docs/LIMITATIONS.md) documents metric denominators, the failed
+external marker check, clinical scope and pending expert review.
+
+The 63 repository, community-profile and distribution tests passed locally, along
+with the public-tree scan, Ruff and mypy. The tagged quickstart record returned
+`review_required` (BEV008) in the CLI and Python. All three SVGs rendered at 2×.
+MkDocs was absent from the repository environment, so the strict build was skipped.
+
 ## Integrated offline showcases — 2026-11-30
 
 The `feat/consolidate-bench-and-acmg` worktree adds two MIT-licensed showcases to the

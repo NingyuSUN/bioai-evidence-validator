@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320"
+     role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+  <title id="title">BioCuration-Bench, ACMG/AMP Clinical Triage and the ClinGen Gene–Disease Profile</title>
+  <desc id="desc">On 90 sealed synthetic items the full trust stack scored 95.6% recall, 97.8% specificity and 4.8% leakage versus 100% for naive acceptance. Triage improved agreement from 22 to 28 of 28 synthetic cases, with zero false pathogenic or likely pathogenic calls on six adversarial cases. Seven ClinGen-style validity tiers have separate research and human-reviewed catalog policies.</desc>
+  <rect x="1" y="1" width="1198" height="318" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M403 25v269 M797 25v269" fill="none" stroke="#D9D9D9"/>
+  <g fill="#7A8086" font-size="13">
+    <text x="32" y="35">Agent evaluation</text>
+    <text x="430" y="35">Synthetic case replay</text>
+    <text x="824" y="35">Curation policy</text>
+  </g>
+  <g fill="#03522D" font-size="21" font-weight="700">
+    <text x="31" y="70">BioCuration-Bench</text>
+    <text x="429" y="70">ACMG/AMP Clinical Triage</text>
+    <text x="823" y="70">ClinGen Gene–Disease Profile</text>
+  </g>
+  <path d="M32 91h344 M430 91h340 M824 91h344" fill="none" stroke="#197A56"/>
+
+  <g fill="#197A56" font-size="40" font-weight="700">
+    <text x="31" y="149">90</text>
+    <g font-size="37" aria-label="22/28 → 28/28">
+      <text x="428" y="149" fill="#575757">22/28</text>
+      <path d="M552 136h24m-7-7 7 7-7 7" fill="none" stroke="#212427" stroke-width="1.5"/>
+      <text x="600" y="149">28/28</text>
+    </g>
+    <text x="822" y="149">7</text>
+  </g>
+  <g fill="#212427" font-size="18" font-weight="600">
+    <text x="109" y="145">sealed items</text>
+    <text x="878" y="145">validity tiers</text>
+  </g>
+  <g fill="#575757" font-size="15">
+    <text x="32" y="178">Three synthetic tracks · full_trust_stack</text>
+    <text x="430" y="178">Five-class accuracy on 28 synthetic cases</text>
+    <text x="824" y="178">One assigned class, two intended uses</text>
+  </g>
+
+  <g fill="#212427" font-size="15">
+    <text x="32" y="219">Defect recall</text>
+    <text x="32" y="254">Clean specificity</text>
+    <text x="32" y="289">Leakage vs. naive</text>
+    <text x="430" y="219">False P/LP calls</text>
+    <text x="430" y="254">Criteria applied</text>
+    <text x="430" y="289">Scoring</text>
+  </g>
+  <g fill="#03522D" text-anchor="end" font-size="16" font-weight="700">
+    <text x="376" y="219">95.6%</text>
+    <text x="376" y="254">97.8%</text>
+    <text x="376" y="289">4.8% vs. 100%</text>
+    <g aria-label="6/6 → 0/6">
+      <text x="674" y="219" fill="#575757">6/6</text>
+      <path d="M699 213h19m-5-4 5 4-5 4" fill="none" stroke="#212427" stroke-width="1.5"/>
+      <text x="770" y="219">0/6</text>
+    </g>
+    <text x="770" y="254">15 rules</text>
+    <text x="770" y="289">Tavtigian Bayesian points</text>
+  </g>
+  <path d="M32 232h344 M32 267h344 M430 232h340 M430 267h340" fill="none" stroke="#E2E8F0"/>
+  <g fill="#03522D" font-size="16" font-weight="700">
+    <text x="824" y="216">Research summary</text>
+    <text x="824" y="270">Human-reviewed catalog</text>
+  </g>
+  <g fill="#575757" font-size="14">
+    <text x="824" y="238">Trace the classification to its source.</text>
+    <text x="824" y="292">Add the assessment and human acceptance.</text>
+  </g>
+  <path d="M824 249h344" fill="none" stroke="#E2E8F0"/>
+</svg>
