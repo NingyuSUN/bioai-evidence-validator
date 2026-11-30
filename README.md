@@ -95,7 +95,7 @@ Exit codes: **0** admitted, **1** rejected, **2** review required, **3** input o
 To check records in a pull request, use the GitHub Action:
 
 ```yaml
-- uses: NingyuSUN/bioai-evidence-validator@v0.8.0
+- uses: NingyuSUN/bioai-evidence-validator@v0.9.0
   with:
     files: records/**/*.yaml
     format: draft

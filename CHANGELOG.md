@@ -1,7 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 — Semantic support, ClinGen profile, BioCuration-Bench and ACMG triage
 
+- Add the integrated **BioCuration-Bench** evaluation harness (`evaluation/biocuration_bench/`),
+  sealing 90 synthetic items across provenance, semantic fidelity, and curation policy tracks
+  with four offline reference baselines (`full_trust_stack` Youden's J = 0.933, 95.6% defect
+  recall, 97.8% clean specificity, 4.8% hallucination leakage vs 100% naive accept) and a
+  static leaderboard published via MkDocs (`leaderboard/`).
+- Add the **ACMG/AMP evidence-grounded clinical variant triage** showcase (`examples/acmg_triage/`),
+  evaluating 15 ACMG/AMP rules with Richards and Tavtigian Bayesian point scoring while
+  routing every literature criterion through EvidPort and `BEV027` semantic support
+  (28-case synthetic hearing-loss and cardiomyopathy benchmark: accuracy 22/28 → 28/28,
+  false pathogenic/likely pathogenic calls 6/6 → 0/6).
 - Add opt-in `--semantic-support` to validation and the local EvidPort MCP consumer (#31).
   Verified supporting quotes get structured checks for direction, negation, scope and
   numeric agreement. BEV027 routes uncertain or conflicting evidence to review.
