@@ -12,6 +12,9 @@ with the public-tree scan, Ruff and mypy. The tagged quickstart record returned
 `review_required` (BEV008) in the CLI and Python. All three SVGs rendered at 2×.
 MkDocs was absent from the repository environment, so the strict build was skipped.
 
+The revised README diagrams use 960 px canvases with a minimum font size of 13 px.
+All three were rendered and checked for clipping and overlap at 860 px wide.
+
 ## Integrated offline showcases — 2026-11-30
 
 The `feat/consolidate-bench-and-acmg` worktree adds two MIT-licensed showcases to the

@@ -1,73 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440"
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520"
      role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
   <title id="title">Six grounders check a LinkML evidence record against pinned sources</title>
   <desc id="desc">Literature and EvidPort, ontology, genes and variants, tables, reference resources, and experimental ontology definitions each check the record. The use policy admits the record, routes it to a reviewer, or rejects it. Fixable errors go back to the proposer.</desc>
   <defs>
-    <marker id="return" viewBox="0 0 8 10" refX="7" refY="5" markerWidth="8" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="m1 1 6 4-6 4" fill="none" stroke="#29BA74" stroke-width="1.5"/>
+    <marker id="return" viewBox="0 0 10 12" refX="8" refY="6" markerWidth="10" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="m2 2 6 4-6 4" fill="none" stroke="#29BA74" stroke-width="1.5"/>
     </marker>
   </defs>
-  <rect x="1" y="1" width="1198" height="438" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="36" y="32" fill="#7A8086" font-size="13">Verification architecture / Pinned sources</text>
-  <text x="35" y="69" fill="#03522D" font-size="26" font-weight="700">Six grounders check the claims in one evidence record.</text>
-  <path d="M36 90h1128" fill="none" stroke="#D9D9D9"/>
+  <rect x="1" y="1" width="958" height="518" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#575757" font-size="13.5">Verification architecture / Pinned sources</text>
+  <text x="28" y="74" fill="#03522D" font-size="27" font-weight="700">Six grounders check the claims in one evidence record.</text>
+  <path d="M28 99H932" stroke="#E2E8F0"/>
 
-  <!-- The square at the end of each spoke pairs a check with its source. -->
-  <ellipse cx="408" cy="253" rx="135" ry="85" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <g fill="none" stroke="#575757" stroke-width="1.5">
-    <path d="M408 168v170 M294 208l228 90 M294 298l228-90"/>
-  </g>
+  <!-- Each square pairs the central record with a grounder. -->
+  <ellipse cx="332" cy="297" rx="116" ry="103" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <path d="M332 194v206 M234 242l196 110 M234 352l196-110" fill="none" stroke="#575757" stroke-width="1.5"/>
   <g fill="#FFFFFF" stroke="#29BA74" stroke-width="1.5">
-    <rect x="402" y="162" width="12" height="12"/>
-    <rect x="516" y="202" width="12" height="12"/>
-    <rect x="516" y="292" width="12" height="12"/>
-    <rect x="402" y="332" width="12" height="12"/>
-    <rect x="288" y="292" width="12" height="12"/>
-    <rect x="288" y="202" width="12" height="12"/>
+    <rect x="325" y="187" width="14" height="14"/>
+    <rect x="423" y="235" width="14" height="14"/>
+    <rect x="423" y="345" width="14" height="14"/>
+    <rect x="325" y="393" width="14" height="14"/>
+    <rect x="227" y="345" width="14" height="14"/>
+    <rect x="227" y="235" width="14" height="14"/>
   </g>
-  <path d="m408 202 93 51-93 51-93-51Z" fill="#29BA74"/>
+  <path d="m332 238 104 59-104 59-104-59Z" fill="#29BA74"/>
   <g text-anchor="middle" fill="#0E3E1B">
-    <text x="408" y="250" font-size="15" font-weight="700">Evidence Record</text>
-    <text x="408" y="271" font-size="14">LinkML</text>
+    <text x="332" y="294" font-size="16" font-weight="700">Evidence Record</text>
+    <text x="332" y="317" font-size="15">LinkML</text>
   </g>
 
-  <g text-anchor="middle">
-    <text x="408" y="119" fill="#212427" font-size="18" font-weight="700">Literature &amp; EvidPort</text>
-    <text x="408" y="141" fill="#575757" font-size="14">Paper identity, retractions and quotes</text>
-    <text x="408" y="379" fill="#212427" font-size="18" font-weight="700">Tables</text>
-    <text x="408" y="402" fill="#575757" font-size="14">Cited rows and values</text>
+  <g font-size="16" font-weight="700" fill="#212427">
+    <g text-anchor="middle">
+      <text x="332" y="139">Literature &amp; EvidPort</text>
+      <text x="332" y="449">Tables</text>
+    </g>
+    <g text-anchor="end">
+      <text x="206" y="240">Ontology Definitions</text>
+      <text x="206" y="350">Reference Resources</text>
+    </g>
+    <text x="458" y="240">Ontology</text>
+    <text x="458" y="350">Genes/Variants</text>
   </g>
-  <g text-anchor="end">
-    <text x="262" y="204" fill="#212427" font-size="18" font-weight="700">Ontology Definitions</text>
-    <text x="262" y="227" fill="#575757" font-size="14">Marker conflicts · experimental</text>
-    <text x="262" y="297" fill="#212427" font-size="18" font-weight="700">Reference Resources</text>
-    <text x="262" y="320" fill="#575757" font-size="14">Curated conflicts · review only</text>
-  </g>
-  <g>
-    <text x="554" y="204" fill="#212427" font-size="18" font-weight="700">Ontology</text>
-    <text x="554" y="227" fill="#575757" font-size="14">Current term, label and type</text>
-    <text x="554" y="297" fill="#212427" font-size="18" font-weight="700">Genes/Variants</text>
-    <text x="554" y="320" fill="#575757" font-size="14">HGNC, HGVS and genome build</text>
+  <g font-size="15.5" fill="#575757">
+    <g text-anchor="middle">
+      <text x="332" y="163">Paper identity, retractions and quotes</text>
+      <text x="332" y="473">Cited rows and values</text>
+    </g>
+    <g text-anchor="end">
+      <text x="206" y="264">Marker conflicts ·
+        <tspan x="206" y="284">experimental</tspan>
+      </text>
+      <text x="206" y="374">Curated conflicts ·
+        <tspan x="206" y="394">review only</tspan>
+      </text>
+    </g>
+    <text x="458" y="264">Current term, label
+      <tspan x="458" y="284">and type</tspan>
+    </text>
+    <text x="458" y="374">HGNC, HGVS and
+      <tspan x="458" y="394">genome build</tspan>
+    </text>
   </g>
 
-  <path d="M812 113v262" fill="none" stroke="#E2E8F0"/>
-  <text x="850" y="131" fill="#03522D" font-size="21" font-weight="700">Decision per use</text>
-  <path d="M850 151h314" fill="none" stroke="#197A56"/>
-  <g fill="#29BA74">
-    <rect x="850" y="178" width="11" height="11"/>
-    <rect x="850" y="258" width="11" height="11" fill="#A8F0B8"/>
-    <rect x="850" y="338" width="11" height="11" fill="#03522D"/>
+  <path d="M675 124v320" stroke="#E2E8F0"/>
+  <text x="701" y="151" fill="#03522D" font-size="25" font-weight="700">Decision per use</text>
+  <path d="M701 169H932" stroke="#197A56"/>
+  <rect x="701" y="192" width="13" height="13" fill="#29BA74"/>
+  <rect x="701" y="292" width="13" height="13" fill="#A8F0B8"/>
+  <rect x="701" y="392" width="13" height="13" fill="#03522D"/>
+  <g fill="#212427" font-size="16" font-weight="700">
+    <text x="728" y="205">Admitted</text>
+    <text x="728" y="305">Review Required</text>
+    <text x="728" y="405">Rejected</text>
   </g>
-  <g fill="#212427" font-size="18" font-weight="700">
-    <text x="881" y="190">Admitted</text>
-    <text x="881" y="270">Review Required</text>
-    <text x="881" y="350">Rejected</text>
+  <g fill="#575757" font-size="15.5">
+    <text x="728" y="230">Evidence meets this use’s
+      <tspan x="728" y="251">policy.</tspan>
+    </text>
+    <text x="728" y="330">BEV027 / Policy ·
+      <tspan x="728" y="351">route to a person.</tspan>
+    </text>
+    <text x="728" y="430">Exact fix feedback loop</text>
   </g>
-  <g fill="#575757" font-size="14">
-    <text x="881" y="214">Evidence meets this use’s policy.</text>
-    <text x="881" y="294">BEV027 / Policy · route to a person.</text>
-    <text x="881" y="374">Exact fix feedback loop</text>
-  </g>
-  <path d="M850 234h314 M850 314h314" fill="none" stroke="#D9D9D9"/>
-  <path d="M856 373v26h-66V253H511" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#return)"/>
+  <path d="M701 270H932 M701 370H932" stroke="#E2E8F0"/>
+  <path d="M708 413v49h-59V297H452" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#return)"/>
 </svg>

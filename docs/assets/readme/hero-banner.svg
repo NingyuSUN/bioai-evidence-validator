@@ -1,83 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="bh-title bh-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="bh-title bh-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
   <title id="bh-title">BioAI Evidence Validator: a deterministic gate that catches flawed AI bio claims</title>
   <desc id="bh-desc">Banner. Left rail: BioAI Evidence Validator, 151 GitHub stars, on PyPI as v0.9.0, 962 tests, 27 rule codes, 6 grounders, Apache-2.0. Right: the headline Deterministic gate catches 100% of flawed AI bio claims; it verifies citations, quotes, ontologies and semantics against pinned sources before admission. A five-step pipeline runs AI Record, Rules and Schema, 6 Grounders, BEV027 Semantic and Per-Use Gate, and returns fixable findings to the proposer. Key figures: on 40 papers, 198 of 714 first claims (28%) had an identifier, name or quotation error; after feedback, 0 of 663 admitted claims had one; EvidPort rejected 12 of 12 fabricated quotation controls; BioCuration-Bench macro Youden’s J was 0.933 on 90 synthetic items.</desc>
   <defs>
-    <clipPath id="bh-clip"><rect x="1" y="1" width="1198" height="378" rx="12"/></clipPath>
+    <clipPath id="bh-clip"><rect x="1" y="1" width="958" height="458" rx="12"/></clipPath>
+    <marker id="bh-arrow" viewBox="0 0 10 12" refX="8" refY="6" markerWidth="10" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="m2 2 6 4-6 4" fill="none" stroke="#212427" stroke-width="1.5"/>
+    </marker>
   </defs>
-
-  <!-- Frame and left rail -->
-  <rect x="1" y="1" width="1198" height="378" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="1" y="1" width="958" height="458" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
   <g clip-path="url(#bh-clip)">
-    <rect x="0" y="0" width="300" height="380" fill="#03522D"/>
-    <rect x="0" y="318" width="300" height="62" fill="#0E3E1B"/>
+    <rect x="0" y="0" width="255" height="460" fill="#03522D"/>
+    <rect x="0" y="387" width="255" height="73" fill="#0E3E1B"/>
   </g>
-  <rect x="1" y="1" width="1198" height="378" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="1" y="1" width="958" height="458" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <!-- Rail: name, release line, hairline-separated facts, footer -->
-  <text x="32" y="54" font-size="30" font-weight="700" fill="#FFFFFF">BioAI Evidence</text>
-  <text x="32" y="88" font-size="30" font-weight="700" fill="#FFFFFF">Validator</text>
-  <polygon points="40,102.5 41.97,107.78 47.61,108.03 43.2,111.54 44.7,116.97 40,113.86 35.3,116.97 36.8,111.54 32.39,108.03 38.03,107.78" fill="#A8F0B8"/>
-  <text x="54" y="116" font-size="15.5" fill="#A8F0B8">151 · PyPI · v0.9.0</text>
-  <line x1="32" y1="140" x2="268" y2="140" stroke="#197A56" stroke-width="1"/>
-  <text x="32" y="168" font-size="19" font-weight="700" fill="#FFFFFF">962</text>
-  <text x="100" y="168" font-size="19" fill="#FFFFFF">tests</text>
-  <line x1="32" y1="182" x2="268" y2="182" stroke="#197A56" stroke-width="1"/>
-  <text x="32" y="210" font-size="19" font-weight="700" fill="#FFFFFF">27</text>
-  <text x="100" y="210" font-size="19" fill="#FFFFFF">rule codes</text>
-  <line x1="32" y1="224" x2="268" y2="224" stroke="#197A56" stroke-width="1"/>
-  <text x="32" y="252" font-size="19" font-weight="700" fill="#FFFFFF">6</text>
-  <text x="100" y="252" font-size="19" fill="#FFFFFF">grounders</text>
-  <line x1="32" y1="266" x2="268" y2="266" stroke="#197A56" stroke-width="1"/>
-  <text x="32" y="294" font-size="19" font-weight="700" fill="#FFFFFF">Apache-2.0</text>
-  <text x="32" y="351" font-size="14" fill="#A8F0B8">Open source · Research software</text>
+  <!-- Project rail -->
+  <g fill="#FFFFFF">
+    <text x="25" y="57" font-size="28" font-weight="700">BioAI Evidence
+      <tspan x="25" y="90">Validator</tspan>
+    </text>
+    <polygon points="33,113 35,118.3 40.6,118.5 36.2,122 37.7,127.5 33,124.4 28.3,127.5 29.8,122 25.4,118.5 31,118.3" fill="#A8F0B8"/>
+    <text x="48" y="127" font-size="15.5" fill="#A8F0B8">151 · PyPI · v0.9.0</text>
+    <path d="M25 153H230 M25 207H230 M25 261H230 M25 315H230" fill="none" stroke="#197A56"/>
+    <g font-size="16">
+      <text x="25" y="186" font-weight="700">962</text><text x="82" y="186">tests</text>
+      <text x="25" y="240" font-weight="700">27</text><text x="82" y="240">rule codes</text>
+      <text x="25" y="294" font-weight="700">6</text><text x="82" y="294">grounders</text>
+      <text x="25" y="351" font-weight="700">Apache-2.0</text>
+    </g>
+    <text x="25" y="429" font-size="13" fill="#A8F0B8">Open source · Research software</text>
+  </g>
 
-  <!-- Editorial canvas: kicker, headline (what it does and the result), subtitle -->
-  <text x="336" y="40" font-size="13" fill="#7A8086">BioAI Evidence Validator / v0.9.0</text>
-  <text x="336" y="72" font-size="24" font-weight="700" fill="#03522D">Deterministic gate catches 100% of flawed AI bio claims.</text>
-  <text x="336" y="96" font-size="14" fill="#575757">Verifies citations, quotes, ontologies, and semantics against pinned sources before admission.</text>
+  <text x="284" y="32" font-size="13.5" fill="#575757">BioAI Evidence Validator / v0.9.0</text>
+  <text x="284" y="67" font-size="28" font-weight="700" fill="#03522D">Deterministic gate catches 100%
+    <tspan x="284" y="99">of flawed AI bio claims.</tspan>
+  </text>
+  <text x="284" y="129" font-size="16" fill="#575757">Verifies citations, quotes, ontologies, and semantics
+    <tspan x="284" y="151">against pinned sources before admission.</tspan>
+  </text>
 
-  <!-- Five-step pipeline with the feedback loop to the proposer -->
-  <path d="M 1110,144 H 1150 Q 1162,144 1162,156 V 208 Q 1162,220 1150,220 H 899" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
-  <path d="M 601,220 H 350 Q 338,220 338,208 V 156 Q 338,144 350,144 H 389" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
-  <polyline points="385,140.28 391,144 385,147.72" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="miter"/>
-  <text x="750" y="224.5" font-size="13" text-anchor="middle" fill="#197A56">Return fixable findings to the proposer</text>
-  <line x1="441" y1="144" x2="555" y2="144" stroke="#212427" stroke-width="1.5" stroke-linecap="round"/>
-  <polyline points="549,140.28 555,144 549,147.72" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="miter"/>
-  <line x1="609" y1="144" x2="723" y2="144" stroke="#212427" stroke-width="1.5" stroke-linecap="round"/>
-  <polyline points="717,140.28 723,144 717,147.72" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="miter"/>
-  <line x1="777" y1="144" x2="891" y2="144" stroke="#212427" stroke-width="1.5" stroke-linecap="round"/>
-  <polyline points="885,140.28 891,144 885,147.72" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="miter"/>
-  <line x1="945" y1="144" x2="1059" y2="144" stroke="#212427" stroke-width="1.5" stroke-linecap="round"/>
-  <polyline points="1053,140.28 1059,144 1053,147.72" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="miter"/>
-  <circle cx="414" cy="144" r="15" fill="#03522D"/>
-  <text x="414" y="148.9" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
-  <text x="414" y="187" font-size="15" font-weight="600" text-anchor="middle" fill="#212427">AI Record</text>
-  <circle cx="582" cy="144" r="15" fill="#03522D"/>
-  <text x="582" y="148.9" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
-  <text x="582" y="187" font-size="15" font-weight="600" text-anchor="middle" fill="#212427">Rules &amp; Schema</text>
-  <circle cx="750" cy="144" r="15" fill="#29BA74"/>
-  <text x="750" y="148.9" font-size="14" font-weight="700" text-anchor="middle" fill="#0E3E1B">3</text>
-  <text x="750" y="187" font-size="15" font-weight="600" text-anchor="middle" fill="#212427">6 Grounders</text>
-  <circle cx="918" cy="144" r="15" fill="#29BA74"/>
-  <text x="918" y="148.9" font-size="14" font-weight="700" text-anchor="middle" fill="#0E3E1B">4</text>
-  <text x="918" y="187" font-size="15" font-weight="600" text-anchor="middle" fill="#212427">BEV027 Semantic</text>
-  <circle cx="1086" cy="144" r="15" fill="#03522D"/>
-  <text x="1086" y="148.9" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
-  <text x="1086" y="187" font-size="15" font-weight="600" text-anchor="middle" fill="#212427">Per-Use Gate</text>
+  <!-- The lower dashed path returns fixable findings to the proposer. -->
+  <g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M893 196h28q10 0 10 10v54q0 10-10 10H743 M464 270H292q-10 0-10-10v-54q0-10 10-10h16" stroke="#29BA74" stroke-dasharray="5 4"/>
+    <path d="m302 192 6 4-6 4" stroke="#29BA74"/>
+    <g stroke="#212427" marker-end="url(#bh-arrow)">
+      <path d="M359 196h82"/><path d="M493 196h82"/>
+      <path d="M627 196h82"/><path d="M761 196h82"/>
+    </g>
+  </g>
+  <g fill="#03522D">
+    <circle cx="333" cy="196" r="18"/><circle cx="467" cy="196" r="18"/>
+    <circle cx="601" cy="196" r="18" fill="#29BA74"/><circle cx="735" cy="196" r="18" fill="#29BA74"/>
+    <circle cx="869" cy="196" r="18"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="17" font-weight="700" fill="#FFFFFF">
+      <text x="333" y="202">1</text><text x="467" y="202">2</text>
+      <text x="601" y="202" fill="#03522D">3</text><text x="735" y="202" fill="#03522D">4</text>
+      <text x="869" y="202">5</text>
+    </g>
+    <g font-size="15" font-weight="600" fill="#212427">
+      <text x="333" y="241">AI Record</text><text x="467" y="241">Rules &amp; Schema</text>
+      <text x="601" y="241">6 Grounders</text><text x="735" y="241">BEV027 Semantic</text>
+      <text x="869" y="241">Per-Use Gate</text>
+    </g>
+    <text x="604" y="275" font-size="13.5" fill="#197A56">Return fixable findings to the proposer</text>
+  </g>
 
-  <!-- KPI strip: the hero metric sits in the soft-mint spotlight -->
-  <line x1="336" y1="242" x2="1164" y2="242" stroke="#D9D9D9" stroke-width="1"/>
-  <rect x="512" y="254" width="195" height="100" rx="8" fill="#D7FDEA"/>
-  <text x="336" y="295" font-size="36" font-weight="700" fill="#197A56">28%</text>
-  <text x="336" y="319" font-size="13.5" fill="#212427">Raw AI error rate</text>
-  <text x="336" y="338" font-size="13" fill="#575757">198 / 714 first claims</text>
-  <text x="532" y="295" font-size="36" font-weight="700" fill="#03522D">0%</text>
-  <text x="532" y="319" font-size="13.5" fill="#212427">Flawed claims admitted</text>
-  <text x="532" y="338" font-size="13" fill="#575757">0 / 663 after feedback</text>
-  <text x="758" y="295" font-size="36" font-weight="700" fill="#197A56">100%</text>
-  <text x="758" y="319" font-size="13.5" fill="#212427">Fabricated quotes caught</text>
-  <text x="758" y="338" font-size="13" fill="#575757">12 / 12 EvidPort controls</text>
-  <text x="970" y="295" font-size="36" font-weight="700" fill="#197A56">J = 0.933</text>
-  <text x="970" y="319" font-size="13.5" fill="#212427">BioCuration-Bench</text>
-  <text x="970" y="338" font-size="13" fill="#575757">90 synthetic items</text>
+  <!-- Benchmark figures and their denominators -->
+  <path d="M284 294H931" stroke="#E2E8F0"/>
+  <rect x="432" y="306" width="168" height="137" rx="8" fill="#D7FDEA"/>
+  <g font-size="38" font-weight="700" fill="#197A56">
+    <text x="284" y="349">28%</text>
+    <text x="444" y="349" fill="#03522D">0%</text>
+    <text x="614" y="349">100%</text>
+    <text x="777" y="349">J = 0.933</text>
+  </g>
+  <g font-size="15" font-weight="600" fill="#212427">
+    <text x="284" y="379">Raw AI error rate</text>
+    <text x="444" y="379">Flawed claims
+      <tspan x="444" y="399">admitted</tspan>
+    </text>
+    <text x="614" y="379">Fabricated quotes
+      <tspan x="614" y="399">caught</tspan>
+    </text>
+    <text x="777" y="379">BioCuration-Bench</text>
+  </g>
+  <g font-size="13" fill="#575757">
+    <text x="284" y="428">198 / 714 first claims</text>
+    <text x="444" y="428">0 / 663 after feedback</text>
+    <text x="614" y="428">12 / 12 EvidPort controls</text>
+    <text x="777" y="428">90 synthetic items</text>
+  </g>
 </svg>
