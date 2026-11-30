@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add opt-in `--semantic-support` to validation and the local EvidPort MCP consumer (#31).
+  Verified supporting quotes get structured checks for direction, negation, scope and
+  numeric agreement. BEV027 routes uncertain or conflicting evidence to review.
+  Python callers can supply an evaluator for inconclusive wording.
+- Add the ClinGen-style `gene-disease-validity` community profile (#8), covering seven
+  classifications with synthetic cases for research summaries and a human-reviewed catalog.
+
 - Add the opt-in `--accept-independent-reading` route to `bioevidence validate --evidence-library` and to the
   EvidPort MCP consumer. A quotation that EvidPort admits because the PDF text layer and an independent OCR
   reading of the same page region agree can pass without a recorded human review. The validator recomputes

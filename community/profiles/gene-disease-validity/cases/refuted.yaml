@@ -1,0 +1,33 @@
+# Synthetic classification for testing the community profile.
+id: "SYN:validity-refuted"
+profile: gene-disease-validity
+uses: [research_summary, curated_catalog]
+statement:
+  subject: {id: "SYN:SYNHF6", label: SYNHF6, type: gene}
+  predicate: refuted
+  object: {id: "SYN:REFUTED_DISORDER", label: Hereditary foveal hypoplasia, type: disease}
+  scope: ["taxon:9606", "inheritance:autosomal_dominant"]
+sources:
+  - id: register
+    title: Synthetic gene–disease curation register
+    type: registry_snapshot
+    version: "1"
+    retrieved_at: "2026-11-30T00:00:00Z"
+    file: synthetic_curations.txt
+evidence:
+  - source: register
+    locator: "refuted/classification"
+    type: classification_record
+    method: manual_curation
+    scope: ["taxon:9606", "inheritance:autosomal_dominant"]
+  - source: register
+    locator: "refuted/assessment"
+    type: evidence_assessment
+    method: manual_curation
+    scope: ["taxon:9606", "inheritance:autosomal_dominant"]
+reviews:
+  - reviewer: {id: "SYN:reviewer", name: Synthetic Catalog Curator, type: human}
+    decision: accept
+    uses: [curated_catalog]
+    rationale: Checked the fictional classification, scope and evidence assessment in the synthetic register.
+    decided_at: "2026-11-30T00:00:00Z"

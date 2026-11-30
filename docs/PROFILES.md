@@ -43,6 +43,10 @@ Quote versions so YAML loads them as strings. Empty predicate/type lists mean
 unrestricted nonblank values; an empty evidence-type list does not waive the
 requirement for supporting evidence.
 
+The [community profile gallery](../community/profiles/README.md) includes a
+[ClinGen-style gene–disease validity profile](../community/profiles/gene-disease-validity/README.md)
+with an explicit YAML path and examples for all seven classifications.
+
 ## Record contract
 
 - `record_id` identifies the record; `profile_id` binds it to the selected contract.

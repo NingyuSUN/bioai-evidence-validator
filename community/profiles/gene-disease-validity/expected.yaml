@@ -1,0 +1,45 @@
+cases/definitive.yaml:
+  overall: admitted
+  uses:
+    research_summary: {status: admitted, reasons: []}
+    curated_catalog: {status: admitted, reasons: []}
+cases/strong.yaml:
+  overall: admitted
+  uses:
+    research_summary: {status: admitted, reasons: []}
+    curated_catalog: {status: admitted, reasons: []}
+cases/moderate.yaml:
+  overall: admitted
+  uses:
+    research_summary: {status: admitted, reasons: []}
+    curated_catalog: {status: admitted, reasons: []}
+cases/limited.yaml:
+  overall: admitted
+  uses:
+    research_summary: {status: admitted, reasons: []}
+    curated_catalog: {status: admitted, reasons: []}
+cases/without_catalog_review.yaml:
+  overall: rejected
+  uses:
+    research_summary: {status: admitted, reasons: []}
+    curated_catalog: {status: rejected, reasons: [BEV010]}
+cases/llm_classification.yaml:
+  overall: review_required
+  uses:
+    research_summary: {status: review_required, reasons: [BEV008]}
+    curated_catalog: {status: review_required, reasons: [BEV008]}
+cases/disputed.yaml:
+  overall: admitted
+  uses:
+    research_summary: {status: admitted, reasons: []}
+    curated_catalog: {status: admitted, reasons: []}
+cases/refuted.yaml:
+  overall: admitted
+  uses:
+    research_summary: {status: admitted, reasons: []}
+    curated_catalog: {status: admitted, reasons: []}
+cases/no_known_disease_relationship.yaml:
+  overall: admitted
+  uses:
+    research_summary: {status: admitted, reasons: []}
+    curated_catalog: {status: admitted, reasons: []}

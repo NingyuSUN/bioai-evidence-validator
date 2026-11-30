@@ -1,5 +1,30 @@
 # BioAI Evidence Validator — project index
 
+## Semantic support and gene–disease validity — 2026-11-30
+
+The `feat/semantic-and-clingen` worktree contains the Unreleased implementations for
+[#31](https://github.com/NingyuSUN/bioai-evidence-validator/issues/31) and
+[#8](https://github.com/NingyuSUN/bioai-evidence-validator/issues/8).
+
+- [Semantic support](docs/SEMANTIC_SUPPORT.md) is an opt-in review check for
+  language, scope and numeric agreement between a claim and each verified supporting
+  quote. It works with pinned literature snapshots, the EvidPort library and its
+  local MCP consumer. An optional Python evaluator can report on inconclusive
+  wording. An external judgment alone still routes to review. BEV027 is a review
+  finding and follows the feedback loop's human-review route.
+- The [gene–disease validity profile](community/profiles/gene-disease-validity/README.md)
+  represents the seven ClinGen-style classifications and defines admission to a
+  research summary and a human-reviewed catalog. Its synthetic cases exercise both
+  admitted and held outcomes for each use.
+- These synthetic checks establish engineering behavior. Measuring accuracy on
+  published claims requires expert labels. The profile records assigned
+  classifications and their provenance as part of a curation workflow.
+
+Local verification on Python 3.12 with the pinned EvidPort revision passed 778
+tests with zero failures or skips, including the 35 golden contract tests and
+the real stdio round trip. Ruff, mypy, the public-tree scan and the wheel and
+source archive scans passed.
+
 ## Golden contract vectors — 2026-11-27
 
 Merged onto local `main` from `feat/golden-contract-vectors`; exercises the validator and the installed local EvidPort against 32 synthetic

@@ -48,6 +48,7 @@ evidence items), and duplicate source/item/line/adjudication IDs cannot be admit
 | BEV024 | Grounding: a cited identifier is malformed, or of the wrong kind for its place (e.g. not a cell type) | Reject |
 | BEV025 | Cross-check: a pinned reference resource contradicts the claim or its supporting evidence | Review |
 | BEV026 | Definition check: measurements contradict a marker the ontology defines the claimed term to have or lack | Review |
+| BEV027 | Opt-in semantic support: a supporting quote needs review for grounding, uncertainty or disagreement | Review |
 
 A human acceptance does not erase contradictions, missing evidence, source mismatches,
 or other human rejection/deferral. Low-strength extraction permissions are explicit
@@ -236,7 +237,7 @@ proposer as they are.
 Two kinds of finding are not fed back. The record goes to a person as it is:
 
 - **Judgment:** its own evidence disagrees (BEV004), a reference contradicts it (BEV025), a semantic cue
-  flags it (BEV022), or it lacks an independent review (BEV021).
+  flags it (BEV022 or BEV027), or it lacks an independent review (BEV021).
 - **Policy:** the use needs a human decision whatever the proposer does (BEV008–BEV013).
 
 Evidence verified in one attempt is carried into the next while the claim stays the same, so a revision can fix or replace what failed
@@ -266,18 +267,21 @@ each route's error rate with an exact one-sided (Clopper–Pearson) upper bound.
 ## Semantic checks
 
 Grounding proves that a quote is real; it cannot tell whether the quote supports the claim.
-Two optional layers look at that, and both can only send a record to a human:
+Optional layers can send a record to a human:
 
 - `CueChecker` (`bioevidence_validator.semantic`) is deterministic and cheap. It raises BEV022 when a
   quote supporting a positive claim contains a negation, when a quote is hedged (if asked), or when
   an item scoped to humans quotes only animal or in-vitro evidence. It does not understand text:
   it misses misreadings without such words and flags some correct quotes.
+- [Semantic support](SEMANTIC_SUPPORT.md) compares the claim to each source-verified
+  supporting quote, reports a structured judgment, and routes unsupported or uncertain
+  quotes to review (BEV027).
 - An independent reviewer (another model, an agent, a second pipeline) reads the quotes without the
   extractor's conclusion and records its reading as a non-human adjudication. Under
   `require_independent_review` the use needs that reviewer's acceptance, and the reviewer must not
   have created any of the evidence (BEV021).
 
-Their measured effect is in the [LLM benchmark](../evaluation/llm_benchmark/README.md).
+The earlier cue and independent review experiments are in the [LLM benchmark](../evaluation/llm_benchmark/README.md).
 
 `validate`: 0 admitted, 1 rejected, 2 review_required, 3 input/configuration/execution error.
 Argparse usage errors also exit 2, with usage text rather than a validation report.

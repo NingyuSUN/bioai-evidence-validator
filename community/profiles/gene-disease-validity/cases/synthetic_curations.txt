@@ -1,0 +1,22 @@
+Synthetic gene–disease curation register v1. All genes, diseases, studies and reviews are fictional.
+
+definitive/classification: SYNLD1 and Lumen duct dysplasia (autosomal_recessive): Definitive.
+definitive/assessment: Three independent reports over five years documented biallelic variants segregating in unrelated families.
+
+strong/classification: SYNFN2 and Foveal network dystrophy (autosomal_dominant): Strong.
+strong/assessment: Two groups found independently recurring de novo variants in patients with the same retinal phenotype.
+
+moderate/classification: SYNMC3 and Myociliary dysplasia (autosomal_recessive): Moderate.
+moderate/assessment: One series found segregating biallelic variants in three families and reported a rescue assay.
+
+limited/classification: SYNPN4 and Perinatal nodal hypoplasia (autosomal_recessive): Limited.
+limited/assessment: One proband carried a plausible biallelic genotype but there were no independent affected families.
+
+disputed/classification: SYNDM5 and Distal motor dysplasia (autosomal_dominant): Disputed.
+disputed/assessment: Follow-up families showed nonsegregation, calling the original small case series into question.
+
+refuted/classification: SYNHF6 and Hereditary foveal hypoplasia (autosomal_dominant): Refuted.
+refuted/assessment: Reanalysis found causal variants at another locus, and the original study withdrew its attribution.
+
+no_known_disease_relationship/classification: SYNLS7 and Lenticular stroma dysplasia (autosomal_recessive): No Known Disease Relationship.
+no_known_disease_relationship/assessment: A documented literature and registry search through November 2026 found no causal human variant reports.

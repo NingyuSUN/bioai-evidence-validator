@@ -231,7 +231,7 @@ class LiteratureGrounder:
             paragraphs = pubmed_abstract(self.store.get(entry["abstract_sha256"]) or b"")
         return meta, paragraphs, problems
 
-    def _evaluate(self, record: dict[str, Any]) -> tuple[list[Finding], set[str]]:
+    def check_with_verified_quotes(self, record: dict[str, Any]) -> tuple[list[Finding], set[str]]:
         findings, verified, papers = [], set(), {}
         for index, source in enumerate(record["source_artifacts"]):
             if source["source_type"] != "publication":
@@ -267,10 +267,10 @@ class LiteratureGrounder:
         return findings, verified
 
     def check(self, record: dict[str, Any]) -> list[Finding]:
-        return self._evaluate(record)[0]
+        return self.check_with_verified_quotes(record)[0]
 
     def verified_items(self, record: dict[str, Any]) -> set[str]:
-        return self._evaluate(record)[1]
+        return self.check_with_verified_quotes(record)[1]
 
 
 # The network step. `fetch` is injectable so that tests never touch the network.

@@ -22,6 +22,7 @@ from typing import Any
 from .engine import RecordValidator, default_schema_path, profile_path
 from .evidence_library import EvidenceLibraryGrounder
 from .grounding import finding
+from .semantic_support import SemanticSupportChecker
 
 GET_TOOL = "evidport_evidence_get"
 CHECK_TOOL = "evidport_evidence_check_quote"
@@ -198,7 +199,8 @@ class _BridgeGrounder:
 async def validate_via_mcp(record: Any, *, command: str, args: list[str], library_path: Path,
                            cwd: Path | None = None, env: dict | None = None, timeout: float = 60,
                            profile: str | Path = "literature-claim", schema_path: Path | None = None,
-                           accept_independent_reading: bool = False) -> dict:
+                           accept_independent_reading: bool = False,
+                           semantic_support: bool | SemanticSupportChecker = False) -> dict:
     """Read exact citations over stdio MCP, then validate against the local originals.
 
     Connections/configuration are supplied by the local operator. The remote tool
@@ -211,7 +213,7 @@ async def validate_via_mcp(record: Any, *, command: str, args: list[str], librar
     if len(encoded) > MAX_RECORD_BYTES:
         raise ValueError("Record exceeds the 8 MiB local bridge limit")
     record = json.loads(encoded)
-    validator = RecordValidator(profile=profile, schema_path=schema_path)
+    validator = RecordValidator(profile=profile, schema_path=schema_path, semantic_support=semantic_support)
     preflight = validator.validate(record)
     metadata: dict = {"contract_version": 1, "transport": "stdio", "status": "not_attempted",
                       "checks": [], "scientifically_verified": False,
@@ -295,6 +297,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--schema", type=Path)
     parser.add_argument("--timeout", type=float, default=60)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--semantic-support", action="store_true",
+                        help="Check whether locally verified quotes support the statement")
     parser.add_argument("--accept-independent-reading", action="store_true",
                         help="Also accept a quotation confirmed by an independent OCR reading; the server's "
                              "project must enable the same route")
@@ -310,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
         config = load_server_config(args.server_config)
         report = asyncio.run(validate_via_mcp(_read_json(args.record), library_path=args.evidence_library,
             timeout=args.timeout, profile=args.profile, schema_path=args.schema,
-            accept_independent_reading=args.accept_independent_reading, **config))
+            accept_independent_reading=args.accept_independent_reading, semantic_support=args.semantic_support, **config))
     except (OSError, ValueError, RecursionError) as exc:
         parser.error(str(exc))
     rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"

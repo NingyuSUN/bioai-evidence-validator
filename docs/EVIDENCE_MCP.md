@@ -78,6 +78,10 @@ configuration, schema or profile. Sessions default to a 60-second timeout,
 configurable up to 300 seconds with `--timeout`. Records are limited to 8 MiB and
 100 evidence items; each structured response is limited to 1 MiB.
 
+Add `--semantic-support` to assess the claim against the locally verified quotes
+and route unsupported or uncertain assertions to review. See the
+[semantic support guide](SEMANTIC_SUPPORT.md) for the JSON contract and Python hook.
+
 | Exit code | Meaning |
 |---|---|
 | `0` | Record admitted under the selected policy |

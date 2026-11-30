@@ -4,8 +4,8 @@ An agent proposes a record; bioevidence validates it with its grounders. Every f
 (an identifier that does not exist, a label that belongs to another term, a quote or table value that is
 not in the source) goes back to it as a reason that points at the part of the record concerned, and it
 may revise and propose again. Two kinds of finding are not fed back, and send the record to a person as it
-is. Judgment: its own evidence disagrees (BEV004), a reference resource contradicts it (BEV025), a semantic
-cue flags it (BEV022) or it lacks an independent review (BEV021); the agent is never asked to make the
+is. Judgment: its own evidence disagrees (BEV004), a reference resource contradicts it (BEV025), semantic
+checks flag it (BEV022/027) or it lacks an independent review (BEV021); the agent is never asked to make the
 evidence against its answer go away. Policy: the use needs a human decision whatever the agent does
 (LLM-only or string-match-only evidence where the profile forbids it, BEV008/009/013; human acceptance
 required, deferred or refused, BEV010/012/011). For the same reason, evidence verified in one attempt is carried
@@ -24,7 +24,7 @@ from typing import Any
 
 from .engine import RecordValidator
 
-JUDGMENT = frozenset({"BEV004", "BEV021", "BEV022", "BEV025"})
+JUDGMENT = frozenset({"BEV004", "BEV021", "BEV022", "BEV025", "BEV027"})
 POLICY = frozenset({"BEV008", "BEV009", "BEV010", "BEV011", "BEV012", "BEV013"})
 EXPERT = JUDGMENT | POLICY
 

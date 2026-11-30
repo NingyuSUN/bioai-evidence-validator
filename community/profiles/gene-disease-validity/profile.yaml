@@ -1,0 +1,26 @@
+id: gene-disease-validity
+version: "0.1.0"
+description: >
+  Admit a scoped, documented ClinGen-style gene–disease validity classification
+  to a research summary or a human-reviewed curation catalog.
+predicates:
+  - definitive
+  - strong
+  - moderate
+  - limited
+  - disputed
+  - refuted
+  - no_known_disease_relationship
+subject_types: [gene]
+object_types: [disease]
+uses:
+  research_summary:
+    required_evidence_types: [classification_record]
+    require_human_acceptance: false
+    allow_llm_only: false
+    allow_string_match_only: false
+  curated_catalog:
+    required_evidence_types: [classification_record, evidence_assessment]
+    require_human_acceptance: true
+    allow_llm_only: false
+    allow_string_match_only: false

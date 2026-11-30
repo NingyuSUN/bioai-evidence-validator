@@ -17,9 +17,12 @@ Rule codes (all apply to every requested use):
   BEV024 error   a cited identifier is malformed, or of the wrong kind for its place (see `identifiers`)
   BEV025 review  a pinned reference resource contradicts the claim or its evidence (see `crosscheck`)
   BEV026 review  measurements contradict the ontology definition of the claimed term (see `definitions`)
+  BEV027 review  a supporting quote does not establish the claim in the opt-in semantic support check
 
 A grounder may also offer `verified_items(record)`: the evidence items it confirmed against their source.
 Only those count for evidence types a profile lists under `verified_evidence_types` (BEV020 otherwise).
+Quote grounders can also implement `check_with_verified_quotes(record)` to return findings and
+the IDs of items whose `extracted_text` was confirmed. Item-level verification alone cannot prove a quote.
 
 Domain grounders (which fields to recompute for a given source format) live with their importers,
 outside the engine. Generic grounders: `SourceBytesGrounder` (here), `identifiers` (ontology terms, gene symbols,
@@ -37,7 +40,7 @@ from .engine import Finding
 
 SEVERITY = {"BEV014": "error", "BEV015": "review", "BEV016": "error", "BEV017": "error", "BEV018": "review",
             "BEV019": "error", "BEV022": "review", "BEV023": "error", "BEV024": "error", "BEV025": "review",
-            "BEV026": "review"}
+            "BEV026": "review", "BEV027": "review"}
 
 
 class Grounder(Protocol):

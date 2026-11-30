@@ -1,0 +1,27 @@
+# Synthetic classification for testing the community profile.
+id: "SYN:validity-unreviewed"
+profile: gene-disease-validity
+uses: [research_summary, curated_catalog]
+statement:
+  subject: {id: "SYN:SYNPN4", label: SYNPN4, type: gene}
+  predicate: limited
+  object: {id: "SYN:LIMITED_DISORDER", label: Perinatal nodal hypoplasia, type: disease}
+  scope: ["taxon:9606", "inheritance:autosomal_recessive"]
+sources:
+  - id: register
+    title: Synthetic gene–disease curation register
+    type: registry_snapshot
+    version: "1"
+    retrieved_at: "2026-11-30T00:00:00Z"
+    file: synthetic_curations.txt
+evidence:
+  - source: register
+    locator: "limited/classification"
+    type: classification_record
+    method: manual_curation
+    scope: ["taxon:9606", "inheritance:autosomal_recessive"]
+  - source: register
+    locator: "limited/assessment"
+    type: evidence_assessment
+    method: manual_curation
+    scope: ["taxon:9606", "inheritance:autosomal_recessive"]

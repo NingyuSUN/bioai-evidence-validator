@@ -6,13 +6,16 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 from linkml.generators.jsonschemagen import JsonSchemaGenerator
 
 from . import __version__
 from .config import load_mapping, nonblank
+
+if TYPE_CHECKING:
+    from .semantic_support import SemanticSupportChecker
 
 
 @dataclass(frozen=True)
@@ -250,6 +253,20 @@ def decide_uses(requested_uses: list[str], findings: list[Finding]) -> list[dict
     return decisions
 
 
+def _usable_quotes(record: dict, verified_quotes: set[str], findings: list[Finding]) -> set[str]:
+    """A competing source or transport problem takes precedence over quote verification."""
+    blocked = {finding.field_path.split(".", 2)[1] for finding in findings
+               if finding.rule_id in {"BEV002", "BEV014", "BEV015", "BEV016", "BEV017", "BEV019"}
+               and finding.field_path.startswith("$.")}
+    if blocked & {"source_artifacts", "evidence_items"}:
+        return set()
+    sources = {source["id"] for index, source in enumerate(record["source_artifacts"])
+               if f"source_artifacts[{index}]" in blocked}
+    return {item["id"] for index, item in enumerate(record["evidence_items"])
+            if item["id"] in verified_quotes and item["source_artifact_id"] not in sources
+            and f"evidence_items[{index}]" not in blocked}
+
+
 class RecordValidator:
     """Snapshot a profile and compile schemas once for a consistent batch.
 
@@ -258,8 +275,12 @@ class RecordValidator:
     grounders (see `grounding`) recompute them from pinned source snapshots.
     """
     def __init__(self, *, profile: str | Path = "general", schema_path: Path | None = None,
-                 grounders: Sequence[Any] = ()):
+                 grounders: Sequence[Any] = (), semantic_support: bool | SemanticSupportChecker = False):
+        from .semantic_support import SemanticSupportChecker
+
         self.grounders = list(grounders)
+        self.semantic_support = (SemanticSupportChecker() if semantic_support is True else
+                                 semantic_support if isinstance(semantic_support, SemanticSupportChecker) else None)
         profile_bytes = profile_path(profile).read_bytes()
         self._profile = load_profile(profile_bytes)
         self.profile_sha256 = sha256_bytes(profile_bytes)
@@ -284,14 +305,27 @@ class RecordValidator:
             findings.extend(_schema_findings(record, rendered, uses))
         if not findings:
             findings.extend(_integrity_findings(record, self._profile))
+        semantic_report: dict[str, Any] = {"contract_version": 1, "status": "invalid_record", "checks": []}
         if not findings:
             verified: set[str] = set()
-            for grounder in self.grounders:
-                if hasattr(grounder, "verified_items"):
+            verified_quotes: set[str] = set()
+            quote_findings: dict[int, list[Finding]] = {}
+            for index, grounder in enumerate(self.grounders):
+                quote_check = getattr(grounder, "check_with_verified_quotes", None) if self.semantic_support else None
+                if quote_check is not None:
+                    quote_findings[index], quoted = quote_check(record)
+                    verified_quotes.update(quoted)
+                    verified.update(quoted)
+                elif hasattr(grounder, "verified_items"):
                     verified |= set(grounder.verified_items(record))
             findings.extend(evaluate_profile(record, self._profile, verified))
-            for grounder in self.grounders:  # only structurally sound records are compared with their source
-                findings.extend(grounder.check(record))
+            for index, grounder in enumerate(self.grounders):
+                findings.extend(quote_findings[index] if index in quote_findings else grounder.check(record))
+            if self.semantic_support:
+                checks, semantic_findings = self.semantic_support.check(
+                    record, _usable_quotes(record, verified_quotes, findings))
+                findings.extend(semantic_findings)
+                semantic_report.update(status="completed", checks=checks)
         decisions = decide_uses(uses, findings)
         overall = ("rejected" if not decisions or any(f.severity == "error" for f in findings) else
                    "review_required" if any(x["admission_status"] == "review_required" for x in decisions) else "admitted")
@@ -307,9 +341,12 @@ class RecordValidator:
         }
         if self.grounders:  # reports without grounding keep their exact previous shape
             report["grounding"] = [grounder.name for grounder in self.grounders]
+        if self.semantic_support:
+            report["semantic_support"] = semantic_report
         return report
 
 
 def validate_record(record: Any, *, profile: str | Path = "general", schema_path: Path | None = None,
-                    grounders: Sequence[Any] = ()) -> dict[str, Any]:
-    return RecordValidator(profile=profile, schema_path=schema_path, grounders=grounders).validate(record)
+                    grounders: Sequence[Any] = (), semantic_support: bool | SemanticSupportChecker = False) -> dict[str, Any]:
+    return RecordValidator(profile=profile, schema_path=schema_path, grounders=grounders,
+                           semantic_support=semantic_support).validate(record)

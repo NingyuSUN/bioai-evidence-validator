@@ -43,6 +43,7 @@ nav:
       - Profiles: PROFILES.md
       - EvidPort evidence library: EVIDENCE_LIBRARY.md
       - Local MCP validation: EVIDENCE_MCP.md
+      - Semantic support: SEMANTIC_SUPPORT.md
       - Community profiles: community-profiles.md
   - Benchmarks:
       - ClinVar germline classifications: benchmarks/clinvar.md

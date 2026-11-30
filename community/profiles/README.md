@@ -7,6 +7,7 @@ compared with its expected outcome.
 | Profile | Domain | Maintainer |
 |---|---|---|
 | [`_template`](_template/) | Synthetic protein–protein interaction example to copy | project |
+| [`gene-disease-validity`](gene-disease-validity/README.md) | ClinGen-style gene–disease curation | project |
 
 ## Add a profile
 

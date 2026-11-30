@@ -472,3 +472,47 @@ def test_unaccepted_server_route_never_hides_a_quotation_the_library_does_not_ho
 
     report, _ = run(fixture, monkeypatch, record=record, change=claim)
     assert report["overall_status"] == "rejected" and "BEV017" in rules(report)
+
+
+@pytest.mark.parametrize("approved", [False, True])
+def test_semantic_support_only_evaluates_locally_verified_quotes(fixture, monkeypatch, approved):
+    record = fixture["record"]
+    record["profile_id"] = "general"
+    record["requested_uses"] = ["research_summary"]
+    record.pop("adjudications", None)
+    record["statement"]["subject"]["label"] = "All synthetic controls"
+    record["statement"]["predicate"] = "showed"
+    record["statement"]["object"]["label"] = "dose 1.25 mg"
+    record["statement"]["scope"] = ["condition:explicitly simulated conditions"]
+    record["evidence_items"][0]["scope"] = record["statement"]["scope"]
+    if approved:
+        approve(fixture)
+    report, _ = run(fixture, monkeypatch, profile="general", semantic_support=True)
+    check, = report["semantic_support"]["checks"]
+    assert check["quote_verified"] is approved
+    assert check["label"] == ("supported" if approved else "unassessable")
+    assert report["overall_status"] == ("admitted" if approved else "review_required")
+
+
+def test_mcp_cli_semantic_support_does_not_use_quotes_with_comparison_errors(fixture, monkeypatch, capsys):
+    approve(fixture)
+
+    def change(name, result):
+        if name == bridge.GET_TOOL:
+            result.structured_content["text"] += " altered"
+        return result
+
+    connect(monkeypatch, Client(fixture["store"], change))
+    config = fixture["tmp"] / "server.json"
+    record = fixture["tmp"] / "record.json"
+    config.write_text(json.dumps({"command": sys.executable, "args": []}), encoding="utf-8")
+    record.write_text(json.dumps(fixture["record"]), encoding="utf-8")
+    code = bridge.main(["--server-config", str(config), "--evidence-library", str(fixture["store"].root),
+                        "--record", str(record), "--semantic-support"])
+    assert code == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["evidence_mcp"]["status"] == "comparison_failed"
+    assert report["evidence_library"]["checks"][0]["verified"] is True
+    check, = report["semantic_support"]["checks"]
+    assert check["quote_verified"] is False
+    assert check["reason"] == "quote_not_verified"

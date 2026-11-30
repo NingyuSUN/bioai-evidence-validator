@@ -220,7 +220,7 @@ class EvidenceLibraryGrounder:
             code = "BEV017" if "Citation block does not exist" in str(exc) else "BEV014"
             return {**result, "rule": code, "reason": "Evidence library check failed: " + str(exc)}
 
-    def _evaluate(self, record: dict) -> tuple[list, set[str]]:
+    def check_with_verified_quotes(self, record: dict) -> tuple[list, set[str]]:
         sources = {source["id"]: source for source in record["source_artifacts"]}
         findings, verified, checks = [], set(), []
         for index, item in enumerate(record["evidence_items"]):
@@ -237,7 +237,7 @@ class EvidenceLibraryGrounder:
         return findings, verified
 
     def check(self, record: dict) -> list:
-        return self._evaluate(record)[0]
+        return self.check_with_verified_quotes(record)[0]
 
     def verified_items(self, record: dict) -> set[str]:
-        return self._evaluate(record)[1]
+        return self.check_with_verified_quotes(record)[1]
