@@ -1,0 +1,217 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-147",
+  "variant": {
+    "gene": "PALB2",
+    "transcript": "NM_024675.4",
+    "ensembl_transcript_id": "ENST00000261584",
+    "mane_select": "NM_024675.4",
+    "locus_grch38": "chr16:23626250:A>C",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.2734T>G",
+    "hgvs_p": "p.Trp912Gly",
+    "protein_aliases": [
+      "p.Trp912Gly",
+      "Trp912Gly",
+      "W912G",
+      "p.W912G"
+    ],
+    "legacy_aliases": [
+      "NM_024675.4:c.2734T>G",
+      "W316G",
+      "W617G",
+      "W888G",
+      "W892G",
+      "W90G"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 7,
+    "total_exons": 13,
+    "cds_start": 2734,
+    "cds_end": 2734,
+    "protein_start": 912,
+    "protein_end": 912,
+    "domains": [
+      "2",
+      "2w18",
+      "3eu7",
+      "AF",
+      "PF16756",
+      "PTHR14662"
+    ]
+  },
+  "disease": {
+    "name": "PALB2-related hereditary breast and pancreatic cancer",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "16-23626250-A-C",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.562,
+    "alphamissense_score": 0.8798,
+    "alphamissense_class": null,
+    "cadd_phred": 26.2,
+    "sift_score": 0.0,
+    "polyphen_score": 1.0,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:41554690",
+      "pmid": "41554690",
+      "pmcid": "PMC12824253",
+      "title": "Site-saturation functional screens identify PALB2 missense variants associated with increased breast cancer risk.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824253/",
+      "sha256": "daaace6cda6959f0e1ddb9c80aef4cadaf34828a8dfaafdd0b74d54d13c7da3c",
+      "retrieval_tier": "gene_context",
+      "text": "Loss-of-function variants in PALB2 give rise to defects in DNA damage repair by homologous recombination (HR), increasing the risk of breast cancer in female carriers. Here we assay 84% of all possible missense variants in 11 out of 13 PALB2 exons using site-saturation functional screens with PARP inhibitor sensitivity as a readout for HR. These exons encode the coiled-coil and WD40 domains, which we identify as the minimal regions required for HR. Furthermore, we reveal the functional impact of 6718 missense variants, classifying 3904 variants as functional (58%), 2422 as intermediate (36%), and 392 as damaging (6%). A burden-type analysis shows that damaging missense variants in PALB2 are associated with a significantly increased risk of breast cancer, similar to that observed for truncating variants.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 167,
+          "sha256": "954e7f3c494fd58fe9e5fe6e94a4c97883d457385a653533b57842cc49748e18",
+          "hazards": [],
+          "text": "Loss-of-function variants in PALB2 give rise to defects in DNA damage repair by homologous recombination (HR), increasing the risk of breast cancer in female carriers."
+        },
+        {
+          "index": 2,
+          "start": 168,
+          "end": 341,
+          "sha256": "3c6baf2a4bfebbe76fc7a669c812bfca8d6e63eaabc98f40af1f37971868cbd7",
+          "hazards": [],
+          "text": "Here we assay 84% of all possible missense variants in 11 out of 13 PALB2 exons using site-saturation functional screens with PARP inhibitor sensitivity as a readout for HR."
+        },
+        {
+          "index": 3,
+          "start": 342,
+          "end": 452,
+          "sha256": "00246b88ad191628d3fe7787638baa535a7c29328947fb1cc020e3f28072d434",
+          "hazards": [],
+          "text": "These exons encode the coiled-coil and WD40 domains, which we identify as the minimal regions required for HR."
+        },
+        {
+          "index": 4,
+          "start": 453,
+          "end": 625,
+          "sha256": "ee9596c238e0430b5a6330a0e31dd5ff2797aaf41819e6fe515747b71e291d89",
+          "hazards": [],
+          "text": "Furthermore, we reveal the functional impact of 6718 missense variants, classifying 3904 variants as functional (58%), 2422 as intermediate (36%), and 392 as damaging (6%)."
+        },
+        {
+          "index": 5,
+          "start": 626,
+          "end": 814,
+          "sha256": "e8ed40d012c65a7e561c441cf650bdd6f0989f0ec6af560f53ed3b5461b549b1",
+          "hazards": [],
+          "text": "A burden-type analysis shows that damaging missense variants in PALB2 are associated with a significantly increased risk of breast cancer, similar to that observed for truncating variants."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41109346",
+      "pmid": "41109346",
+      "pmcid": "PMC12686622",
+      "title": "Mutagenesis of the PALB2 WD40 domain identifies variants defective in interaction with BRCA2 and DNA repair.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12686622/",
+      "sha256": "b0766a3d3d67eee9bf82d1f0413d0ef83b889639bce0f048e973385b342d94a6",
+      "retrieval_tier": "gene_context",
+      "text": "PALB2 (Partner and Localizer of BRCA2) is a tumor suppressor gene in which germline pathogenic variants predispose to breast and pancreatic cancer. The PALB2 protein is critical for maintaining genome integrity and plays a significant role in homologous recombination DNA repair by recruiting BRCA2 to sites of damage via the PALB2 WD40 domain. However, the impact of most PALB2 WD40 missense variants on PALB2 activity, the BRCA2 interaction, and predisposition to cancer remains poorly explored. We identified variants that disrupt binding to BRCA2, promote PALB2 subcellular mislocalization, and protein instability. We also identified nine variants with a severe impact on BRCA2 binding and homologous recombination repair. We propose that these variants, which consistently show loss of function in different functional assays, represent pathogenic cancer predisposing variants.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 147,
+          "sha256": "7f070ba78a4d893ffbcfde6be079be41b96ba70deac63e0903774ad5a452b6da",
+          "hazards": [],
+          "text": "PALB2 (Partner and Localizer of BRCA2) is a tumor suppressor gene in which germline pathogenic variants predispose to breast and pancreatic cancer."
+        },
+        {
+          "index": 2,
+          "start": 148,
+          "end": 344,
+          "sha256": "88f5680646609e0a471324396ee823d419316cec099139a7b200c4b1fe50c73a",
+          "hazards": [],
+          "text": "The PALB2 protein is critical for maintaining genome integrity and plays a significant role in homologous recombination DNA repair by recruiting BRCA2 to sites of damage via the PALB2 WD40 domain."
+        },
+        {
+          "index": 3,
+          "start": 345,
+          "end": 497,
+          "sha256": "99cb4aa327fd45e11f40601e02ee9380183290317a615e3f593d8cd3baf408b6",
+          "hazards": [],
+          "text": "However, the impact of most PALB2 WD40 missense variants on PALB2 activity, the BRCA2 interaction, and predisposition to cancer remains poorly explored."
+        },
+        {
+          "index": 4,
+          "start": 498,
+          "end": 619,
+          "sha256": "6e24d1b5610c7f5bde2c6f60e094539f04d5ed4f7fe6dc5916bf62f6348dff25",
+          "hazards": [],
+          "text": "We identified variants that disrupt binding to BRCA2, promote PALB2 subcellular mislocalization, and protein instability."
+        },
+        {
+          "index": 5,
+          "start": 620,
+          "end": 727,
+          "sha256": "132222b7279cacd5c63be5d14a5a58696339420e61023cc64c66565a7c3c87c9",
+          "hazards": [],
+          "text": "We also identified nine variants with a severe impact on BRCA2 binding and homologous recombination repair."
+        },
+        {
+          "index": 6,
+          "start": 728,
+          "end": 883,
+          "sha256": "3688b66210819e75175d303f2f2f78c6f1dfef1ead0edbcdbc38374c0796076f",
+          "hazards": [],
+          "text": "We propose that these variants, which consistently show loss of function in different functional assays, represent pathogenic cancer predisposing variants."
+        }
+      ]
+    }
+  ]
+}

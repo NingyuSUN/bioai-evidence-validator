@@ -1,0 +1,238 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-129",
+  "variant": {
+    "gene": "MYO7A",
+    "transcript": "NM_000260.4",
+    "ensembl_transcript_id": "ENST00000409709",
+    "mane_select": "NM_000260.4",
+    "locus_grch38": "chr11:77172799:T>C",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1849T>C",
+    "hgvs_p": "p.Ser617Pro",
+    "protein_aliases": [
+      "p.Ser617Pro",
+      "Ser617Pro",
+      "S617P",
+      "p.S617P"
+    ],
+    "legacy_aliases": [
+      "NM_000260.4(MYO7A):c.1849T>C",
+      "S617P",
+      "S606P"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 16,
+    "total_exons": 49,
+    "cds_start": 1849,
+    "cds_end": 1849,
+    "protein_start": 617,
+    "protein_end": 617,
+    "domains": [
+      "1",
+      "3",
+      "AF",
+      "PF00063",
+      "PS51456",
+      "PTHR22692"
+    ]
+  },
+  "disease": {
+    "name": "Usher syndrome type 1B",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "11-77172799-T-C",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 8,
+    "overall_an": 1557600,
+    "overall_af": 5.14e-06,
+    "popmax_population": "sas",
+    "popmax_ac": 8,
+    "popmax_an": 84244,
+    "popmax_af": 9.496e-05,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 73222,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 51848,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 41286,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 1150992,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 8,
+        "an": 84244,
+        "af": 9.496e-05
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.922,
+    "alphamissense_score": 0.9992,
+    "alphamissense_class": null,
+    "cadd_phred": 29.2,
+    "sift_score": 0.0,
+    "polyphen_score": 0.86,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:41359850",
+      "pmid": "41359850",
+      "pmcid": "PMC12718389",
+      "title": "Genetics of prelingual isolated deafness and Usher syndrome in the Maghreb and Jordan: Harnessing the potential of homozygosity.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718389/",
+      "sha256": "ebf47f2a89c33fd2538bf10804606e3871c631819aab87df1fadf14e311bf9c6",
+      "retrieval_tier": "allele_specific",
+      "text": "We investigated the potential of protein modifications due to USH1/DFNB mutations for distinguishing between DFNB and USH1 hypomorphic-like mutations. Twelve of the 16 DFNB mutations affected highly conserved residues, the other four affecting weakly to moderately conserved residues (Fig. 3 and SI Appendix, Fig. All affected amino acid residues were highly conserved throughout evolution (SI Appendix, Fig. The effect of DFNB and USH1 hypomorphic-like mutations on the 3D structure of the corresponding proteins was investigated. The normal 3D structures of the regions carrying these mutations have been established by X-ray crystallography (12/20) or predicted by AlphaFold2 (7/20) (for local confidence of AlphaFold2, see SI Appendix, Methods). For the USH1 hypomorphic-like mutations of MYO7A, the amino acid substitutions due to Pro1243Leu and Pro1887Leu were predicted to cause steric clashes and Ser617Pro was predicted to disrupt an α-helix (42) (Fig. 3). The Asp2148Asn, an USH1 hypomorphic-like mutation in CDH23 [Asp2125Asn in reference (36)] located in the XDX motif of EC20, causes the loss of interaction between aspartate and Ca2+, reducing the affinity of the region for Ca2+, which probably affects the mechanical rigidity of the region and, consequently, the transfer of sound forces to the mechanoelectrical transduction channel (Fig. 3 and SI Appendix, Table S11).",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 150,
+          "sha256": "907bffd3ffb7f2ded28a4eebe2600cd88aefde99b88aceb38c4f5b0d6b278263",
+          "hazards": [],
+          "text": "We investigated the potential of protein modifications due to USH1/DFNB mutations for distinguishing between DFNB and USH1 hypomorphic-like mutations."
+        },
+        {
+          "index": 2,
+          "start": 151,
+          "end": 313,
+          "sha256": "7f72db687c2c5fcc25f0eafba9108b56958effdd8049db5c70ad0df14c667387",
+          "hazards": [],
+          "text": "Twelve of the 16 DFNB mutations affected highly conserved residues, the other four affecting weakly to moderately conserved residues (Fig. 3 and SI Appendix, Fig."
+        },
+        {
+          "index": 3,
+          "start": 314,
+          "end": 408,
+          "sha256": "a30045bf99fb2ea77c9c7bdec0942a0c4272d3790e0c3a3abb7e53b61e95de8a",
+          "hazards": [],
+          "text": "All affected amino acid residues were highly conserved throughout evolution (SI Appendix, Fig."
+        },
+        {
+          "index": 4,
+          "start": 409,
+          "end": 531,
+          "sha256": "e13d7653dba01fcc08fdca3941da92a59ff7b19d699cc5b2f4d7714ae81ef1a8",
+          "hazards": [],
+          "text": "The effect of DFNB and USH1 hypomorphic-like mutations on the 3D structure of the corresponding proteins was investigated."
+        },
+        {
+          "index": 5,
+          "start": 532,
+          "end": 749,
+          "sha256": "16549adcf8204cd865fc124e364d1b2406fdccb594fa720d6aa3fcfdbe5f6a68",
+          "hazards": [],
+          "text": "The normal 3D structures of the regions carrying these mutations have been established by X-ray crystallography (12/20) or predicted by AlphaFold2 (7/20) (for local confidence of AlphaFold2, see SI Appendix, Methods)."
+        },
+        {
+          "index": 6,
+          "start": 750,
+          "end": 965,
+          "sha256": "05691c4ccad6c43a72e3274b41ad5d3958ff49dbc8f0374a25c1cacfa8baa132",
+          "hazards": [],
+          "text": "For the USH1 hypomorphic-like mutations of MYO7A, the amino acid substitutions due to Pro1243Leu and Pro1887Leu were predicted to cause steric clashes and Ser617Pro was predicted to disrupt an α-helix (42) (Fig. 3)."
+        },
+        {
+          "index": 7,
+          "start": 966,
+          "end": 1386,
+          "sha256": "a63c1674d6472a3a51a0ba90feeb8ec88747c376c60d8001693330770773cbc5",
+          "hazards": [],
+          "text": "The Asp2148Asn, an USH1 hypomorphic-like mutation in CDH23 [Asp2125Asn in reference (36)] located in the XDX motif of EC20, causes the loss of interaction between aspartate and Ca2+, reducing the affinity of the region for Ca2+, which probably affects the mechanical rigidity of the region and, consequently, the transfer of sound forces to the mechanoelectrical transduction channel (Fig. 3 and SI Appendix, Table S11)."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42569614",
+      "pmid": "42569614",
+      "pmcid": "PMC13450680",
+      "title": "Compound heterozygous splicing and missense variants in &lt;i&gt;MYO7A&lt;/i&gt; in a Chinese patient with Usher syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13450680/",
+      "sha256": "1eb2e82fca02d1db6d41ca2ae624ba5caf705346c33e0fa5fc02237874235267",
+      "retrieval_tier": "gene_context",
+      "text": "Objective The objectives of the present study were to identify the genetic variations in a Chinese patient with Usher syndrome and to determine the pathogenicity of the identified variations. Methods Whole-exome sequencing was performed for the proband. Alphafold3 and PyMOL software were used to determine the impact of a variation on three-dimensional protein structure. A Minigene Splicing Assay was performed to investigate the impact of a variant on MYO7A splicing. Results Two compound heterozygous missense and splicing variations of MYO7A (NM_000260:c.487G > A:p.G163R, rs1472566324 and c.2187 + 2_2187 + 8del, rs1416744060) were identified in the proband. After glycine (G, WT) is replaced by arginine (R, rs1472566324), arginine forms additional hydrogen bonds with the surrounding amino acids. In the Minigene Splicing Assay, abnormal splicing bodies (associated with an Exon18 jump) were observed in the mutant plasmids (rs1416744060).",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 191,
+          "sha256": "59b25fd47284c5d977ac45cb523d43f21220d8acd857d1b60d5c29eca8a23f6c",
+          "hazards": [],
+          "text": "Objective The objectives of the present study were to identify the genetic variations in a Chinese patient with Usher syndrome and to determine the pathogenicity of the identified variations."
+        },
+        {
+          "index": 2,
+          "start": 192,
+          "end": 253,
+          "sha256": "7615d4893f96ad32f6b5c3937bbc4ee7b02728e1724b185ab279d4236670642d",
+          "hazards": [],
+          "text": "Methods Whole-exome sequencing was performed for the proband."
+        },
+        {
+          "index": 3,
+          "start": 254,
+          "end": 372,
+          "sha256": "3fb7adbfe40d66bc8dbabc51c7ab6206f34419dd55586d8b1f4207e9c75198a1",
+          "hazards": [],
+          "text": "Alphafold3 and PyMOL software were used to determine the impact of a variation on three-dimensional protein structure."
+        },
+        {
+          "index": 4,
+          "start": 373,
+          "end": 470,
+          "sha256": "90c19b3784beca4e89193676aefc9ef9bd7c9d55e003112c760d2d83b0b0b9e6",
+          "hazards": [],
+          "text": "A Minigene Splicing Assay was performed to investigate the impact of a variant on MYO7A splicing."
+        },
+        {
+          "index": 5,
+          "start": 471,
+          "end": 664,
+          "sha256": "85822ef07ee839c6224c526cb7625a26cb8aead67f0bb2b67290590ca5017dee",
+          "hazards": [],
+          "text": "Results Two compound heterozygous missense and splicing variations of MYO7A (NM_000260:c.487G > A:p.G163R, rs1472566324 and c.2187 + 2_2187 + 8del, rs1416744060) were identified in the proband."
+        },
+        {
+          "index": 6,
+          "start": 665,
+          "end": 804,
+          "sha256": "4dd77fd2d35cccc6d1e3083d62f1be0685bc2c100713d1276eaedf8930aba974",
+          "hazards": [],
+          "text": "After glycine (G, WT) is replaced by arginine (R, rs1472566324), arginine forms additional hydrogen bonds with the surrounding amino acids."
+        },
+        {
+          "index": 7,
+          "start": 805,
+          "end": 947,
+          "sha256": "47dc290869f90d5a0ca09e8ffe90b0d764c153b18af64d91075fe7927273a011",
+          "hazards": [],
+          "text": "In the Minigene Splicing Assay, abnormal splicing bodies (associated with an Exon18 jump) were observed in the mutant plasmids (rs1416744060)."
+        }
+      ]
+    }
+  ]
+}

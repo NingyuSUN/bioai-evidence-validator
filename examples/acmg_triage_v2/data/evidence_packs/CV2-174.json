@@ -1,0 +1,238 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-174",
+  "variant": {
+    "gene": "SCN1A",
+    "transcript": "NM_001165963.4",
+    "ensembl_transcript_id": "ENST00000674923",
+    "mane_select": "NM_001165963.4",
+    "locus_grch38": "chr2:166045207:G>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1498C>T",
+    "hgvs_p": "p.Arg500Trp",
+    "protein_aliases": [
+      "p.Arg500Trp",
+      "Arg500Trp",
+      "R500W",
+      "p.R500W"
+    ],
+    "legacy_aliases": [
+      "NM_001165963.4(SCN1A):c.1498C>T",
+      "p.Arg500Trp",
+      "R500W",
+      "R499W"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 13,
+    "total_exons": 29,
+    "cds_start": 1498,
+    "cds_end": 1498,
+    "protein_start": 500,
+    "protein_end": 500,
+    "domains": [
+      "7dtd",
+      "AF",
+      "CYTOPLASMIC_DOMAIN",
+      "PTHR10037",
+      "mobidb"
+    ]
+  },
+  "disease": {
+    "name": "SCN1A-related seizure disorder",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "2-166045207-G-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 9,
+    "overall_an": 1613756,
+    "overall_af": 5.58e-06,
+    "popmax_population": "nfe",
+    "popmax_ac": 7,
+    "popmax_an": 1180010,
+    "popmax_af": 5.93e-06,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 74802,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 59966,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 44886,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 7,
+        "an": 1180010,
+        "af": 5.93e-06
+      },
+      "sas": {
+        "ac": 0,
+        "an": 91078,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": 0.7546,
+    "alphamissense_class": null,
+    "cadd_phred": 24.4,
+    "sift_score": 0.0,
+    "polyphen_score": 0.995,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:39568674",
+      "pmid": "39568674",
+      "pmcid": "PMC11576416",
+      "title": "De novo SCN1A missense variant in a patient with Parkinson's disease.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2024,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576416/",
+      "sha256": "b668fb14e2cf911e760d42a264d5e0c80ea656fbaa994810e586bfcad8ca9788",
+      "retrieval_tier": "allele_specific",
+      "text": "Background Variants in a gene encoding sodium voltage-gated channel alpha subunit 1 (SCN1A) are known to cause a broad clinical spectrum of epilepsy and associated features, including Dravet syndrome (MIM 607208), non-Dravet developmental and epileptic encephalopathy (MIM 619317), familial febrile seizures (MIM 604403), familial hemiplegic migraine (MIM 609634), and generalized epilepsy with febrile seizures (MIM 604403). Methods In this study, we examined a patient with Parkinson's disease (PD) without any clinical manifestations of epilepsy and associated features. Genomic nucleic acid was extracted, and a complete coding sequence of the human genome (whole-exome sequencing) was sequenced. Moreover, Sanger sequencing of variants of interest was performed to validate the exome-discovered variants. Results We identified a heterozygous pathogenic missense mutation (c.1498C>T; p.Arg500Trp) in the SCN1A gene in the patient using the whole-exome sequencing approach. The onset of PD features in our patient occurred at the age of 30 years. Biochemical investigations were carried out to rule out any secondary cause of the disease, including Wilson's disease or another metabolic disorder.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 425,
+          "sha256": "22a3bef1a4e4d90ac174b1d38fa24df8581b57d0c9bfa2fae85d15fdc927c615",
+          "hazards": [],
+          "text": "Background Variants in a gene encoding sodium voltage-gated channel alpha subunit 1 (SCN1A) are known to cause a broad clinical spectrum of epilepsy and associated features, including Dravet syndrome (MIM 607208), non-Dravet developmental and epileptic encephalopathy (MIM 619317), familial febrile seizures (MIM 604403), familial hemiplegic migraine (MIM 609634), and generalized epilepsy with febrile seizures (MIM 604403)."
+        },
+        {
+          "index": 2,
+          "start": 426,
+          "end": 573,
+          "sha256": "832f4b096db8a9d30011458fee65ed26d42dbff9a7493bb76c10cad3050d599a",
+          "hazards": [],
+          "text": "Methods In this study, we examined a patient with Parkinson's disease (PD) without any clinical manifestations of epilepsy and associated features."
+        },
+        {
+          "index": 3,
+          "start": 574,
+          "end": 700,
+          "sha256": "aa9a4f72d695913af01f1134d57dc33c774d61d7cf8386833adb26d5f63e5286",
+          "hazards": [],
+          "text": "Genomic nucleic acid was extracted, and a complete coding sequence of the human genome (whole-exome sequencing) was sequenced."
+        },
+        {
+          "index": 4,
+          "start": 701,
+          "end": 809,
+          "sha256": "f85f3139c3cc411fd880dfb3272e1d93b829d4ba1315a4bc61cad08498551784",
+          "hazards": [],
+          "text": "Moreover, Sanger sequencing of variants of interest was performed to validate the exome-discovered variants."
+        },
+        {
+          "index": 5,
+          "start": 810,
+          "end": 976,
+          "sha256": "285a83a802bd6d165e62e8c7ea8fc75860b03b5f35003d6f82a1ec0f32a581f1",
+          "hazards": [],
+          "text": "Results We identified a heterozygous pathogenic missense mutation (c.1498C>T; p.Arg500Trp) in the SCN1A gene in the patient using the whole-exome sequencing approach."
+        },
+        {
+          "index": 6,
+          "start": 977,
+          "end": 1049,
+          "sha256": "2e3cdcdf050bcb489c0021700adc93ca38eb51fe2a4b5694c0a194013bafb099",
+          "hazards": [],
+          "text": "The onset of PD features in our patient occurred at the age of 30 years."
+        },
+        {
+          "index": 7,
+          "start": 1050,
+          "end": 1199,
+          "sha256": "4d47a654418f1dea4e7d80a50c6cbbc52d0fc31ce6d7ccdb0cb6d95238fbbc3d",
+          "hazards": [],
+          "text": "Biochemical investigations were carried out to rule out any secondary cause of the disease, including Wilson's disease or another metabolic disorder."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42555244",
+      "pmid": "42555244",
+      "pmcid": "PMC13768896",
+      "title": "Oligogenic inheritance in epilepsy: A systematic exome-wide analysis.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13768896/",
+      "sha256": "f0e0725e6592da0146f657a72c4143e5c27bde3532b7a711e881e5334e317232",
+      "retrieval_tier": "allele_specific",
+      "text": "Familial segregation was confirmed in two families. ANO4 p.(Val528Met) was present in 20 affected family members. 15 The patient with the homozygous SCN1A p.(Arg500Trp) variant had febrile seizures, speech delay, attention‐deficit/hyperactivity disorder, and learning disability. He developed generalized tonic–clonic seizures at age 11 years, and at 33 years was treated with lacosamide, perampanel, and vagal nerve stimulation and had several seizures per month. He was reported to have seizure aggravation on cenobamate. His parents were first cousins and had no epilepsy. He had seven siblings, all of whom had febrile seizures. The SCN1A variant was heterozygous in the mother and in one sister (father and other siblings were not tested).",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 51,
+          "sha256": "2bcc42fdb2142763599b955b2928e1fbe04a5bb49f64a270d24e52718b07fea5",
+          "hazards": [],
+          "text": "Familial segregation was confirmed in two families."
+        },
+        {
+          "index": 2,
+          "start": 52,
+          "end": 279,
+          "sha256": "6f7f0e24e9ca675c34e9d02addb9670378f19d3d72db9086b7f4b0d88aebf6fd",
+          "hazards": [],
+          "text": "ANO4 p.(Val528Met) was present in 20 affected family members. 15 The patient with the homozygous SCN1A p.(Arg500Trp) variant had febrile seizures, speech delay, attention‐deficit/hyperactivity disorder, and learning disability."
+        },
+        {
+          "index": 3,
+          "start": 280,
+          "end": 464,
+          "sha256": "ea4e894986b258f0ded6009c09a2216dea146adf9d9a86154057d45d888dd782",
+          "hazards": [],
+          "text": "He developed generalized tonic–clonic seizures at age 11 years, and at 33 years was treated with lacosamide, perampanel, and vagal nerve stimulation and had several seizures per month."
+        },
+        {
+          "index": 4,
+          "start": 465,
+          "end": 523,
+          "sha256": "3a81a352da93b63a1394ca0ed96089a579bdd076c9a0baf65dcd1ceefb09ee46",
+          "hazards": [],
+          "text": "He was reported to have seizure aggravation on cenobamate."
+        },
+        {
+          "index": 5,
+          "start": 524,
+          "end": 575,
+          "sha256": "f92922bd1e3f1c8ed7c609ee4e815dc11896c4fec6bc124e92497bc7e7cd3796",
+          "hazards": [],
+          "text": "His parents were first cousins and had no epilepsy."
+        },
+        {
+          "index": 6,
+          "start": 576,
+          "end": 632,
+          "sha256": "ffb369a473726f8d84857a3d389a5b37fac730a35c324227283f9a1b1b1fa813",
+          "hazards": [],
+          "text": "He had seven siblings, all of whom had febrile seizures."
+        },
+        {
+          "index": 7,
+          "start": 633,
+          "end": 744,
+          "sha256": "fd7f848d4d1d05907fd619a72dd0b705f6f5a8d57dd5bacc6c21a10af14567bf",
+          "hazards": [],
+          "text": "The SCN1A variant was heterozygous in the mother and in one sister (father and other siblings were not tested)."
+        }
+      ]
+    }
+  ]
+}

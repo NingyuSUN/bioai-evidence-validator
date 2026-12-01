@@ -1,0 +1,241 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-086",
+  "variant": {
+    "gene": "LDLR",
+    "transcript": "NM_000527.5",
+    "ensembl_transcript_id": "ENST00000558518",
+    "mane_select": "NM_000527.5",
+    "locus_grch38": "chr19:11113418:T>C",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1327T>C",
+    "hgvs_p": "p.Trp443Arg",
+    "protein_aliases": [
+      "p.Trp443Arg",
+      "Trp443Arg",
+      "W443R",
+      "p.W443R"
+    ],
+    "legacy_aliases": [
+      "NM_000527.5(LDLR):c.1327T>C",
+      "p.Trp443Arg",
+      "W275R",
+      "W316R",
+      "W402R",
+      "W443R"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 9,
+    "total_exons": 18,
+    "cds_start": 1327,
+    "cds_end": 1327,
+    "protein_start": 443,
+    "protein_end": 443,
+    "domains": [
+      "1ijq",
+      "1n7d",
+      "2",
+      "3m0c",
+      "3p5b",
+      "3p5c"
+    ]
+  },
+  "disease": {
+    "name": "Familial hypercholesterolemia",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "19-11113418-T-C",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": 0.9929,
+    "alphamissense_class": null,
+    "cadd_phred": 31.0,
+    "sift_score": 0.0,
+    "polyphen_score": 1.0,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:36901902",
+      "pmid": "36901902",
+      "pmcid": "PMC10003201",
+      "title": "Calling and Phasing of Single-Nucleotide and Structural Variants of the LDLR Gene Using Oxford Nanopore MinION.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2023,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10003201/",
+      "sha256": "d7c9072d1d80b09e9c67ca7fa2a75eeeb6f531812e8e12f8e69f2447590277d6",
+      "retrieval_tier": "allele_specific",
+      "text": "The LDLR locus has clinical significance for lipid metabolism, Mendelian familial hypercholesterolemia (FH), and common lipid metabolism-related diseases (coronary artery disease and Alzheimer's disease), but its intronic and structural variants are underinvestigated. The aim of this study was to design and validate a method for nearly complete sequencing of the LDLR gene using long-read Oxford Nanopore sequencing technology (ONT). Five PCR amplicons from LDLR of three patients with compound heterozygous FH were analyzed. We used standard workflows of EPI2ME Labs for variant calling. All rare missense and small deletion variants detected previously by massively parallel sequencing and Sanger sequencing were identified using ONT. One patient had a 6976 bp deletion (exons 15 and 16) that was detected by ONT with precisely located breakpoints between AluY and AluSx1 . Trans -heterozygous associations between mutation c.530C>T and c.1054T>C, c.2141-966_2390-330del, and c.1327T>C, and between mutations c.1246C>T and c.940+3_940+6del of LDLR , were confirmed.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 268,
+          "sha256": "27352056f7f48fa796a18a806e903a41b6b44a91b709f4bbf65fd3ced3827976",
+          "hazards": [],
+          "text": "The LDLR locus has clinical significance for lipid metabolism, Mendelian familial hypercholesterolemia (FH), and common lipid metabolism-related diseases (coronary artery disease and Alzheimer's disease), but its intronic and structural variants are underinvestigated."
+        },
+        {
+          "index": 2,
+          "start": 269,
+          "end": 435,
+          "sha256": "496b8b82c3c70846469aecca9760eacdc53ea28df8dc54cd99d4ed117d659bc0",
+          "hazards": [],
+          "text": "The aim of this study was to design and validate a method for nearly complete sequencing of the LDLR gene using long-read Oxford Nanopore sequencing technology (ONT)."
+        },
+        {
+          "index": 3,
+          "start": 436,
+          "end": 527,
+          "sha256": "5a416c14957a442ab509a834ffd898aebd528aff39e95ec181f544b0be7fb3ad",
+          "hazards": [],
+          "text": "Five PCR amplicons from LDLR of three patients with compound heterozygous FH were analyzed."
+        },
+        {
+          "index": 4,
+          "start": 528,
+          "end": 590,
+          "sha256": "af48aa702c64a2549a4fcb136f06300c53841b1f53b0d2b83357b4d3d11e5ed8",
+          "hazards": [],
+          "text": "We used standard workflows of EPI2ME Labs for variant calling."
+        },
+        {
+          "index": 5,
+          "start": 591,
+          "end": 738,
+          "sha256": "e50c557b899f8d27a937ab6d0cf8c8f838b6e6a8909f791a33bbd166cabad028",
+          "hazards": [],
+          "text": "All rare missense and small deletion variants detected previously by massively parallel sequencing and Sanger sequencing were identified using ONT."
+        },
+        {
+          "index": 6,
+          "start": 739,
+          "end": 877,
+          "sha256": "60a5660dd2db62e79f47300b7c56d57d9fe9a34f484c2a1086e5d18393b2d89b",
+          "hazards": [],
+          "text": "One patient had a 6976 bp deletion (exons 15 and 16) that was detected by ONT with precisely located breakpoints between AluY and AluSx1 ."
+        },
+        {
+          "index": 7,
+          "start": 878,
+          "end": 1069,
+          "sha256": "54296f6e56969ccf288723c1e0739fff9eba3835df186852e0d9f43d952660a6",
+          "hazards": [],
+          "text": "Trans -heterozygous associations between mutation c.530C>T and c.1054T>C, c.2141-966_2390-330del, and c.1327T>C, and between mutations c.1246C>T and c.940+3_940+6del of LDLR , were confirmed."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41843552",
+      "pmid": "41843552",
+      "pmcid": "PMC13008246",
+      "title": "Functional interrogation of candidate cis-regulatory elements at the LDLR locus.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13008246/",
+      "sha256": "60120d616ec4695311ad2883bf1df0101c2fc5e0fc7cda6572d495cb9f7042ae",
+      "retrieval_tier": "gene_context",
+      "text": "Regulation of LDLR gene expression plays an important role in the development of atherosclerotic diseases including heart attack and stroke. Although LDLR regulation by sterol response elements has been well characterized, the functional significance of other noncoding regions at the LDLR locus remains poorly defined. In this study, we developed and applied a high throughput CRISPR screen to test the functional importance of candidate LDLR cis-regulatory elements (CREs) in their native genomic context. In total, we found 25 discrete regions to exhibit a significant impact on LDLR expression. For one of these regions with particularly strong activity in the first intron, we validated the presence of an enhancer by confirming that its disruption reduced endogenous LDLR expression while its insertion upstream of a minimal promoter augmented reporter gene expression. We then applied a massively parallel reporter assay to fine map enhancer activity within this region to a 129 bp interval that is highly conserved among vertebrates, exhibits biochemical hallmarks of enhancer activity, is enriched for transcription factor binding motifs, and contains a common genetic variant (rs57217136) that has been associated with human LDL cholesterol levels by genome-wide association studies. Overall, these findings demonstrate the power of CRISPR screening to interrogate candidate CREs and clarify the functional landscape of noncoding sequences at the LDLR locus.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 140,
+          "sha256": "b817c9276d50f072db98800e1f80f57a4609ef1c1b9bcc44a9a17c185dba0d79",
+          "hazards": [],
+          "text": "Regulation of LDLR gene expression plays an important role in the development of atherosclerotic diseases including heart attack and stroke."
+        },
+        {
+          "index": 2,
+          "start": 141,
+          "end": 319,
+          "sha256": "58691b029f15d3e714f7677f155e2540b118b41ad233f02f9062ba72c9eac53f",
+          "hazards": [],
+          "text": "Although LDLR regulation by sterol response elements has been well characterized, the functional significance of other noncoding regions at the LDLR locus remains poorly defined."
+        },
+        {
+          "index": 3,
+          "start": 320,
+          "end": 507,
+          "sha256": "1de28194ee463d41b36ce37a1a7cee66c5b3df4bf62f0a8afb66c0396d9941bc",
+          "hazards": [],
+          "text": "In this study, we developed and applied a high throughput CRISPR screen to test the functional importance of candidate LDLR cis-regulatory elements (CREs) in their native genomic context."
+        },
+        {
+          "index": 4,
+          "start": 508,
+          "end": 598,
+          "sha256": "4739c9f44eadc777206424d199052c2a767da4379135de0a6e064e4cdb52e634",
+          "hazards": [],
+          "text": "In total, we found 25 discrete regions to exhibit a significant impact on LDLR expression."
+        },
+        {
+          "index": 5,
+          "start": 599,
+          "end": 875,
+          "sha256": "d3d9e77723ee2e2c9a7ac5f87a4ebc72288096d057f5ca39736af5e84013494f",
+          "hazards": [],
+          "text": "For one of these regions with particularly strong activity in the first intron, we validated the presence of an enhancer by confirming that its disruption reduced endogenous LDLR expression while its insertion upstream of a minimal promoter augmented reporter gene expression."
+        },
+        {
+          "index": 6,
+          "start": 876,
+          "end": 1293,
+          "sha256": "e3eaa11a1e36f33c24e5a298f5abfe69d195d8a4c1d4869ca568bdf81f9f6b7e",
+          "hazards": [],
+          "text": "We then applied a massively parallel reporter assay to fine map enhancer activity within this region to a 129 bp interval that is highly conserved among vertebrates, exhibits biochemical hallmarks of enhancer activity, is enriched for transcription factor binding motifs, and contains a common genetic variant (rs57217136) that has been associated with human LDL cholesterol levels by genome-wide association studies."
+        },
+        {
+          "index": 7,
+          "start": 1294,
+          "end": 1468,
+          "sha256": "c5ec3072b4b0bb99eb678522565cf7149005dceccdebdc58397f9a3e56df5977",
+          "hazards": [],
+          "text": "Overall, these findings demonstrate the power of CRISPR screening to interrogate candidate CREs and clarify the functional landscape of noncoding sequences at the LDLR locus."
+        }
+      ]
+    }
+  ]
+}

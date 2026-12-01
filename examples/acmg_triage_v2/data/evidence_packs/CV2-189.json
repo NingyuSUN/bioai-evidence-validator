@@ -1,0 +1,241 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-189",
+  "variant": {
+    "gene": "TP53",
+    "transcript": "NM_000546.6",
+    "ensembl_transcript_id": "ENST00000269305",
+    "mane_select": "NM_000546.6",
+    "locus_grch38": "chr17:7670678:A>C",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1031T>G",
+    "hgvs_p": "p.Leu344Arg",
+    "protein_aliases": [
+      "p.Leu344Arg",
+      "Leu344Arg",
+      "L344R",
+      "p.L344R"
+    ],
+    "legacy_aliases": [
+      "NM_000546.6(TP53):c.1031T>G",
+      "p.Leu344Arg",
+      "L305R",
+      "L185R",
+      "L212R",
+      "L344R"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 10,
+    "total_exons": 11,
+    "cds_start": 1031,
+    "cds_end": 1031,
+    "protein_start": 344,
+    "protein_end": 344,
+    "domains": [
+      "1a1u",
+      "1aie",
+      "1c26",
+      "1hs5",
+      "1olg",
+      "1olh"
+    ]
+  },
+  "disease": {
+    "name": "Li-Fraumeni syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "17-7670678-A-C",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.858,
+    "alphamissense_score": 0.9599,
+    "alphamissense_class": null,
+    "cadd_phred": 26.1,
+    "sift_score": 0.02,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:35406568",
+      "pmid": "35406568",
+      "pmcid": "PMC8997914",
+      "title": "Soft Tissue Sarcoma Study: Association of Genetic Alterations in the Apoptosis Pathways with Chemoresistance to Doxorubicin.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2022,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8997914/",
+      "sha256": "38e7eac5f07b0983dd1c061b2e86073d77e0a221f1d4d6b5657ecd0fe6a784c7",
+      "retrieval_tier": "allele_specific",
+      "text": "Soft tissue sarcomas (STS) are heterogeneous cancers with more than 100 histological subtypes, different in molecular alterations, which make its personalized therapy very complex. Gold standard of chemotherapy for advanced STS includes combinations of Doxorubicin and Ifosfamide or Gemcitabine and Docetaxel. Chemotherapy is efficient for less than 50% of patients and it is followed by a fast development of drug resistance. Our study was directed to the search of genetic alterations in cancer cells associated with chemoresistance of undifferentiated pleomorphic and synovial sarcomas to the abovementioned genotoxic drugs. We analyzed chemoresistance of cancer cells in vitro using primary STS cultures and performed genetic analysis for the components of apoptotic signaling. In 27% of tumors, we revealed alterations in TP53, ATM, PIK3CB, PIK3R1, NTRK1 , and CSF2RB . Cells from STS specimens with found genetic alterations were resistant to Dox, excluding the only one case when TP53 mutation resulted in the substitution Leu344Arg associated with partial oligomerization loss and did not cause total loss of TP53 function.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 180,
+          "sha256": "96fa631820f590c2292bf78f8382a809ca2972b1a47d98f2932d1b2ba970ac3f",
+          "hazards": [],
+          "text": "Soft tissue sarcomas (STS) are heterogeneous cancers with more than 100 histological subtypes, different in molecular alterations, which make its personalized therapy very complex."
+        },
+        {
+          "index": 2,
+          "start": 181,
+          "end": 309,
+          "sha256": "a3b22c9c41f6d3050c0e15fc3e79660e70764b782fa49a16e0ae3dbd6150f55a",
+          "hazards": [],
+          "text": "Gold standard of chemotherapy for advanced STS includes combinations of Doxorubicin and Ifosfamide or Gemcitabine and Docetaxel."
+        },
+        {
+          "index": 3,
+          "start": 310,
+          "end": 426,
+          "sha256": "8846a4972a0eb1b44fafc9ca75ebd2b0c97456168262b45cc9a334d726b17bf6",
+          "hazards": [],
+          "text": "Chemotherapy is efficient for less than 50% of patients and it is followed by a fast development of drug resistance."
+        },
+        {
+          "index": 4,
+          "start": 427,
+          "end": 627,
+          "sha256": "ea3a208ff08aa4f8d2c278c7d653f6708873f39cea9521b29a98288d99f2ff8a",
+          "hazards": [],
+          "text": "Our study was directed to the search of genetic alterations in cancer cells associated with chemoresistance of undifferentiated pleomorphic and synovial sarcomas to the abovementioned genotoxic drugs."
+        },
+        {
+          "index": 5,
+          "start": 628,
+          "end": 781,
+          "sha256": "c643c36b1e8ab82026e3197ad5f519a5f05d69dd46c9d981fa9fec289534dc93",
+          "hazards": [],
+          "text": "We analyzed chemoresistance of cancer cells in vitro using primary STS cultures and performed genetic analysis for the components of apoptotic signaling."
+        },
+        {
+          "index": 6,
+          "start": 782,
+          "end": 874,
+          "sha256": "9bb1686232db1f74e0c27caa277e3a91d8893069754f44f8e79508fe5a11a278",
+          "hazards": [],
+          "text": "In 27% of tumors, we revealed alterations in TP53, ATM, PIK3CB, PIK3R1, NTRK1 , and CSF2RB ."
+        },
+        {
+          "index": 7,
+          "start": 875,
+          "end": 1131,
+          "sha256": "0919059faa00194fd1f2287d7cfbc2029ea71ae32cf7bc5d2133c2b1561c40fd",
+          "hazards": [],
+          "text": "Cells from STS specimens with found genetic alterations were resistant to Dox, excluding the only one case when TP53 mutation resulted in the substitution Leu344Arg associated with partial oligomerization loss and did not cause total loss of TP53 function."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:43046672",
+      "pmid": "43046672",
+      "pmcid": "PMC13778632",
+      "title": "Conflicting Sequencing Results in Breast Cancer: Unraveling the TP53 Mutation Mystery.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13778632/",
+      "sha256": "cbb59ecfa35e4701b668ab0bc91883c7a099637092185887c237832fed328ba9",
+      "retrieval_tier": "gene_context",
+      "text": "Background In early-onset or familial breast cancer, NGS is routinely used for germline mutation screening. However, detection of pathogenic variants at low allele frequencies may complicate clinical diagnosis. Case presentation We report a case of advanced breast cancer in which a TP53 mutation identified in whole blood likely reflects tumor-derived circulating tumor DNA (ctDNA) rather than a true germline event. A 45-year-old Chinese female with invasive lobular carcinoma underwent germline mutation analysis using NGS on peripheral blood, targeting 23 cancer-related genes including TP53. NGS identified a TP53 missense mutation (NM_000546.6:c.818G>A; p.R273H) at a variant allele frequency of 26.28%. Validation was attempted via sanger sequencing, and NGS was subsequently repeated on isolated peripheral blood leukocytes after plasma removal to ascertain the mutation's origin. Although the initial NGS assay detected the TP53 p.R273H mutation at 26.28%, sanger sequencing did not confirm its presence.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 107,
+          "sha256": "fd73fea529b8c3dca3ef4debc6ae73c18fb968fb9447793094f821a9ecdb72ae",
+          "hazards": [],
+          "text": "Background In early-onset or familial breast cancer, NGS is routinely used for germline mutation screening."
+        },
+        {
+          "index": 2,
+          "start": 108,
+          "end": 210,
+          "sha256": "5c8972f6c03e1f1e3bf56dec096b48db09854086d3bc728785dbb75c6b601779",
+          "hazards": [],
+          "text": "However, detection of pathogenic variants at low allele frequencies may complicate clinical diagnosis."
+        },
+        {
+          "index": 3,
+          "start": 211,
+          "end": 417,
+          "sha256": "cf681c24acf471b844c256f79d8b1e4b0de1420cd035a73707e5a99e671f4300",
+          "hazards": [],
+          "text": "Case presentation We report a case of advanced breast cancer in which a TP53 mutation identified in whole blood likely reflects tumor-derived circulating tumor DNA (ctDNA) rather than a true germline event."
+        },
+        {
+          "index": 4,
+          "start": 418,
+          "end": 596,
+          "sha256": "a360f15d289e04de3b38259446a6031ccc31125004936e2e7e39644e76eed8d6",
+          "hazards": [],
+          "text": "A 45-year-old Chinese female with invasive lobular carcinoma underwent germline mutation analysis using NGS on peripheral blood, targeting 23 cancer-related genes including TP53."
+        },
+        {
+          "index": 5,
+          "start": 597,
+          "end": 709,
+          "sha256": "b860e8b35c3887ed955058562d6776556359bd5f065e92a96944f1393ee1a656",
+          "hazards": [],
+          "text": "NGS identified a TP53 missense mutation (NM_000546.6:c.818G>A; p.R273H) at a variant allele frequency of 26.28%."
+        },
+        {
+          "index": 6,
+          "start": 710,
+          "end": 888,
+          "sha256": "ef9bee569e80adad4af99ced7648df4d226cd3fbdf89582cb83b972cb5688102",
+          "hazards": [],
+          "text": "Validation was attempted via sanger sequencing, and NGS was subsequently repeated on isolated peripheral blood leukocytes after plasma removal to ascertain the mutation's origin."
+        },
+        {
+          "index": 7,
+          "start": 889,
+          "end": 1013,
+          "sha256": "fc38b7a0834d46fcdf6a91ccf7d52833cc4de359f571b4bde315c7b05389a8c1",
+          "hazards": [],
+          "text": "Although the initial NGS assay detected the TP53 p.R273H mutation at 26.28%, sanger sequencing did not confirm its presence."
+        }
+      ]
+    }
+  ]
+}

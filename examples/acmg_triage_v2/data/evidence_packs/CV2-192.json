@@ -1,0 +1,233 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-192",
+  "variant": {
+    "gene": "TP53",
+    "transcript": "NM_000546.6",
+    "ensembl_transcript_id": "ENST00000269305",
+    "mane_select": "NM_000546.6",
+    "locus_grch38": "chr17:7674202:A>G",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.761T>C",
+    "hgvs_p": "p.Ile254Thr",
+    "protein_aliases": [
+      "p.Ile254Thr",
+      "Ile254Thr",
+      "I254T",
+      "p.I254T"
+    ],
+    "legacy_aliases": [
+      "NM_000546.6(TP53):c.761T>C",
+      "p.Ile254Thr",
+      "I215T",
+      "I122T",
+      "I254T",
+      "I95T"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 7,
+    "total_exons": 11,
+    "cds_start": 761,
+    "cds_end": 761,
+    "protein_start": 254,
+    "protein_end": 254,
+    "domains": [
+      "1gzh",
+      "1kzy",
+      "1tsr",
+      "1tup",
+      "1uol",
+      "1ycs"
+    ]
+  },
+  "disease": {
+    "name": "Li-Fraumeni syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "17-7674202-A-G",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.954,
+    "alphamissense_score": 0.9725,
+    "alphamissense_class": null,
+    "cadd_phred": 23.7,
+    "sift_score": 0.0,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:41677935",
+      "pmid": "41677935",
+      "pmcid": "PMC12909321",
+      "title": "Clinical and genetic insights into novel TP53 mutations in De Novo AML patients.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12909321/",
+      "sha256": "ff382dd01e79b0652e638d769d57cdfae7256874befb58c7a5f96ff07bfbb337",
+      "retrieval_tier": "allele_specific",
+      "text": "The I-mutant and mCSM evaluated the impact of detected alterations on protein stability. Decreased stability was observed in almost all variants. The protein conformation was affected by a negative sign (-ve) of the free energy change value, which reduced the stability of the protein structure (Table 5). According to the HOPE server, alterations in amino acids impact the physiochemical properties, hydrophobicity, structure, and functioning of the protein. HOPE (Fig. 4B) indicated that four mutant residue’s chemical structures (E171D, Q165L, H179Q, and I254T) were smaller than the wild type while the rest of the five (P72R, T150I, M237K, I251N, and S240N) were bigger than that of wild type residues. Less hydrophobic interactions were seen in altered residues which might cause impairment in the protein shape and performance.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 88,
+          "sha256": "9e753836d5fc0d323bf7a2984c5bab90f50ce85a180667358f3c44b1d1bd7459",
+          "hazards": [],
+          "text": "The I-mutant and mCSM evaluated the impact of detected alterations on protein stability."
+        },
+        {
+          "index": 2,
+          "start": 89,
+          "end": 145,
+          "sha256": "a377aa10414de39fb1fcf54b6e36ea6798c32aec7f1335d27073e55ed5d9b0b0",
+          "hazards": [],
+          "text": "Decreased stability was observed in almost all variants."
+        },
+        {
+          "index": 3,
+          "start": 146,
+          "end": 305,
+          "sha256": "975e22b05b08a5cf71ef8e49ae3039c78f471bbb5963edb86b579b3f35cf6d51",
+          "hazards": [],
+          "text": "The protein conformation was affected by a negative sign (-ve) of the free energy change value, which reduced the stability of the protein structure (Table 5)."
+        },
+        {
+          "index": 4,
+          "start": 306,
+          "end": 459,
+          "sha256": "e5289a8926939df6271ac562f0f009e5efaab8c2c0b2fcfdd734cd34aef9055b",
+          "hazards": [],
+          "text": "According to the HOPE server, alterations in amino acids impact the physiochemical properties, hydrophobicity, structure, and functioning of the protein."
+        },
+        {
+          "index": 5,
+          "start": 460,
+          "end": 707,
+          "sha256": "5d155e06f8069df5f56737fb313a41401ba020ef5747cf26dbcaddcf0aa2d125",
+          "hazards": [],
+          "text": "HOPE (Fig. 4B) indicated that four mutant residue’s chemical structures (E171D, Q165L, H179Q, and I254T) were smaller than the wild type while the rest of the five (P72R, T150I, M237K, I251N, and S240N) were bigger than that of wild type residues."
+        },
+        {
+          "index": 6,
+          "start": 708,
+          "end": 834,
+          "sha256": "d49c587dfeffa0655d5979eb45e42f03cc2768c46d0e44e738f579552d046f7d",
+          "hazards": [],
+          "text": "Less hydrophobic interactions were seen in altered residues which might cause impairment in the protein shape and performance."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:43046672",
+      "pmid": "43046672",
+      "pmcid": "PMC13778632",
+      "title": "Conflicting Sequencing Results in Breast Cancer: Unraveling the TP53 Mutation Mystery.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13778632/",
+      "sha256": "cbb59ecfa35e4701b668ab0bc91883c7a099637092185887c237832fed328ba9",
+      "retrieval_tier": "gene_context",
+      "text": "Background In early-onset or familial breast cancer, NGS is routinely used for germline mutation screening. However, detection of pathogenic variants at low allele frequencies may complicate clinical diagnosis. Case presentation We report a case of advanced breast cancer in which a TP53 mutation identified in whole blood likely reflects tumor-derived circulating tumor DNA (ctDNA) rather than a true germline event. A 45-year-old Chinese female with invasive lobular carcinoma underwent germline mutation analysis using NGS on peripheral blood, targeting 23 cancer-related genes including TP53. NGS identified a TP53 missense mutation (NM_000546.6:c.818G>A; p.R273H) at a variant allele frequency of 26.28%. Validation was attempted via sanger sequencing, and NGS was subsequently repeated on isolated peripheral blood leukocytes after plasma removal to ascertain the mutation's origin. Although the initial NGS assay detected the TP53 p.R273H mutation at 26.28%, sanger sequencing did not confirm its presence.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 107,
+          "sha256": "fd73fea529b8c3dca3ef4debc6ae73c18fb968fb9447793094f821a9ecdb72ae",
+          "hazards": [],
+          "text": "Background In early-onset or familial breast cancer, NGS is routinely used for germline mutation screening."
+        },
+        {
+          "index": 2,
+          "start": 108,
+          "end": 210,
+          "sha256": "5c8972f6c03e1f1e3bf56dec096b48db09854086d3bc728785dbb75c6b601779",
+          "hazards": [],
+          "text": "However, detection of pathogenic variants at low allele frequencies may complicate clinical diagnosis."
+        },
+        {
+          "index": 3,
+          "start": 211,
+          "end": 417,
+          "sha256": "cf681c24acf471b844c256f79d8b1e4b0de1420cd035a73707e5a99e671f4300",
+          "hazards": [],
+          "text": "Case presentation We report a case of advanced breast cancer in which a TP53 mutation identified in whole blood likely reflects tumor-derived circulating tumor DNA (ctDNA) rather than a true germline event."
+        },
+        {
+          "index": 4,
+          "start": 418,
+          "end": 596,
+          "sha256": "a360f15d289e04de3b38259446a6031ccc31125004936e2e7e39644e76eed8d6",
+          "hazards": [],
+          "text": "A 45-year-old Chinese female with invasive lobular carcinoma underwent germline mutation analysis using NGS on peripheral blood, targeting 23 cancer-related genes including TP53."
+        },
+        {
+          "index": 5,
+          "start": 597,
+          "end": 709,
+          "sha256": "b860e8b35c3887ed955058562d6776556359bd5f065e92a96944f1393ee1a656",
+          "hazards": [],
+          "text": "NGS identified a TP53 missense mutation (NM_000546.6:c.818G>A; p.R273H) at a variant allele frequency of 26.28%."
+        },
+        {
+          "index": 6,
+          "start": 710,
+          "end": 888,
+          "sha256": "ef9bee569e80adad4af99ced7648df4d226cd3fbdf89582cb83b972cb5688102",
+          "hazards": [],
+          "text": "Validation was attempted via sanger sequencing, and NGS was subsequently repeated on isolated peripheral blood leukocytes after plasma removal to ascertain the mutation's origin."
+        },
+        {
+          "index": 7,
+          "start": 889,
+          "end": 1013,
+          "sha256": "fc38b7a0834d46fcdf6a91ccf7d52833cc4de359f571b4bde315c7b05389a8c1",
+          "hazards": [],
+          "text": "Although the initial NGS assay detected the TP53 p.R273H mutation at 26.28%, sanger sequencing did not confirm its presence."
+        }
+      ]
+    }
+  ]
+}

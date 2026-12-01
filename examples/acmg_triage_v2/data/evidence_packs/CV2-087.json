@@ -1,0 +1,241 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-087",
+  "variant": {
+    "gene": "LDLR",
+    "transcript": "NM_000527.5",
+    "ensembl_transcript_id": "ENST00000558518",
+    "mane_select": "NM_000527.5",
+    "locus_grch38": "chr19:11113612:T>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1436T>A",
+    "hgvs_p": "p.Leu479Gln",
+    "protein_aliases": [
+      "p.Leu479Gln",
+      "Leu479Gln",
+      "L479Q",
+      "p.L479Q"
+    ],
+    "legacy_aliases": [
+      "NM_000527.5(LDLR):c.1436T>A",
+      "p.Leu479Gln",
+      "L311Q",
+      "L352Q",
+      "L438Q",
+      "L479Q"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 10,
+    "total_exons": 18,
+    "cds_start": 1436,
+    "cds_end": 1436,
+    "protein_start": 479,
+    "protein_end": 479,
+    "domains": [
+      "1ijq",
+      "1n7d",
+      "2",
+      "3m0c",
+      "3p5b",
+      "3p5c"
+    ]
+  },
+  "disease": {
+    "name": "Familial hypercholesterolemia",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "19-11113612-T-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": 0.9719,
+    "alphamissense_class": null,
+    "cadd_phred": 31.0,
+    "sift_score": 0.0,
+    "polyphen_score": 0.995,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:33732287",
+      "pmid": "33732287",
+      "pmcid": "PMC7959244",
+      "title": "Mutational Spectrum of LDLR and PCSK9 Genes Identified in Iranian Patients With Premature Coronary Artery Disease and Familial Hypercholesterolemia.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2021,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7959244/",
+      "sha256": "fd82715ea55e62b9412873de6b15e30186e23b8d5c2266f4b3a106ee9ea682d6",
+      "retrieval_tier": "allele_specific",
+      "text": "Familial hypercholesterolemia (FH) is a common, yet underdiagnosed, genetic disorder characterized by lifelong elevated low-density lipoprotein cholesterol levels, which can increase the risk of early-onset coronary artery disease (CAD). In the present study, we screened the nucleotide variations of the LDLR and PCSK9 genes, as well as a part of the APOB gene, in Iranian patients with FH and premature CAD to find the genetic cause of the disorder. Fifteen unrelated individuals with a clinical diagnosis of FH and premature CAD were recruited. Direct DNA sequencing was applied to screen the whole coding exons and exon-intron boundaries of the LDLR and PCSK9 genes and the main parts of their introns, together with exon 26 of the APOB gene. The pathogenicity of the identified mutations was investigated via either segregation analyses in the family or in silico predictive software. Six different point mutations (p.Cys148Tyr, p.Cys216Tyr, p.Cys302Trp, p.Cys338Trp, p.Leu479Gln, and p.G593Afs ∗ 72) in LDLR and a double mutation (p.Asp172His and p.Ala53Val) in both LDLR and PCSK9 genes were identified in seven families with clinically diagnosed FH (43%), whereas no pathogenic mutations were found in eight families with clinically diagnosed FH. This study is the first to identify 1 pathogenic mutation in the LDLR gene (c.1014C > G [p.Cys338Trp]) and to cosegregate it from the affected individual in the family.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 237,
+          "sha256": "ecfdd63c182ac3867ee82646f63839cf93a3613c7552b627a7ba10ee9b3e2e42",
+          "hazards": [],
+          "text": "Familial hypercholesterolemia (FH) is a common, yet underdiagnosed, genetic disorder characterized by lifelong elevated low-density lipoprotein cholesterol levels, which can increase the risk of early-onset coronary artery disease (CAD)."
+        },
+        {
+          "index": 2,
+          "start": 238,
+          "end": 451,
+          "sha256": "75a68fdf3797ea2a896dce0b06db20b496c790fc9fece73710b166f541a519a6",
+          "hazards": [],
+          "text": "In the present study, we screened the nucleotide variations of the LDLR and PCSK9 genes, as well as a part of the APOB gene, in Iranian patients with FH and premature CAD to find the genetic cause of the disorder."
+        },
+        {
+          "index": 3,
+          "start": 452,
+          "end": 547,
+          "sha256": "72e365fff9b7d390597b7b117c23aaafc6c1dfa57a4438c9eb28a1942160a2f4",
+          "hazards": [],
+          "text": "Fifteen unrelated individuals with a clinical diagnosis of FH and premature CAD were recruited."
+        },
+        {
+          "index": 4,
+          "start": 548,
+          "end": 746,
+          "sha256": "0a6ff9dea774490c4ed4664211f59a540b72dea24f2afb0fe693668f33a46177",
+          "hazards": [],
+          "text": "Direct DNA sequencing was applied to screen the whole coding exons and exon-intron boundaries of the LDLR and PCSK9 genes and the main parts of their introns, together with exon 26 of the APOB gene."
+        },
+        {
+          "index": 5,
+          "start": 747,
+          "end": 889,
+          "sha256": "cc26cc76ed021df2de31b117eee37a2efbb1d5eba6c16ec4ed6be0a78bdedd12",
+          "hazards": [],
+          "text": "The pathogenicity of the identified mutations was investigated via either segregation analyses in the family or in silico predictive software."
+        },
+        {
+          "index": 6,
+          "start": 890,
+          "end": 1254,
+          "sha256": "ae0a3884b0a37e5a6a302a743801190b20e61db2f3733f8564dfaf7860bf6901",
+          "hazards": [],
+          "text": "Six different point mutations (p.Cys148Tyr, p.Cys216Tyr, p.Cys302Trp, p.Cys338Trp, p.Leu479Gln, and p.G593Afs ∗ 72) in LDLR and a double mutation (p.Asp172His and p.Ala53Val) in both LDLR and PCSK9 genes were identified in seven families with clinically diagnosed FH (43%), whereas no pathogenic mutations were found in eight families with clinically diagnosed FH."
+        },
+        {
+          "index": 7,
+          "start": 1255,
+          "end": 1423,
+          "sha256": "dc5e7f1f918b3b9718cbb082b8c00b92b89907f78410888b986d98e57ef2932a",
+          "hazards": [],
+          "text": "This study is the first to identify 1 pathogenic mutation in the LDLR gene (c.1014C > G [p.Cys338Trp]) and to cosegregate it from the affected individual in the family."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:29213121",
+      "pmid": "29213121",
+      "pmcid": "PMC5719081",
+      "title": "The Genetic Spectrum of Familial Hypercholesterolemia (FH) in the Iranian Population.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2017,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5719081/",
+      "sha256": "0a16c6bc16e9c1241aa4b7fae34c9f956a7ec5904555feeb438ef2570954a411",
+      "retrieval_tier": "allele_specific",
+      "text": "Familial hypercholesterolemia (FH) is an autosomal dominant disorder associated with premature cardiovascular disease (CVD). Mutations in the LDLR, APOB, and PCSK9 genes are known to cause FH. In this study, we analysed the genetic spectrum of the disease in subjects from the Iranian population with a clinical diagnosis of FH. Samples were collected from 16 children and family members from five different cities of Iran. Probands were screened for mutations in the LDLR, APOB, and PCSK9 genes using next generation sequencing, with results confirmed by Sanger sequencing. The likely pathology of identified variants was examined using in silico tools. Of the probands, 14 had a clinical diagnosis of homozygous FH and two of heterozygous FH.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 124,
+          "sha256": "838b85afc2224e092190389406ff5c8f39f2d75fd5789108e6f8a5bc6f37b9f7",
+          "hazards": [],
+          "text": "Familial hypercholesterolemia (FH) is an autosomal dominant disorder associated with premature cardiovascular disease (CVD)."
+        },
+        {
+          "index": 2,
+          "start": 125,
+          "end": 192,
+          "sha256": "4e355e53cd8a7291e7f92c4647d7ed083f2ab68beb045a49ada1a6836468325d",
+          "hazards": [],
+          "text": "Mutations in the LDLR, APOB, and PCSK9 genes are known to cause FH."
+        },
+        {
+          "index": 3,
+          "start": 193,
+          "end": 328,
+          "sha256": "9ce066bdd3f2fd7e4f8b948340dc9d419cf8fc3baf1b1861602a9f70dc83b9ce",
+          "hazards": [],
+          "text": "In this study, we analysed the genetic spectrum of the disease in subjects from the Iranian population with a clinical diagnosis of FH."
+        },
+        {
+          "index": 4,
+          "start": 329,
+          "end": 423,
+          "sha256": "fd502b96378e2582f67c33ab1c5174c845ba3d67e8f1503059b1b418e3c1d5d1",
+          "hazards": [],
+          "text": "Samples were collected from 16 children and family members from five different cities of Iran."
+        },
+        {
+          "index": 5,
+          "start": 424,
+          "end": 574,
+          "sha256": "ec0c2c027f871c170ee53de162b7abfe322281c458c3bed063d36a647688446d",
+          "hazards": [],
+          "text": "Probands were screened for mutations in the LDLR, APOB, and PCSK9 genes using next generation sequencing, with results confirmed by Sanger sequencing."
+        },
+        {
+          "index": 6,
+          "start": 575,
+          "end": 654,
+          "sha256": "f4360abd41a8fbcea6fcf432753dcdc464315b4fc3a5af2048a0854d8b0740ce",
+          "hazards": [],
+          "text": "The likely pathology of identified variants was examined using in silico tools."
+        },
+        {
+          "index": 7,
+          "start": 655,
+          "end": 744,
+          "sha256": "6e0b2734b010dd299695050bc3a51fea15a87a4887c7fd543e12f060ecb53e5c",
+          "hazards": [],
+          "text": "Of the probands, 14 had a clinical diagnosis of homozygous FH and two of heterozygous FH."
+        }
+      ]
+    }
+  ]
+}

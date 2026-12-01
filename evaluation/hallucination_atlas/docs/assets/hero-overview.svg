@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" role="img" aria-labelledby="ha-title ha-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+  <title id="ha-title">Biomedical LLM Hallucination Atlas: 100 Open Access PMC Papers Audited Across 3 Frontier Vendors</title>
+  <desc id="ha-desc">Across 100 Open Access PMC biomedical papers and 1,800 extracted scientific claims from OpenAI, Anthropic, and Google, 9.8% of wild claims exhibit provenance or semantic defects (1.4% quote alteration or fabrication), with 26.6% caught deterministically at zero API cost by EvidPort and BEV027.</desc>
+  <defs>
+    <clipPath id="ha-clip"><rect x="1" y="1" width="958" height="466" rx="12"/></clipPath>
+    <marker id="ha-arrow" viewBox="0 0 10 12" refX="8" refY="6" markerWidth="10" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="m2 2 6 4-6 4" fill="none" stroke="#212427" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="466" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g clip-path="url(#ha-clip)">
+    <rect x="0" y="0" width="256" height="468" fill="#03522D"/>
+    <rect x="0" y="398" width="256" height="70" fill="#0E3E1B"/>
+  </g>
+  <rect x="1" y="1" width="958" height="466" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Left BCG-Green Rail -->
+  <g fill="#FFFFFF">
+    <text x="22" y="50" font-size="22" font-weight="700">Biomedical LLM
+      <tspan x="22" y="79">Hallucination Atlas</tspan>
+    </text>
+    <text x="22" y="110" font-size="13.5" fill="#A8F0B8">v0.1.0 · MIT · GitHub Pages</text>
+    <path d="M22 136H234 M22 192H234 M22 248H234 M22 304H234" fill="none" stroke="#197A56"/>
+    <g font-size="14.5">
+      <text x="22" y="170" font-weight="700">100</text><text x="76" y="170">PMC research papers</text>
+      <text x="22" y="226" font-weight="700">5</text><text x="76" y="226">biomedical domains</text>
+      <text x="22" y="282" font-weight="700">300</text><text x="76" y="282">3-vendor wild runs</text>
+      <text x="22" y="338" font-weight="700">1,800</text><text x="76" y="338">audited claims</text>
+    </g>
+    <text x="22" y="374" font-size="13.5" fill="#D7FDEA">3,859 EvidPort sentences</text>
+    <text x="22" y="438" font-size="13.5" fill="#A8F0B8">Biocuration · AI4Science</text>
+  </g>
+
+  <!-- Right Main Header -->
+  <text x="280" y="32" font-size="13.5" fill="#575757">EvidPort + BioAI Evidence Validator (BEV027) + Cross-Vendor Adjudication</text>
+  <text x="280" y="66" font-size="25" font-weight="700" fill="#03522D">Audit wild LLM scientific claims against
+    <tspan x="280" y="97">verbatim PMC papers before curation.</tspan>
+  </text>
+  <text x="280" y="126" font-size="14.5" fill="#575757">100 real Open Access articles across Oncology, Immunology, Genetics,
+    <tspan x="280" y="147">Neurodegeneration &amp; Aging, and Single-Cell Biology across 3 frontier labs.</tspan>
+  </text>
+
+  <!-- 5-Step Audit Pipeline -->
+  <g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M892 194h28q9 0 9 9v58q0 9-9 9H846 M366 270H289q-9 0-9-9v-58q0-9 9-9h22" stroke="#29BA74" stroke-dasharray="5 4"/>
+    <path d="m305 190 6 4-6 4" stroke="#29BA74"/>
+    <g stroke="#212427" marker-end="url(#ha-arrow)">
+      <path d="M368 194h72"/><path d="M498 194h72"/>
+      <path d="M628 194h72"/><path d="M758 194h72"/>
+    </g>
+  </g>
+  <g fill="#03522D">
+    <circle cx="342" cy="194" r="18"/><circle cx="472" cy="194" r="18"/>
+    <circle cx="602" cy="194" r="18" fill="#29BA74"/><circle cx="732" cy="194" r="18" fill="#29BA74"/>
+    <circle cx="862" cy="194" r="18"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="16" font-weight="700" fill="#FFFFFF">
+      <text x="342" y="200">1</text><text x="472" y="200">2</text>
+      <text x="602" y="200" fill="#03522D">3</text><text x="732" y="200" fill="#03522D">4</text>
+      <text x="862" y="200">5</text>
+    </g>
+    <g font-size="13.5" font-weight="600" fill="#212427">
+      <text x="342" y="236">100 PMC XMLs</text><text x="472" y="236">3-Vendor Wild</text>
+      <text x="602" y="236">EvidPort Gate</text><text x="732" y="236">BEV027 Check</text>
+      <text x="862" y="236">Cross-Judge</text>
+    </g>
+    <text x="606" y="274" font-size="13.5" fill="#197A56">Flags altered quotes, numeric drift, model leaps &amp; causal inflation</text>
+  </g>
+
+  <!-- Bottom 4-Column KPI Strip -->
+  <path d="M278 292H936" stroke="#E2E8F0"/>
+  <rect x="274" y="304" width="162" height="146" rx="8" fill="#D7FDEA"/>
+
+  <g font-weight="700">
+    <text x="286" y="348" font-size="30" fill="#03522D">9.8%</text>
+    <text x="452" y="348" font-size="30" fill="#197A56">1.4%</text>
+    <text x="620" y="348" font-size="30" fill="#03522D">26.6%</text>
+    <text x="788" y="348" font-size="30" fill="#03522D">90.2%</text>
+  </g>
+
+  <g font-size="14" font-weight="600" fill="#212427">
+    <text x="286" y="378">Wild claim defect
+      <tspan x="286" y="398">rate (3-vendor)</tspan>
+    </text>
+    <text x="452" y="378">Quote alteration
+      <tspan x="452" y="398">or fabrication</tspan>
+    </text>
+    <text x="620" y="378">Defects caught
+      <tspan x="620" y="398">at $0 local CPU</tspan>
+    </text>
+    <text x="788" y="378">Verified clean
+      <tspan x="788" y="398">admitted claims</tspan>
+    </text>
+  </g>
+
+  <g font-size="13" fill="#575757">
+    <text x="286" y="432">177 / 1,800 claims</text>
+    <text x="452" y="432">Blocked by EvidPort</text>
+    <text x="620" y="432">EvidPort + BEV027</text>
+    <text x="788" y="432">Macro ECE = 0.097</text>
+  </g>
+</svg>

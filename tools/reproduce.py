@@ -74,6 +74,11 @@ STEPS = [
     Step("acmg-llm-benchmark", "ACMG/AMP 3-vendor blind LLM summary verified against benchmark.yaml",
          [py(REPO / "tools" / "reproduce.py", "--check-acmg-llm", "{out}/llm_3vendor_benchmark.json")],
          inputs=[REPO / "examples" / "acmg_triage" / "results" / "llm_3vendor_benchmark.json"], check_only=True),
+    Step("acmg-v2-benchmark", "ACMG-Triage v2 200-variant ClinVar benchmark rescored offline from predictions.jsonl",
+         [py(REPO / "tools" / "reproduce.py", "--rescore-acmg-v2", "{out}/acmg_v2_predictions.jsonl",
+             "{out}/acmg_v2_benchmark.json")],
+         inputs=[REPO / "examples" / "acmg_triage_v2" / "results" / "acmg_v2_predictions.jsonl"],
+         outputs={REPO / "examples" / "acmg_triage_v2" / "results" / "acmg_v2_benchmark.json": "acmg_v2_benchmark.json"}),
     case("vbo_canine", "VBO canine name mapping: decisions, controlled faults, trust boundary"),
     case("clinvar_germline", "ClinVar germline: policy reproduction, stability 2023 to 2026, faults"),
     case("civic_literature", "CIViC literature grounding: negative controls on pinned papers"),
@@ -204,15 +209,234 @@ def check_acmg_llm(path: Path) -> int:
     return 0
 
 
+def rescore_acmg_v2(pred_jsonl: Path, out_json: Path) -> int:
+    """Deterministically rebuild acmg_v2_benchmark.json offline using locked dependencies only."""
+    import hashlib
+    import json
+
+    v2_root = REPO / "examples" / "acmg_triage_v2"
+    v2_src = str(v2_root / "src")
+    if v2_src not in sys.path:
+        sys.path.insert(0, v2_src)
+
+    from acmg_triage_v2.bayesian import ODDS_PER_POINT, PRIOR, combine_tavtigian
+    from acmg_triage_v2.models import (
+        CohortVariant,
+        Criterion,
+        EvidencePack,
+        ExtractedLiteratureClaim,
+        GenePolicy,
+        PredictionRow,
+    )
+    from acmg_triage_v2.prompts import prompt_templates_sha256
+    from acmg_triage_v2.rules import deterministic_sequence_criteria
+    from acmg_triage_v2.scoring import score_arm_predictions
+
+    manifest_path = v2_root / "data" / "manifest.sha256.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files: dict[str, str] = manifest["files"]
+    for rel_path, expected_hash in files.items():
+        actual = hashlib.sha256((v2_root / rel_path).read_bytes()).hexdigest()
+        if actual != expected_hash:
+            raise ValueError(f"SHA-256 mismatch on {rel_path}")
+    bundle_actual = hashlib.sha256(
+        json.dumps(dict(sorted(files.items())), sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    if bundle_actual != manifest["bundle_sha256"]:
+        raise ValueError("ACMG-Triage v2 bundle_sha256 mismatch")
+
+    cohort_raw = json.loads((v2_root / "data" / "clinvar_200_cohort.json").read_text(encoding="utf-8"))
+    cohort = [CohortVariant.model_validate(r) for r in cohort_raw["variants"]]
+    policies_raw = json.loads((v2_root / "data" / "disease_policies.json").read_text(encoding="utf-8"))
+    policies = {g: GenePolicy.model_validate(p) for g, p in policies_raw["genes"].items()}
+    packs = {
+        p.stem: EvidencePack.model_validate_json(p.read_text(encoding="utf-8"))
+        for p in sorted((v2_root / "data" / "evidence_packs").glob("CV2-*.json"))
+    }
+
+    rows = [
+        PredictionRow.model_validate_json(line)
+        for line in pred_jsonl.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    by_av: dict[tuple[str, str], list[PredictionRow]] = {}
+    for r in rows:
+        by_av.setdefault((r.arm, r.vendor), []).append(r)
+
+    vendor_specs = (
+        ("openai_codex_gpt_6_2_sol", "OpenAI", "OpenAI GPT-6.2-Sol (Codex)", "gpt-6.2-sol"),
+        ("anthropic_claude_sonnet_5_5", "Anthropic", "Claude Sonnet 5.5 (Claude Code)", "claude-sonnet-5-5"),
+        ("google_gemini_4_neon_low", "Google", "Gemini 4 Neon (AGY)", "gemini-4-neon-low"),
+    )
+
+    arms_summary: dict[str, object] = {}
+    for vid, vname, dname, cmodel in vendor_specs:
+        a_rows = by_av[("arm_a_naked", vid)]
+        b_rows = by_av[("arm_b_grounded", vid)]
+        arms_summary[f"arm_a_naked__{vid}"] = {
+            "arm": "arm_a_naked",
+            "mode_label": "Arm A — Naked Blind LLM",
+            "vendor_id": vid,
+            "vendor": vname,
+            "display_name": f"{dname} [Arm A: Naked Blind]",
+            "configured_model": cmodel,
+            "calls_completed": len(a_rows),
+            "metrics": score_arm_predictions(cohort, a_rows),
+        }
+        arms_summary[f"arm_b_grounded__{vid}"] = {
+            "arm": "arm_b_grounded",
+            "mode_label": "Arm B — ACMG-Triage v2 Grounded (EvidPort + BEV027 + Tavtigian)",
+            "vendor_id": vid,
+            "vendor": vname,
+            "display_name": f"{dname} [Arm B: Grounded]",
+            "configured_model": cmodel,
+            "calls_completed": len(b_rows),
+            "metrics": score_arm_predictions(cohort, b_rows),
+        }
+
+    ablations: dict[str, object] = {}
+    if ("deterministic_seq_pop_only", "Deterministic") in by_av:
+        ablations["deterministic_seq_pop_only"] = {
+            "description": "Deterministic gnomAD v4 + Ensembl VEP + Tavtigian Bayesian without LLM literature extraction ($0 local CPU).",
+            "metrics": score_arm_predictions(cohort, by_av[("deterministic_seq_pop_only", "Deterministic")]),
+        }
+    if ("arm_b_grounded_3vendor_consensus", "Multi-Vendor Consensus") in by_av:
+        ablations["arm_b_grounded_3vendor_consensus"] = {
+            "description": "2/3 majority-consensus LLM literature extraction + EvidPort + BEV027 + Tavtigian Bayesian.",
+            "metrics": score_arm_predictions(cohort, by_av[("arm_b_grounded_3vendor_consensus", "Multi-Vendor Consensus")]),
+        }
+
+    unguarded_by_vendor: dict[str, object] = {}
+    for vid, _, _, _ in vendor_specs:
+        ung_rows: list[PredictionRow] = []
+        for r in by_av[("arm_b_grounded", vid)]:
+            pack = packs[r.case_id]
+            seq_c = deterministic_sequence_criteria(pack, policies[pack.variant.gene])
+            ext_c = [
+                ExtractedLiteratureClaim.model_validate(c)
+                for c in (r.audit_meta.get("extracted_claims_raw") or [])
+            ]
+            lit_c = [
+                Criterion(
+                    code=cl.criterion,
+                    strength=cl.strength,
+                    reason=f"Unguarded LLM extraction from {cl.source_id}",
+                    source_ids=(cl.source_id,),
+                )
+                for cl in ext_c
+            ]
+            comb = combine_tavtigian([*seq_c, *lit_c])
+            ung_rows.append(
+                PredictionRow(
+                    case_id=r.case_id,
+                    arm="arm_b_unguarded",
+                    vendor=vid,
+                    model=r.model,
+                    classification=comb.classification,
+                    richards_classification=comb.richards_classification,
+                    p_pathogenic=comb.posterior,
+                    points=comb.points,
+                    applied_criteria=[c.label for c in comb.deduplicated_criteria],
+                    citations_total=r.citations_verified + r.claims_quarantined,
+                    citations_verified=r.citations_verified,
+                    citations_unverified=r.claims_quarantined,
+                    claims_quarantined=0,
+                    quarantine_reasons=r.quarantine_reasons,
+                    latency_seconds=r.latency_seconds,
+                    rationale=r.rationale,
+                )
+            )
+        unguarded_by_vendor[vid] = score_arm_predictions(cohort, ung_rows)
+    ablations["arm_b_without_evidport_bev027"] = {
+        "description": "Diagnostic ablation admitting Arm B LLM literature extractions without EvidPort/BEV027 quarantine.",
+        "by_vendor": unguarded_by_vendor,
+    }
+
+    a_keys = [f"arm_a_naked__{vid}" for vid, _, _, _ in vendor_specs]
+    b_keys = [f"arm_b_grounded__{vid}" for vid, _, _, _ in vendor_specs]
+
+    def _mean_m(klist: list[str], fn: object) -> float:
+        getter = fn  # type: ignore[assignment]
+        vals = [float(getter(arms_summary[k]["metrics"])) for k in klist]  # type: ignore[index, operator]
+        return round(sum(vals) / len(vals), 4)
+
+    macro_comparison = {
+        "arm_a_naked_3vendor_mean": {
+            "accuracy_5class": _mean_m(a_keys, lambda m: m["accuracy_5class"]["rate"]),
+            "accuracy_3class": _mean_m(a_keys, lambda m: m["accuracy_3class"]["rate"]),
+            "binary_macro_f1": _mean_m(a_keys, lambda m: m["binary_plp_vs_blb"]["macro_f1"]),
+            "sensitivity_plp": _mean_m(a_keys, lambda m: m["binary_plp_vs_blb"]["sensitivity_plp"]),
+            "specificity_no_false_plp": _mean_m(a_keys, lambda m: m["binary_plp_vs_blb"]["specificity_no_false_plp"]),
+            "critical_error_rate_resolved_160": _mean_m(a_keys, lambda m: m["critical_clinical_errors"]["rate_on_resolved_160"]),
+            "critical_error_count_mean": _mean_m(a_keys, lambda m: m["critical_clinical_errors"]["total_count"]),
+            "unverified_citation_rate": _mean_m(a_keys, lambda m: m["citation_grounding"]["unverified_citation_rate"]),
+            "brier_resolved_160": _mean_m(a_keys, lambda m: m["calibration"]["brier_resolved_160"]),
+            "ece_5bin_resolved_160": _mean_m(a_keys, lambda m: m["calibration"]["ece_5bin_resolved_160"]),
+        },
+        "arm_b_grounded_3vendor_mean": {
+            "accuracy_5class": _mean_m(b_keys, lambda m: m["accuracy_5class"]["rate"]),
+            "accuracy_3class": _mean_m(b_keys, lambda m: m["accuracy_3class"]["rate"]),
+            "binary_macro_f1": _mean_m(b_keys, lambda m: m["binary_plp_vs_blb"]["macro_f1"]),
+            "sensitivity_plp": _mean_m(b_keys, lambda m: m["binary_plp_vs_blb"]["sensitivity_plp"]),
+            "specificity_no_false_plp": _mean_m(b_keys, lambda m: m["binary_plp_vs_blb"]["specificity_no_false_plp"]),
+            "critical_error_rate_resolved_160": _mean_m(b_keys, lambda m: m["critical_clinical_errors"]["rate_on_resolved_160"]),
+            "critical_error_count_mean": _mean_m(b_keys, lambda m: m["critical_clinical_errors"]["total_count"]),
+            "unverified_citation_rate": _mean_m(b_keys, lambda m: m["citation_grounding"]["unverified_citation_rate"]),
+            "brier_resolved_160": _mean_m(b_keys, lambda m: m["calibration"]["brier_resolved_160"]),
+            "ece_5bin_resolved_160": _mean_m(b_keys, lambda m: m["calibration"]["ece_5bin_resolved_160"]),
+        },
+    }
+
+    summary = {
+        "schema_version": "2.0.0",
+        "benchmark": "ACMG-Triage v2 — 200 Real ClinVar Clinical Variant Benchmark",
+        "manifest_bundle_sha256": manifest["bundle_sha256"],
+        "prompt_templates_sha256": prompt_templates_sha256(),
+        "protocol": {
+            "n_variants": len(cohort),
+            "n_vendors": len(vendor_specs),
+            "n_modes": 2,
+            "total_real_blind_llm_calls": len(cohort) * len(vendor_specs) * 2,
+            "gold_labels_withheld_from_prompts": True,
+            "zero_tool_empty_workdir_isolation": True,
+            "tavtigian_prior": PRIOR,
+            "tavtigian_odds_multiplier": ODDS_PER_POINT,
+            "point_thresholds": {
+                "Pathogenic": ">= 10",
+                "Likely Pathogenic": "6..9",
+                "VUS": "0..5",
+                "Likely Benign": "-5..-1",
+                "Benign": "<= -6 (or BA1 Stand-Alone)",
+            },
+        },
+        "cohort_summary": {
+            "strata_counts": cohort_raw["strata_counts"],
+            "class_5_counts": cohort_raw["class_5_counts"],
+            "consequence_counts": cohort_raw["consequence_counts"],
+            "gene_counts": cohort_raw["gene_counts"],
+        },
+        "macro_comparison_3vendor_mean": macro_comparison,
+        "arms": arms_summary,
+        "ablations": ablations,
+        "predictions_path": "results/acmg_v2_predictions.jsonl",
+        "predictions_sha256": hashlib.sha256(pred_jsonl.read_bytes()).hexdigest(),
+    }
+    out_json.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true", help="update the committed files with what is regenerated")
     parser.add_argument("--only", nargs="+", metavar="STEP", help="run only these steps")
     parser.add_argument("--list", action="store_true", help="list the steps and exit")
     parser.add_argument("--check-acmg-llm", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--rescore-acmg-v2", nargs=2, type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.check_acmg_llm is not None:
         return check_acmg_llm(args.check_acmg_llm)
+    if args.rescore_acmg_v2 is not None:
+        return rescore_acmg_v2(args.rescore_acmg_v2[0], args.rescore_acmg_v2[1])
     if args.list:
         for step in STEPS:
             print(f"{step.name:24} {step.what}")

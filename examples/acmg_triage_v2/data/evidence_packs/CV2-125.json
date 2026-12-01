@@ -1,0 +1,238 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-125",
+  "variant": {
+    "gene": "MYO7A",
+    "transcript": "NM_000260.4",
+    "ensembl_transcript_id": "ENST00000409709",
+    "mane_select": "NM_000260.4",
+    "locus_grch38": "chr11:77155945:C>T",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.324C>T",
+    "hgvs_p": "p.Tyr108=",
+    "protein_aliases": [
+      "p.Tyr108=",
+      "Tyr108=",
+      "Y108=",
+      "Y108Y"
+    ],
+    "legacy_aliases": [
+      "p.Tyr108Tyr",
+      "NM_000260.3(MYO7A):c.324C>T(p.Tyr108=)",
+      "NM_000260.3(MYO7A):c.324C>T"
+    ],
+    "consequence": "synonymous",
+    "vep_consequence_terms": [
+      "synonymous_variant"
+    ],
+    "exon_number": 5,
+    "total_exons": 49,
+    "cds_start": 324,
+    "cds_end": 324,
+    "protein_start": 108,
+    "protein_end": 108,
+    "domains": [
+      "3",
+      "AF",
+      "PF00063",
+      "PR00193",
+      "PS51456",
+      "PTHR22692"
+    ]
+  },
+  "disease": {
+    "name": "Usher syndrome type 1B",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "11-77155945-C-T",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 391,
+    "overall_an": 1611436,
+    "overall_af": 0.00024264,
+    "popmax_population": "eas",
+    "popmax_ac": 366,
+    "popmax_an": 44798,
+    "popmax_af": 0.00817001,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 75014,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 1,
+        "an": 59718,
+        "af": 1.675e-05
+      },
+      "eas": {
+        "ac": 366,
+        "an": 44798,
+        "af": 0.00817001
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 1178662,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 2,
+        "an": 90428,
+        "af": 2.212e-05
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": null,
+    "alphamissense_class": null,
+    "cadd_phred": 8.369,
+    "sift_score": null,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.04
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:42569614",
+      "pmid": "42569614",
+      "pmcid": "PMC13450680",
+      "title": "Compound heterozygous splicing and missense variants in &lt;i&gt;MYO7A&lt;/i&gt; in a Chinese patient with Usher syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13450680/",
+      "sha256": "1eb2e82fca02d1db6d41ca2ae624ba5caf705346c33e0fa5fc02237874235267",
+      "retrieval_tier": "gene_context",
+      "text": "Objective The objectives of the present study were to identify the genetic variations in a Chinese patient with Usher syndrome and to determine the pathogenicity of the identified variations. Methods Whole-exome sequencing was performed for the proband. Alphafold3 and PyMOL software were used to determine the impact of a variation on three-dimensional protein structure. A Minigene Splicing Assay was performed to investigate the impact of a variant on MYO7A splicing. Results Two compound heterozygous missense and splicing variations of MYO7A (NM_000260:c.487G > A:p.G163R, rs1472566324 and c.2187 + 2_2187 + 8del, rs1416744060) were identified in the proband. After glycine (G, WT) is replaced by arginine (R, rs1472566324), arginine forms additional hydrogen bonds with the surrounding amino acids. In the Minigene Splicing Assay, abnormal splicing bodies (associated with an Exon18 jump) were observed in the mutant plasmids (rs1416744060).",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 191,
+          "sha256": "59b25fd47284c5d977ac45cb523d43f21220d8acd857d1b60d5c29eca8a23f6c",
+          "hazards": [],
+          "text": "Objective The objectives of the present study were to identify the genetic variations in a Chinese patient with Usher syndrome and to determine the pathogenicity of the identified variations."
+        },
+        {
+          "index": 2,
+          "start": 192,
+          "end": 253,
+          "sha256": "7615d4893f96ad32f6b5c3937bbc4ee7b02728e1724b185ab279d4236670642d",
+          "hazards": [],
+          "text": "Methods Whole-exome sequencing was performed for the proband."
+        },
+        {
+          "index": 3,
+          "start": 254,
+          "end": 372,
+          "sha256": "3fb7adbfe40d66bc8dbabc51c7ab6206f34419dd55586d8b1f4207e9c75198a1",
+          "hazards": [],
+          "text": "Alphafold3 and PyMOL software were used to determine the impact of a variation on three-dimensional protein structure."
+        },
+        {
+          "index": 4,
+          "start": 373,
+          "end": 470,
+          "sha256": "90c19b3784beca4e89193676aefc9ef9bd7c9d55e003112c760d2d83b0b0b9e6",
+          "hazards": [],
+          "text": "A Minigene Splicing Assay was performed to investigate the impact of a variant on MYO7A splicing."
+        },
+        {
+          "index": 5,
+          "start": 471,
+          "end": 664,
+          "sha256": "85822ef07ee839c6224c526cb7625a26cb8aead67f0bb2b67290590ca5017dee",
+          "hazards": [],
+          "text": "Results Two compound heterozygous missense and splicing variations of MYO7A (NM_000260:c.487G > A:p.G163R, rs1472566324 and c.2187 + 2_2187 + 8del, rs1416744060) were identified in the proband."
+        },
+        {
+          "index": 6,
+          "start": 665,
+          "end": 804,
+          "sha256": "4dd77fd2d35cccc6d1e3083d62f1be0685bc2c100713d1276eaedf8930aba974",
+          "hazards": [],
+          "text": "After glycine (G, WT) is replaced by arginine (R, rs1472566324), arginine forms additional hydrogen bonds with the surrounding amino acids."
+        },
+        {
+          "index": 7,
+          "start": 805,
+          "end": 947,
+          "sha256": "47dc290869f90d5a0ca09e8ffe90b0d764c153b18af64d91075fe7927273a011",
+          "hazards": [],
+          "text": "In the Minigene Splicing Assay, abnormal splicing bodies (associated with an Exon18 jump) were observed in the mutant plasmids (rs1416744060)."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41852313",
+      "pmid": "41852313",
+      "pmcid": "PMC13140121",
+      "title": "Functional reassessment of extended splice region variants in MYO7A with hearing loss and Usher syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13140121/",
+      "sha256": "cbc6f15a51b37116c53e195f887dd50bd14f4558cd9c03f0355cf0e37c60273f",
+      "retrieval_tier": "gene_context",
+      "text": "MYO7A is a causal gene, underlying Usher syndrome type 1B (USH1B) and both autosomal recessive (DFNB2) and dominant (DFNA11) non-syndromic hearing loss. We investigated the clinical impact of MYO7A extended splice region variants, located within ±50 bp of exon-intron boundaries, by analyzing a nationwide Chinese cohort of 10,664 undiagnosed individuals with hearing loss. Twelve such variants (in 11 probands, two variants were in cis) were identified for functional analysis. Notably, several variants generated multiple distinct abnormal transcripts, and two-thirds of these variants fell within the myosin motor domain (others in the FERM2 domain). Splicing predictions from in silico algorithms were largely concordant with the experimental results, further supporting their utility in variant interpretation. This functional evidence enabled definitive molecular diagnoses in previously unresolved cases spanning DFNA11, DFNB2, and USH1B phenotypes. In summary, our study demonstrated that integrating experimental splicing assays with predictive tools can definitively determine the pathogenicity of extended splice region variants in MYO7A, thereby improving the diagnostic accuracy of genetic testing for both non-syndromic and syndromic hearing loss.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 152,
+          "sha256": "845b8a96d8969b4b235b1ccbfe007f5bc1c40058b371b1c861ed54b8af5841bd",
+          "hazards": [],
+          "text": "MYO7A is a causal gene, underlying Usher syndrome type 1B (USH1B) and both autosomal recessive (DFNB2) and dominant (DFNA11) non-syndromic hearing loss."
+        },
+        {
+          "index": 2,
+          "start": 153,
+          "end": 373,
+          "sha256": "3e8426fe5ee0601b2c2044cc5c7d325e502866940464cb2dd08f58da09d8b8d6",
+          "hazards": [],
+          "text": "We investigated the clinical impact of MYO7A extended splice region variants, located within ±50 bp of exon-intron boundaries, by analyzing a nationwide Chinese cohort of 10,664 undiagnosed individuals with hearing loss."
+        },
+        {
+          "index": 3,
+          "start": 374,
+          "end": 478,
+          "sha256": "dc4fd09d78ed090f55080d58bc2e8e7cf11c5949e260fafd82c6874815f2b882",
+          "hazards": [],
+          "text": "Twelve such variants (in 11 probands, two variants were in cis) were identified for functional analysis."
+        },
+        {
+          "index": 4,
+          "start": 479,
+          "end": 653,
+          "sha256": "f2d8ee57f54a557a79798c3e802ce844b909284050c19bbe67ce9e8c1cf2eb0e",
+          "hazards": [],
+          "text": "Notably, several variants generated multiple distinct abnormal transcripts, and two-thirds of these variants fell within the myosin motor domain (others in the FERM2 domain)."
+        },
+        {
+          "index": 5,
+          "start": 654,
+          "end": 815,
+          "sha256": "86450fc0550759c7d97b6dc4f50f1e5cfd0ee235b977949df305361c907ebaf9",
+          "hazards": [],
+          "text": "Splicing predictions from in silico algorithms were largely concordant with the experimental results, further supporting their utility in variant interpretation."
+        },
+        {
+          "index": 6,
+          "start": 816,
+          "end": 956,
+          "sha256": "b701ea7757a57a0c0be0fc587ac5a19083a93c2df926b42a142fa6800b9765f9",
+          "hazards": [],
+          "text": "This functional evidence enabled definitive molecular diagnoses in previously unresolved cases spanning DFNA11, DFNB2, and USH1B phenotypes."
+        },
+        {
+          "index": 7,
+          "start": 957,
+          "end": 1261,
+          "sha256": "71b305db74067823ae6ca8bf5f0eedcd41adcbd090ca4228c99bad75cc46a29d",
+          "hazards": [],
+          "text": "In summary, our study demonstrated that integrating experimental splicing assays with predictive tools can definitively determine the pathogenicity of extended splice region variants in MYO7A, thereby improving the diagnostic accuracy of genetic testing for both non-syndromic and syndromic hearing loss."
+        }
+      ]
+    }
+  ]
+}

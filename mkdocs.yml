@@ -48,7 +48,12 @@ nav:
       - Scope and limitations: LIMITATIONS.md
   - Benchmarks:
       - BioCuration-Bench: benchmarks/biocuration-bench.md
+      - BioCuration-Bench v2: benchmarks/biocuration-bench-v2.md
       - BioCuration-Bench specification: benchmarks/biocuration-bench-spec.md
+      - Biomedical LLM Hallucination Atlas (100 PMC papers): benchmarks/hallucination-atlas.md
+      - Hallucination Atlas scope and limitations: benchmarks/hallucination-atlas-limitations.md
+      - ACMG-Triage v2 (200 ClinVar alleles): benchmarks/acmg-triage-v2.md
+      - ACMG-Triage v2 methodology: benchmarks/acmg-triage-v2-methodology.md
       - ACMG/AMP evidence-grounded variant triage: benchmarks/acmg-triage.md
       - ACMG/AMP rules and evidence contract: benchmarks/acmg-rules.md
       - ClinVar germline classifications: benchmarks/clinvar.md

@@ -1,0 +1,234 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-064",
+  "variant": {
+    "gene": "FBN1",
+    "transcript": "NM_000138.5",
+    "ensembl_transcript_id": "ENST00000316623",
+    "mane_select": "NM_000138.5",
+    "locus_grch38": "chr15:48644691:C>T",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.79G>A",
+    "hgvs_p": "p.Ala27Thr",
+    "protein_aliases": [
+      "p.Ala27Thr",
+      "Ala27Thr",
+      "A27T",
+      "p.A27T"
+    ],
+    "legacy_aliases": [
+      "p.A27T:GCC>ACC",
+      "NM_000138.5(FBN1):c.79G>A",
+      "A27T"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 2,
+    "total_exons": 66,
+    "cds_start": 79,
+    "cds_end": 79,
+    "protein_start": 27,
+    "protein_end": 27,
+    "domains": [
+      "NON_CYTOPLASMIC_DOMAIN",
+      "PIRSF036312"
+    ]
+  },
+  "disease": {
+    "name": "Marfan syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "15-48644691-C-T",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.097,
+    "alphamissense_score": 0.0626,
+    "alphamissense_class": null,
+    "cadd_phred": 13.43,
+    "sift_score": 0.22,
+    "polyphen_score": 0.0,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:26272055",
+      "pmid": "26272055",
+      "pmcid": "PMC4536522",
+      "title": "Wide mutation spectrum and frequent variant Ala27Thr of FBN1 identified in a large cohort of Chinese patients with sporadic TAAD.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2015,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4536522/",
+      "sha256": "1f996c9848f4979fe9e9e198ca22a0ee249ab7bac32f79453372a344e56d52b6",
+      "retrieval_tier": "allele_specific",
+      "text": "Genetic etiology in majority of patients with sporadic thoracic aortic aneurysm and dissections (STAAD) remains unknown. Recent GWAS study suggested common variant(s) in FBN1 is associated with STAAD. The present study aims to test this hypothesis and to identify mutation spectrum by targeted exome sequencing of the FBN1 gene in 146 unrelated patients with STAAD. Totally, 15.75% of FBN1 variants in STAAD were identified, including 5 disruptive and 18 missense mutations. Most of the variants were novel. Genotype-phenotype correlation analysis suggested that the maximum aortic diameter in the disruptive mutation group was significantly larger than that in the non-Cys missense mutation group. Interestingly, the variant Ala27Thr at -1 position, which is predicted to change the cleavage site of the signal peptidase of fibrillin-1, was detected in two unrelated patients.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 120,
+          "sha256": "139293145050fd955fb0f205ab8db94fc2e6cb5865d2553a0cd2a654462320d4",
+          "hazards": [],
+          "text": "Genetic etiology in majority of patients with sporadic thoracic aortic aneurysm and dissections (STAAD) remains unknown."
+        },
+        {
+          "index": 2,
+          "start": 121,
+          "end": 200,
+          "sha256": "2ae3f71fce36975a22f176ec5fc5562c6df4712cd4ab40a2dcd5353f133accb4",
+          "hazards": [],
+          "text": "Recent GWAS study suggested common variant(s) in FBN1 is associated with STAAD."
+        },
+        {
+          "index": 3,
+          "start": 201,
+          "end": 365,
+          "sha256": "deb34210436778a0997d0e310e49bd2c12317e03ca4ae8b4e4c9a7ce9eec7f07",
+          "hazards": [],
+          "text": "The present study aims to test this hypothesis and to identify mutation spectrum by targeted exome sequencing of the FBN1 gene in 146 unrelated patients with STAAD."
+        },
+        {
+          "index": 4,
+          "start": 366,
+          "end": 474,
+          "sha256": "9006a76bd509358080ef2afbdaff18787130f7b8227bd7830b99185311d8c386",
+          "hazards": [],
+          "text": "Totally, 15.75% of FBN1 variants in STAAD were identified, including 5 disruptive and 18 missense mutations."
+        },
+        {
+          "index": 5,
+          "start": 475,
+          "end": 507,
+          "sha256": "d0007e723e9553c0fdc4e64252bcb36f969e2e1b15c4d76f0950cbf4a456591a",
+          "hazards": [],
+          "text": "Most of the variants were novel."
+        },
+        {
+          "index": 6,
+          "start": 508,
+          "end": 698,
+          "sha256": "0738e8defaf85676e04e9025faccaee5d914a1ec64f405d4f6680476ccb01921",
+          "hazards": [],
+          "text": "Genotype-phenotype correlation analysis suggested that the maximum aortic diameter in the disruptive mutation group was significantly larger than that in the non-Cys missense mutation group."
+        },
+        {
+          "index": 7,
+          "start": 699,
+          "end": 877,
+          "sha256": "2c9cb73bf57e1afa4c7a5b50748e2e729a975e942ee4d452202d30bfcae8fe35",
+          "hazards": [],
+          "text": "Interestingly, the variant Ala27Thr at -1 position, which is predicted to change the cleavage site of the signal peptidase of fibrillin-1, was detected in two unrelated patients."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42761014",
+      "pmid": "42761014",
+      "pmcid": "PMC13585583",
+      "title": "Case Report: Late-onset liver cirrhosis in an elderly patient with FBN1-related Geleophysic Dysplasia.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13585583/",
+      "sha256": "4887a394ff2f48c8de34355eded142baf8d68c03504f34fd490d286fa3c1fd3e",
+      "retrieval_tier": "gene_context",
+      "text": "Background FBN1-related geleophysic dysplasia (GD2) is an ultrarare autosomal dominant disorder caused by dominant-negative missense variants in the TGFβ-binding protein-like domain 5 (TB5) of FBN1 . It is characterized by severe short stature, brachydactyly, progressive joint stiffness, and cardiac valvular disease. Although hepatomegaly is known to occur in GD, progression to cirrhosis with portal hypertension in the elderly has never been documented. Case presentation A 76-year-old Chinese man presented with a 1-year history of abdominal distension and was found to have liver cirrhosis during routine examination. He had no history of viral hepatitis, alcohol abuse, or other conventional liver disease risk factors. Physical examination revealed short stature (128 cm), brachydactyly, and mild scleral icterus. His 39-year-old daughter shared a similar skeletal phenotype and had a history of cardiac valve replacement.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 199,
+          "sha256": "2ee5c3924c3be22d85c2a8e3576659ff92f31131f6a01d28b595ce65cfabe053",
+          "hazards": [],
+          "text": "Background FBN1-related geleophysic dysplasia (GD2) is an ultrarare autosomal dominant disorder caused by dominant-negative missense variants in the TGFβ-binding protein-like domain 5 (TB5) of FBN1 ."
+        },
+        {
+          "index": 2,
+          "start": 200,
+          "end": 318,
+          "sha256": "2cee78dc1584975ef72b60bfe5416d56a7d5a04f83cf3f6551d60f9ec4d8082f",
+          "hazards": [],
+          "text": "It is characterized by severe short stature, brachydactyly, progressive joint stiffness, and cardiac valvular disease."
+        },
+        {
+          "index": 3,
+          "start": 319,
+          "end": 457,
+          "sha256": "f41f2ff1c17cda5accb3737b8192ae6e97fef0c59ddd4d044db00b8e699fa2e5",
+          "hazards": [],
+          "text": "Although hepatomegaly is known to occur in GD, progression to cirrhosis with portal hypertension in the elderly has never been documented."
+        },
+        {
+          "index": 4,
+          "start": 458,
+          "end": 623,
+          "sha256": "b88e00742270c706342a4bd233c03d9033dc255c80d8da907f3e4357871698f6",
+          "hazards": [],
+          "text": "Case presentation A 76-year-old Chinese man presented with a 1-year history of abdominal distension and was found to have liver cirrhosis during routine examination."
+        },
+        {
+          "index": 5,
+          "start": 624,
+          "end": 726,
+          "sha256": "072cb3cc56191c68b2ed5ad96b82a023421b586c39d5e240e3cf78f4973a593f",
+          "hazards": [],
+          "text": "He had no history of viral hepatitis, alcohol abuse, or other conventional liver disease risk factors."
+        },
+        {
+          "index": 6,
+          "start": 727,
+          "end": 821,
+          "sha256": "356d429cf645621b31ddcbaafad304b632119dc9821b4525e9cb174acab7fd7a",
+          "hazards": [],
+          "text": "Physical examination revealed short stature (128 cm), brachydactyly, and mild scleral icterus."
+        },
+        {
+          "index": 7,
+          "start": 822,
+          "end": 930,
+          "sha256": "a38689d3fe75933417ff5e527c6eaf97ecc8cb10725614ebd04bb6840aabb299",
+          "hazards": [],
+          "text": "His 39-year-old daughter shared a similar skeletal phenotype and had a history of cardiac valve replacement."
+        }
+      ]
+    }
+  ]
+}

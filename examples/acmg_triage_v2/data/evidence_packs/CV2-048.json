@@ -1,0 +1,212 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-048",
+  "variant": {
+    "gene": "CFTR",
+    "transcript": "NM_000492.4",
+    "ensembl_transcript_id": "ENST00000003084",
+    "mane_select": "NM_000492.4",
+    "locus_grch38": "chr7:117504291:G>T",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.92G>T",
+    "hgvs_p": "p.Arg31Leu",
+    "protein_aliases": [
+      "p.Arg31Leu",
+      "Arg31Leu",
+      "R31L",
+      "p.R31L"
+    ],
+    "legacy_aliases": [
+      "R31L"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 2,
+    "total_exons": 27,
+    "cds_start": 92,
+    "cds_end": 92,
+    "protein_start": 31,
+    "protein_end": 31,
+    "domains": [
+      "5uak",
+      "6msm",
+      "6o1v",
+      "6o2p",
+      "7sv7",
+      "7svd"
+    ]
+  },
+  "disease": {
+    "name": "Cystic fibrosis",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "7-117504291-G-T",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 141,
+    "overall_an": 1612452,
+    "overall_af": 8.744e-05,
+    "popmax_population": "nfe",
+    "popmax_ac": 127,
+    "popmax_an": 1178786,
+    "popmax_af": 0.00010774,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 6,
+        "an": 74844,
+        "af": 8.017e-05
+      },
+      "amr": {
+        "ac": 0,
+        "an": 59984,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 44814,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 127,
+        "an": 1178786,
+        "af": 0.00010774
+      },
+      "sas": {
+        "ac": 0,
+        "an": 91042,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.546,
+    "alphamissense_score": 0.1732,
+    "alphamissense_class": null,
+    "cadd_phred": 21.2,
+    "sift_score": 0.0,
+    "polyphen_score": 0.136,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:39855646",
+      "pmid": "39855646",
+      "pmcid": "PMC11759219",
+      "title": "Diagnostic yield of cystic fibrosis from a South Australian monocentric cohort: a retrospective study.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11759219/",
+      "sha256": "360a99fa50209223bab42141480746c54429af0de0b0a15cb08e89423fc14dc4",
+      "retrieval_tier": "allele_specific",
+      "text": "This study also investigated asymptomatic patients with no history of CF to ascertain carrier frequency by way of including general test requests for reproductive screening, as well as partners of CF carriers and those diagnosed with CF. Approximately half (114 patients) of this cohort comprised patients who had a partner with CF or were a CF-carrier. Individuals requesting general carrier screening only four (1.9%) had CF-causing variants, two were heterozygous for the c.1521_1523delCTT variant, one for c.1040G>C and one for c.3909C>G. The systematic review by Ioannou et al found 61–100% of partners of carriers sought carrier testing for CF.36 This is due to knowledge of CF and access to genetic counselling, both important factors in the uptake of CF testing.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 237,
+          "sha256": "f605b8417546eb94556c57e0515e574fb7acb045f9b305f2ffdc727128c301b7",
+          "hazards": [],
+          "text": "This study also investigated asymptomatic patients with no history of CF to ascertain carrier frequency by way of including general test requests for reproductive screening, as well as partners of CF carriers and those diagnosed with CF."
+        },
+        {
+          "index": 2,
+          "start": 238,
+          "end": 353,
+          "sha256": "92cb411c9b3d90347967d390bc4dd82345d61a2e59c463f3c97ebdaf0bff8642",
+          "hazards": [],
+          "text": "Approximately half (114 patients) of this cohort comprised patients who had a partner with CF or were a CF-carrier."
+        },
+        {
+          "index": 3,
+          "start": 354,
+          "end": 542,
+          "sha256": "4342d017ac1841535be05f549daeae59a29e35d473d3342f25a8ce6b8800b88b",
+          "hazards": [],
+          "text": "Individuals requesting general carrier screening only four (1.9%) had CF-causing variants, two were heterozygous for the c.1521_1523delCTT variant, one for c.1040G>C and one for c.3909C>G."
+        },
+        {
+          "index": 4,
+          "start": 543,
+          "end": 770,
+          "sha256": "b688bce3cc952c3b50057443fd164961dbe2b302ac10966dd35d6ebfbcf07459",
+          "hazards": [],
+          "text": "The systematic review by Ioannou et al found 61–100% of partners of carriers sought carrier testing for CF.36 This is due to knowledge of CF and access to genetic counselling, both important factors in the uptake of CF testing."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:43074459",
+      "pmid": "43074459",
+      "pmcid": "PMC13793800",
+      "title": "Functional and Molecular Characterization of the Rare CFTR Splicing Variant c.1210-2A&gt;G in Primary Human Nasal Epithelial (HNE) Cells.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793800/",
+      "sha256": "f81b73373afd855ce808d3ca2c4f96ffcf2959723b347f6605b217381322d241",
+      "retrieval_tier": "gene_context",
+      "text": "Background Cystic fibrosis (CF) is an autosomal recessive disease due to bi-allelic loss of function variants in the CFTR gene. Although highly effective CFTR modulators have significantly improved clinical outcomes, many individuals carrying rare or poorly characterized variants remain ineligible for these therapies. Functional characterization of such variants is therefore essential to clarify the molecular mechanisms underlying uncommon genotypes. Methods We investigated CFTR function and transcript alterations in primary human nasal epithelial (HNE) cells derived from a 24-year-old woman which, although clinically diagnosed with CF, had incomplete genetic testing with only a single causative allele identified (CFTRdele17a,17b,18 in heterozygosis). Functional measurements were performed in differentiated patient-derived epithelia with and without Elexacaftor/Tezacaftor/Ivacaftor (ETI) treatment. Extended genetic analyses, transcript characterization in HNE cells and a minigene splicing assay in a heterologous expression system were used to identify and validate the second allele. Results Functional tests revealed markedly reduced CFTR-mediated chloride transport, which showed a modest but significant increase following ETI treatment.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 127,
+          "sha256": "2f4678fb5af1bcb0195b2f8924b37b3e7b9064e4fcc36a0e9d28826c8d531465",
+          "hazards": [],
+          "text": "Background Cystic fibrosis (CF) is an autosomal recessive disease due to bi-allelic loss of function variants in the CFTR gene."
+        },
+        {
+          "index": 2,
+          "start": 128,
+          "end": 319,
+          "sha256": "26e7dfc8eafc6c5e608665b6e955047ff0a3fc96aad23d9c0ad3c9392b1b9ce0",
+          "hazards": [],
+          "text": "Although highly effective CFTR modulators have significantly improved clinical outcomes, many individuals carrying rare or poorly characterized variants remain ineligible for these therapies."
+        },
+        {
+          "index": 3,
+          "start": 320,
+          "end": 454,
+          "sha256": "5fb8b7be22beb911a30f3b20110c0cd22400bee11193fc0e4c6a732d9fd44710",
+          "hazards": [],
+          "text": "Functional characterization of such variants is therefore essential to clarify the molecular mechanisms underlying uncommon genotypes."
+        },
+        {
+          "index": 4,
+          "start": 455,
+          "end": 761,
+          "sha256": "fb75e567e53ac64b2d2fb3eaa2af478ef3f9bb7c0784c96dcc836c665fb1bb76",
+          "hazards": [],
+          "text": "Methods We investigated CFTR function and transcript alterations in primary human nasal epithelial (HNE) cells derived from a 24-year-old woman which, although clinically diagnosed with CF, had incomplete genetic testing with only a single causative allele identified (CFTRdele17a,17b,18 in heterozygosis)."
+        },
+        {
+          "index": 5,
+          "start": 762,
+          "end": 911,
+          "sha256": "db7eb1531c1a0b40746f325add5d6d28eb7fd467fd7c35c0c5921f973d931678",
+          "hazards": [],
+          "text": "Functional measurements were performed in differentiated patient-derived epithelia with and without Elexacaftor/Tezacaftor/Ivacaftor (ETI) treatment."
+        },
+        {
+          "index": 6,
+          "start": 912,
+          "end": 1099,
+          "sha256": "a44e35654272444a516e3eba0fe11f3f6c7f300b392e96489e6da6fa058e0fcf",
+          "hazards": [],
+          "text": "Extended genetic analyses, transcript characterization in HNE cells and a minigene splicing assay in a heterologous expression system were used to identify and validate the second allele."
+        },
+        {
+          "index": 7,
+          "start": 1100,
+          "end": 1256,
+          "sha256": "e5f8861fcc2e44f53c729bdc208baf82f02f70716cff50f02690e872b00da510",
+          "hazards": [],
+          "text": "Results Functional tests revealed markedly reduced CFTR-mediated chloride transport, which showed a modest but significant increase following ETI treatment."
+        }
+      ]
+    }
+  ]
+}

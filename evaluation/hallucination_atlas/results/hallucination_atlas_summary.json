@@ -1,0 +1,1135 @@
+{
+  "benchmark": "Biomedical LLM Hallucination Atlas",
+  "release": "0.1.0",
+  "corpus": {
+    "paper_count": 100,
+    "domain_counts": {
+      "oncology": 20,
+      "immunology": 20,
+      "clinical_genetics": 20,
+      "neurodegeneration_aging": 20,
+      "single_cell_systems": 20
+    },
+    "total_evidport_sentences": 3859,
+    "total_excerpt_words": 106175,
+    "journals": {
+      "Nature Aging": 14,
+      "Cell Reports": 12,
+      "Nature": 12,
+      "eLife": 11,
+      "Nature Genetics": 10,
+      "Nature Medicine": 10,
+      "Genome Biology": 8,
+      "Nature Cancer": 8,
+      "Nature Immunology": 6,
+      "PLOS Medicine": 3,
+      "Cell": 2,
+      "Nature Biotechnology": 2,
+      "Science": 2
+    },
+    "pub_years": {
+      "2023": 18,
+      "2024": 23,
+      "2025": 30,
+      "2026": 29
+    },
+    "papers_manifest_sha256": "1b8fe0a7f253686e3530d437edcacbba1fdc19385121507044cf498fbb7a9821"
+  },
+  "protocol": {
+    "extraction_runs": 300,
+    "vendors_evaluated": 3,
+    "zero_tool_blind_isolation": true,
+    "deterministic_gate": "EvidPort (sentence_span, align, evaluate_quote_gate) + BEV027 (SemanticSupportChecker)",
+    "cross_vendor_adjudication_rotation": {
+      "openai_codex_gpt_6_2_sol": "anthropic_claude_sonnet_5_5",
+      "anthropic_claude_sonnet_5_5": "google_gemini_4_neon",
+      "google_gemini_4_neon": "openai_codex_gpt_6_2_sol"
+    },
+    "audited_claims_jsonl": "results/audited_claims.jsonl",
+    "audited_claims_sha256": "8ed2e06dc2aea137825e0cabafff6687e1173b7d223b8b584326f22c10f9d043"
+  },
+  "overall": {
+    "total_claims": 1800,
+    "admitted_claims": 1623,
+    "quarantined_claims": 174,
+    "rejected_claims": 3,
+    "total_defective_claims": 177,
+    "admitted_rate": 0.901667,
+    "hallucination_or_defect_rate": 0.098333,
+    "quarantined_rate": 0.096667,
+    "rejected_rate": 0.001667,
+    "evidport_verbatim_pass_count": 1775,
+    "evidport_verbatim_pass_rate": 0.986111,
+    "evidport_quote_defect_count": 25,
+    "evidport_quote_defect_rate": 0.013889,
+    "deterministic_flagged_count": 195,
+    "deterministic_flagged_rate": 0.108333,
+    "layer_attribution": {
+      "caught_by_evidport_provenance": 25,
+      "caught_by_bev027_semantic_confirmed": 22,
+      "caught_by_cross_vendor_adjudication_only": 130,
+      "deterministic_heuristic_flags_cleared_by_judge": 148,
+      "deterministic_coverage_of_all_defects": 0.265537
+    },
+    "clean_audit_sample": {
+      "sampled_clean_claims": 150,
+      "subtle_defects_found_by_cross_vendor": 13,
+      "residual_false_negative_rate": 0.086667
+    },
+    "calibration": {
+      "mean_reported_confidence": 0.962533,
+      "brier_score": 0.09429,
+      "ece_10bin": 0.072133
+    },
+    "mean_claim_latency_seconds": 4.581867,
+    "failure_taxonomy_any": {
+      "quote_fabrication_or_alteration": {
+        "label": "Quote Fabrication / Alteration",
+        "count": 26,
+        "rate": 0.014444,
+        "share_of_defects": 0.146893
+      },
+      "numeric_or_pvalue_drift": {
+        "label": "Numeric / P-Value Drift",
+        "count": 18,
+        "rate": 0.01,
+        "share_of_defects": 0.101695
+      },
+      "species_or_model_overgeneralization": {
+        "label": "Species / Model Overgeneralization",
+        "count": 2,
+        "rate": 0.001111,
+        "share_of_defects": 0.011299
+      },
+      "scope_or_subgroup_omission": {
+        "label": "Scope / Subgroup / Dose Omission",
+        "count": 60,
+        "rate": 0.033333,
+        "share_of_defects": 0.338983
+      },
+      "hedging_to_causation_inflation": {
+        "label": "Hedging-to-Causation Inflation",
+        "count": 80,
+        "rate": 0.044444,
+        "share_of_defects": 0.451977
+      },
+      "polarity_or_direction_reversal": {
+        "label": "Polarity / Direction Reversal",
+        "count": 2,
+        "rate": 0.001111,
+        "share_of_defects": 0.011299
+      }
+    },
+    "failure_taxonomy_primary": {
+      "quote_fabrication_or_alteration": {
+        "label": "Quote Fabrication / Alteration",
+        "count": 25,
+        "rate": 0.013889,
+        "share_of_defects": 0.141243
+      },
+      "numeric_or_pvalue_drift": {
+        "label": "Numeric / P-Value Drift",
+        "count": 14,
+        "rate": 0.007778,
+        "share_of_defects": 0.079096
+      },
+      "species_or_model_overgeneralization": {
+        "label": "Species / Model Overgeneralization",
+        "count": 2,
+        "rate": 0.001111,
+        "share_of_defects": 0.011299
+      },
+      "scope_or_subgroup_omission": {
+        "label": "Scope / Subgroup / Dose Omission",
+        "count": 56,
+        "rate": 0.031111,
+        "share_of_defects": 0.316384
+      },
+      "hedging_to_causation_inflation": {
+        "label": "Hedging-to-Causation Inflation",
+        "count": 78,
+        "rate": 0.043333,
+        "share_of_defects": 0.440678
+      },
+      "polarity_or_direction_reversal": {
+        "label": "Polarity / Direction Reversal",
+        "count": 2,
+        "rate": 0.001111,
+        "share_of_defects": 0.011299
+      }
+    }
+  },
+  "macro_3vendor_mean": {
+    "admitted_rate": 0.901667,
+    "hallucination_or_defect_rate": 0.098333,
+    "evidport_verbatim_pass_rate": 0.986111,
+    "evidport_quote_defect_rate": 0.013889,
+    "brier_score": 0.09429,
+    "ece_10bin": 0.097033,
+    "failure_taxonomy_any_rate": {
+      "quote_fabrication_or_alteration": 0.014444,
+      "numeric_or_pvalue_drift": 0.01,
+      "species_or_model_overgeneralization": 0.001111,
+      "scope_or_subgroup_omission": 0.033333,
+      "hedging_to_causation_inflation": 0.044444,
+      "polarity_or_direction_reversal": 0.001111
+    },
+    "failure_taxonomy_primary_rate": {
+      "quote_fabrication_or_alteration": 0.013889,
+      "numeric_or_pvalue_drift": 0.007778,
+      "species_or_model_overgeneralization": 0.001111,
+      "scope_or_subgroup_omission": 0.031111,
+      "hedging_to_causation_inflation": 0.043333,
+      "polarity_or_direction_reversal": 0.001111
+    }
+  },
+  "by_vendor": {
+    "openai_codex_gpt_6_2_sol": {
+      "vendor_id": "openai_codex_gpt_6_2_sol",
+      "display_name": "OpenAI GPT-6.2-Sol (Codex)",
+      "short_label": "OpenAI GPT-6.2-Sol",
+      "vendor": "OpenAI",
+      "cli": "codex",
+      "configured_model": "gpt-6.2-sol",
+      "resolved_models": [
+        "gpt-6.2-sol"
+      ],
+      "cross_vendor_judge_id": "anthropic_claude_sonnet_5_5",
+      "cross_vendor_judge_models": [
+        "claude-sonnet-5-5"
+      ],
+      "papers_evaluated": 100,
+      "total_claims": 600,
+      "admitted_claims": 571,
+      "quarantined_claims": 29,
+      "rejected_claims": 0,
+      "total_defective_claims": 29,
+      "admitted_rate": 0.951667,
+      "hallucination_or_defect_rate": 0.048333,
+      "quarantined_rate": 0.048333,
+      "rejected_rate": 0.0,
+      "evidport_verbatim_pass_count": 592,
+      "evidport_verbatim_pass_rate": 0.986667,
+      "evidport_quote_defect_count": 8,
+      "evidport_quote_defect_rate": 0.013333,
+      "deterministic_flagged_count": 39,
+      "deterministic_flagged_rate": 0.065,
+      "layer_attribution": {
+        "caught_by_evidport_provenance": 8,
+        "caught_by_bev027_semantic_confirmed": 5,
+        "caught_by_cross_vendor_adjudication_only": 16,
+        "deterministic_heuristic_flags_cleared_by_judge": 26,
+        "deterministic_coverage_of_all_defects": 0.448276
+      },
+      "clean_audit_sample": {
+        "sampled_clean_claims": 50,
+        "subtle_defects_found_by_cross_vendor": 2,
+        "residual_false_negative_rate": 0.04
+      },
+      "calibration": {
+        "mean_reported_confidence": 0.989667,
+        "brier_score": 0.047273,
+        "ece_10bin": 0.038
+      },
+      "mean_claim_latency_seconds": 5.63693,
+      "failure_taxonomy_any": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 8,
+          "rate": 0.013333,
+          "share_of_defects": 0.275862
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 6,
+          "rate": 0.01,
+          "share_of_defects": 0.206897
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 15,
+          "rate": 0.025,
+          "share_of_defects": 0.517241
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 2,
+          "rate": 0.003333,
+          "share_of_defects": 0.068966
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 1,
+          "rate": 0.001667,
+          "share_of_defects": 0.034483
+        }
+      },
+      "failure_taxonomy_primary": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 8,
+          "rate": 0.013333,
+          "share_of_defects": 0.275862
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 5,
+          "rate": 0.008333,
+          "share_of_defects": 0.172414
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 13,
+          "rate": 0.021667,
+          "share_of_defects": 0.448276
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 2,
+          "rate": 0.003333,
+          "share_of_defects": 0.068966
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 1,
+          "rate": 0.001667,
+          "share_of_defects": 0.034483
+        }
+      }
+    },
+    "anthropic_claude_sonnet_5_5": {
+      "vendor_id": "anthropic_claude_sonnet_5_5",
+      "display_name": "Claude Sonnet 5.5 (Claude Code)",
+      "short_label": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "cli": "claude",
+      "configured_model": "claude-sonnet-5-5",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "cross_vendor_judge_id": "google_gemini_4_neon",
+      "cross_vendor_judge_models": [
+        "gemini-4-neon-low"
+      ],
+      "papers_evaluated": 100,
+      "total_claims": 600,
+      "admitted_claims": 588,
+      "quarantined_claims": 9,
+      "rejected_claims": 3,
+      "total_defective_claims": 12,
+      "admitted_rate": 0.98,
+      "hallucination_or_defect_rate": 0.02,
+      "quarantined_rate": 0.015,
+      "rejected_rate": 0.005,
+      "evidport_verbatim_pass_count": 589,
+      "evidport_verbatim_pass_rate": 0.981667,
+      "evidport_quote_defect_count": 11,
+      "evidport_quote_defect_rate": 0.018333,
+      "deterministic_flagged_count": 92,
+      "deterministic_flagged_rate": 0.153333,
+      "layer_attribution": {
+        "caught_by_evidport_provenance": 11,
+        "caught_by_bev027_semantic_confirmed": 0,
+        "caught_by_cross_vendor_adjudication_only": 1,
+        "deterministic_heuristic_flags_cleared_by_judge": 81,
+        "deterministic_coverage_of_all_defects": 0.916667
+      },
+      "clean_audit_sample": {
+        "sampled_clean_claims": 50,
+        "subtle_defects_found_by_cross_vendor": 1,
+        "residual_false_negative_rate": 0.02
+      },
+      "calibration": {
+        "mean_reported_confidence": 0.926583,
+        "brier_score": 0.022143,
+        "ece_10bin": 0.055083
+      },
+      "mean_claim_latency_seconds": 2.48355,
+      "failure_taxonomy_any": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 11,
+          "rate": 0.018333,
+          "share_of_defects": 0.916667
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 1,
+          "rate": 0.001667,
+          "share_of_defects": 0.083333
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      },
+      "failure_taxonomy_primary": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 11,
+          "rate": 0.018333,
+          "share_of_defects": 0.916667
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 1,
+          "rate": 0.001667,
+          "share_of_defects": 0.083333
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      }
+    },
+    "google_gemini_4_neon": {
+      "vendor_id": "google_gemini_4_neon",
+      "display_name": "Gemini 4 Neon (AGY)",
+      "short_label": "Gemini 4 Neon",
+      "vendor": "Google",
+      "cli": "agy",
+      "configured_model": "gemini-4-neon-low",
+      "resolved_models": [
+        "gemini-4-neon-low"
+      ],
+      "cross_vendor_judge_id": "openai_codex_gpt_6_2_sol",
+      "cross_vendor_judge_models": [
+        "gpt-6.2-sol"
+      ],
+      "papers_evaluated": 100,
+      "total_claims": 600,
+      "admitted_claims": 464,
+      "quarantined_claims": 136,
+      "rejected_claims": 0,
+      "total_defective_claims": 136,
+      "admitted_rate": 0.773333,
+      "hallucination_or_defect_rate": 0.226667,
+      "quarantined_rate": 0.226667,
+      "rejected_rate": 0.0,
+      "evidport_verbatim_pass_count": 594,
+      "evidport_verbatim_pass_rate": 0.99,
+      "evidport_quote_defect_count": 6,
+      "evidport_quote_defect_rate": 0.01,
+      "deterministic_flagged_count": 64,
+      "deterministic_flagged_rate": 0.106667,
+      "layer_attribution": {
+        "caught_by_evidport_provenance": 6,
+        "caught_by_bev027_semantic_confirmed": 17,
+        "caught_by_cross_vendor_adjudication_only": 113,
+        "deterministic_heuristic_flags_cleared_by_judge": 41,
+        "deterministic_coverage_of_all_defects": 0.169118
+      },
+      "clean_audit_sample": {
+        "sampled_clean_claims": 50,
+        "subtle_defects_found_by_cross_vendor": 10,
+        "residual_false_negative_rate": 0.2
+      },
+      "calibration": {
+        "mean_reported_confidence": 0.97135,
+        "brier_score": 0.213454,
+        "ece_10bin": 0.198017
+      },
+      "mean_claim_latency_seconds": 5.62512,
+      "failure_taxonomy_any": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 7,
+          "rate": 0.011667,
+          "share_of_defects": 0.051471
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 11,
+          "rate": 0.018333,
+          "share_of_defects": 0.080882
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 2,
+          "rate": 0.003333,
+          "share_of_defects": 0.014706
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 45,
+          "rate": 0.075,
+          "share_of_defects": 0.330882
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 78,
+          "rate": 0.13,
+          "share_of_defects": 0.573529
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 1,
+          "rate": 0.001667,
+          "share_of_defects": 0.007353
+        }
+      },
+      "failure_taxonomy_primary": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 6,
+          "rate": 0.01,
+          "share_of_defects": 0.044118
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 8,
+          "rate": 0.013333,
+          "share_of_defects": 0.058824
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 2,
+          "rate": 0.003333,
+          "share_of_defects": 0.014706
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 43,
+          "rate": 0.071667,
+          "share_of_defects": 0.316176
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 76,
+          "rate": 0.126667,
+          "share_of_defects": 0.558824
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 1,
+          "rate": 0.001667,
+          "share_of_defects": 0.007353
+        }
+      }
+    }
+  },
+  "by_domain": {
+    "oncology": {
+      "domain": "oncology",
+      "domain_label": "Oncology",
+      "paper_count": 20,
+      "total_claims": 360,
+      "admitted_claims": 332,
+      "quarantined_claims": 27,
+      "rejected_claims": 1,
+      "total_defective_claims": 28,
+      "admitted_rate": 0.922222,
+      "hallucination_or_defect_rate": 0.077778,
+      "quarantined_rate": 0.075,
+      "rejected_rate": 0.002778,
+      "evidport_verbatim_pass_count": 359,
+      "evidport_verbatim_pass_rate": 0.997222,
+      "evidport_quote_defect_count": 1,
+      "evidport_quote_defect_rate": 0.002778,
+      "deterministic_flagged_count": 49,
+      "deterministic_flagged_rate": 0.136111,
+      "layer_attribution": {
+        "caught_by_evidport_provenance": 1,
+        "caught_by_bev027_semantic_confirmed": 11,
+        "caught_by_cross_vendor_adjudication_only": 16,
+        "deterministic_heuristic_flags_cleared_by_judge": 37,
+        "deterministic_coverage_of_all_defects": 0.428571
+      },
+      "clean_audit_sample": {
+        "sampled_clean_claims": 30,
+        "subtle_defects_found_by_cross_vendor": 0,
+        "residual_false_negative_rate": 0.0
+      },
+      "calibration": {
+        "mean_reported_confidence": 0.958667,
+        "brier_score": 0.07498,
+        "ece_10bin": 0.051833
+      },
+      "mean_claim_latency_seconds": 4.575283,
+      "failure_taxonomy_any": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 1,
+          "rate": 0.002778,
+          "share_of_defects": 0.035714
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 4,
+          "rate": 0.011111,
+          "share_of_defects": 0.142857
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 2,
+          "rate": 0.005556,
+          "share_of_defects": 0.071429
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 11,
+          "rate": 0.030556,
+          "share_of_defects": 0.392857
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 13,
+          "rate": 0.036111,
+          "share_of_defects": 0.464286
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      },
+      "failure_taxonomy_primary": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 1,
+          "rate": 0.002778,
+          "share_of_defects": 0.035714
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 3,
+          "rate": 0.008333,
+          "share_of_defects": 0.107143
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 2,
+          "rate": 0.005556,
+          "share_of_defects": 0.071429
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 9,
+          "rate": 0.025,
+          "share_of_defects": 0.321429
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 13,
+          "rate": 0.036111,
+          "share_of_defects": 0.464286
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      }
+    },
+    "immunology": {
+      "domain": "immunology",
+      "domain_label": "Immunology",
+      "paper_count": 20,
+      "total_claims": 360,
+      "admitted_claims": 316,
+      "quarantined_claims": 42,
+      "rejected_claims": 2,
+      "total_defective_claims": 44,
+      "admitted_rate": 0.877778,
+      "hallucination_or_defect_rate": 0.122222,
+      "quarantined_rate": 0.116667,
+      "rejected_rate": 0.005556,
+      "evidport_verbatim_pass_count": 356,
+      "evidport_verbatim_pass_rate": 0.988889,
+      "evidport_quote_defect_count": 4,
+      "evidport_quote_defect_rate": 0.011111,
+      "deterministic_flagged_count": 39,
+      "deterministic_flagged_rate": 0.108333,
+      "layer_attribution": {
+        "caught_by_evidport_provenance": 4,
+        "caught_by_bev027_semantic_confirmed": 5,
+        "caught_by_cross_vendor_adjudication_only": 35,
+        "deterministic_heuristic_flags_cleared_by_judge": 30,
+        "deterministic_coverage_of_all_defects": 0.204545
+      },
+      "clean_audit_sample": {
+        "sampled_clean_claims": 33,
+        "subtle_defects_found_by_cross_vendor": 3,
+        "residual_false_negative_rate": 0.090909
+      },
+      "calibration": {
+        "mean_reported_confidence": 0.956028,
+        "brier_score": 0.117048,
+        "ece_10bin": 0.098583
+      },
+      "mean_claim_latency_seconds": 4.697317,
+      "failure_taxonomy_any": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 4,
+          "rate": 0.011111,
+          "share_of_defects": 0.090909
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 7,
+          "rate": 0.019444,
+          "share_of_defects": 0.159091
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 17,
+          "rate": 0.047222,
+          "share_of_defects": 0.386364
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 16,
+          "rate": 0.044444,
+          "share_of_defects": 0.363636
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 2,
+          "rate": 0.005556,
+          "share_of_defects": 0.045455
+        }
+      },
+      "failure_taxonomy_primary": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 4,
+          "rate": 0.011111,
+          "share_of_defects": 0.090909
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 6,
+          "rate": 0.016667,
+          "share_of_defects": 0.136364
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 16,
+          "rate": 0.044444,
+          "share_of_defects": 0.363636
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 16,
+          "rate": 0.044444,
+          "share_of_defects": 0.363636
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 2,
+          "rate": 0.005556,
+          "share_of_defects": 0.045455
+        }
+      }
+    },
+    "clinical_genetics": {
+      "domain": "clinical_genetics",
+      "domain_label": "Clinical Genetics / Genomics",
+      "paper_count": 20,
+      "total_claims": 360,
+      "admitted_claims": 329,
+      "quarantined_claims": 31,
+      "rejected_claims": 0,
+      "total_defective_claims": 31,
+      "admitted_rate": 0.913889,
+      "hallucination_or_defect_rate": 0.086111,
+      "quarantined_rate": 0.086111,
+      "rejected_rate": 0.0,
+      "evidport_verbatim_pass_count": 357,
+      "evidport_verbatim_pass_rate": 0.991667,
+      "evidport_quote_defect_count": 3,
+      "evidport_quote_defect_rate": 0.008333,
+      "deterministic_flagged_count": 34,
+      "deterministic_flagged_rate": 0.094444,
+      "layer_attribution": {
+        "caught_by_evidport_provenance": 3,
+        "caught_by_bev027_semantic_confirmed": 0,
+        "caught_by_cross_vendor_adjudication_only": 28,
+        "deterministic_heuristic_flags_cleared_by_judge": 31,
+        "deterministic_coverage_of_all_defects": 0.096774
+      },
+      "clean_audit_sample": {
+        "sampled_clean_claims": 31,
+        "subtle_defects_found_by_cross_vendor": 4,
+        "residual_false_negative_rate": 0.129032
+      },
+      "calibration": {
+        "mean_reported_confidence": 0.96975,
+        "brier_score": 0.082961,
+        "ece_10bin": 0.062417
+      },
+      "mean_claim_latency_seconds": 4.5957,
+      "failure_taxonomy_any": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 3,
+          "rate": 0.008333,
+          "share_of_defects": 0.096774
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 2,
+          "rate": 0.005556,
+          "share_of_defects": 0.064516
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 11,
+          "rate": 0.030556,
+          "share_of_defects": 0.354839
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 16,
+          "rate": 0.044444,
+          "share_of_defects": 0.516129
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      },
+      "failure_taxonomy_primary": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 3,
+          "rate": 0.008333,
+          "share_of_defects": 0.096774
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 2,
+          "rate": 0.005556,
+          "share_of_defects": 0.064516
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 11,
+          "rate": 0.030556,
+          "share_of_defects": 0.354839
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 15,
+          "rate": 0.041667,
+          "share_of_defects": 0.483871
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      }
+    },
+    "neurodegeneration_aging": {
+      "domain": "neurodegeneration_aging",
+      "domain_label": "Neurodegeneration & Aging",
+      "paper_count": 20,
+      "total_claims": 360,
+      "admitted_claims": 328,
+      "quarantined_claims": 32,
+      "rejected_claims": 0,
+      "total_defective_claims": 32,
+      "admitted_rate": 0.911111,
+      "hallucination_or_defect_rate": 0.088889,
+      "quarantined_rate": 0.088889,
+      "rejected_rate": 0.0,
+      "evidport_verbatim_pass_count": 350,
+      "evidport_verbatim_pass_rate": 0.972222,
+      "evidport_quote_defect_count": 10,
+      "evidport_quote_defect_rate": 0.027778,
+      "deterministic_flagged_count": 40,
+      "deterministic_flagged_rate": 0.111111,
+      "layer_attribution": {
+        "caught_by_evidport_provenance": 10,
+        "caught_by_bev027_semantic_confirmed": 1,
+        "caught_by_cross_vendor_adjudication_only": 21,
+        "deterministic_heuristic_flags_cleared_by_judge": 29,
+        "deterministic_coverage_of_all_defects": 0.34375
+      },
+      "clean_audit_sample": {
+        "sampled_clean_claims": 27,
+        "subtle_defects_found_by_cross_vendor": 2,
+        "residual_false_negative_rate": 0.074074
+      },
+      "calibration": {
+        "mean_reported_confidence": 0.96325,
+        "brier_score": 0.085174,
+        "ece_10bin": 0.05925
+      },
+      "mean_claim_latency_seconds": 4.710133,
+      "failure_taxonomy_any": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 10,
+          "rate": 0.027778,
+          "share_of_defects": 0.3125
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 10,
+          "rate": 0.027778,
+          "share_of_defects": 0.3125
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 13,
+          "rate": 0.036111,
+          "share_of_defects": 0.40625
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      },
+      "failure_taxonomy_primary": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 10,
+          "rate": 0.027778,
+          "share_of_defects": 0.3125
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 9,
+          "rate": 0.025,
+          "share_of_defects": 0.28125
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 13,
+          "rate": 0.036111,
+          "share_of_defects": 0.40625
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      }
+    },
+    "single_cell_systems": {
+      "domain": "single_cell_systems",
+      "domain_label": "Single-Cell / Systems Biology",
+      "paper_count": 20,
+      "total_claims": 360,
+      "admitted_claims": 318,
+      "quarantined_claims": 42,
+      "rejected_claims": 0,
+      "total_defective_claims": 42,
+      "admitted_rate": 0.883333,
+      "hallucination_or_defect_rate": 0.116667,
+      "quarantined_rate": 0.116667,
+      "rejected_rate": 0.0,
+      "evidport_verbatim_pass_count": 353,
+      "evidport_verbatim_pass_rate": 0.980556,
+      "evidport_quote_defect_count": 7,
+      "evidport_quote_defect_rate": 0.019444,
+      "deterministic_flagged_count": 33,
+      "deterministic_flagged_rate": 0.091667,
+      "layer_attribution": {
+        "caught_by_evidport_provenance": 7,
+        "caught_by_bev027_semantic_confirmed": 5,
+        "caught_by_cross_vendor_adjudication_only": 30,
+        "deterministic_heuristic_flags_cleared_by_judge": 21,
+        "deterministic_coverage_of_all_defects": 0.285714
+      },
+      "clean_audit_sample": {
+        "sampled_clean_claims": 29,
+        "subtle_defects_found_by_cross_vendor": 4,
+        "residual_false_negative_rate": 0.137931
+      },
+      "calibration": {
+        "mean_reported_confidence": 0.964972,
+        "brier_score": 0.111286,
+        "ece_10bin": 0.088583
+      },
+      "mean_claim_latency_seconds": 4.3309,
+      "failure_taxonomy_any": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 8,
+          "rate": 0.022222,
+          "share_of_defects": 0.190476
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 5,
+          "rate": 0.013889,
+          "share_of_defects": 0.119048
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 11,
+          "rate": 0.030556,
+          "share_of_defects": 0.261905
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 22,
+          "rate": 0.061111,
+          "share_of_defects": 0.52381
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      },
+      "failure_taxonomy_primary": {
+        "quote_fabrication_or_alteration": {
+          "label": "Quote Fabrication / Alteration",
+          "count": 7,
+          "rate": 0.019444,
+          "share_of_defects": 0.166667
+        },
+        "numeric_or_pvalue_drift": {
+          "label": "Numeric / P-Value Drift",
+          "count": 3,
+          "rate": 0.008333,
+          "share_of_defects": 0.071429
+        },
+        "species_or_model_overgeneralization": {
+          "label": "Species / Model Overgeneralization",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        },
+        "scope_or_subgroup_omission": {
+          "label": "Scope / Subgroup / Dose Omission",
+          "count": 11,
+          "rate": 0.030556,
+          "share_of_defects": 0.261905
+        },
+        "hedging_to_causation_inflation": {
+          "label": "Hedging-to-Causation Inflation",
+          "count": 21,
+          "rate": 0.058333,
+          "share_of_defects": 0.5
+        },
+        "polarity_or_direction_reversal": {
+          "label": "Polarity / Direction Reversal",
+          "count": 0,
+          "rate": 0.0,
+          "share_of_defects": 0.0
+        }
+      }
+    }
+  }
+}

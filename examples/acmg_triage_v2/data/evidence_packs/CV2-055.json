@@ -1,0 +1,238 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-055",
+  "variant": {
+    "gene": "FBN1",
+    "transcript": "NM_000138.5",
+    "ensembl_transcript_id": "ENST00000316623",
+    "mane_select": "NM_000138.5",
+    "locus_grch38": "chr15:48421982:C>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.7540G>T",
+    "hgvs_p": "p.Gly2514Ter",
+    "protein_aliases": [
+      "p.Gly2514Ter",
+      "Gly2514Ter",
+      "G2514*",
+      "p.G2514*",
+      "G2514X"
+    ],
+    "legacy_aliases": [
+      "NM_000138.5:c.7540G>T",
+      "G2514*"
+    ],
+    "consequence": "stop_gained",
+    "vep_consequence_terms": [
+      "stop_gained"
+    ],
+    "exon_number": 61,
+    "total_exons": 66,
+    "cds_start": 7540,
+    "cds_end": 7540,
+    "protein_start": 2514,
+    "protein_end": 2514,
+    "domains": [
+      "2",
+      "NON_CYTOPLASMIC_DOMAIN",
+      "PF07645",
+      "PIRSF036312",
+      "PS50026",
+      "PTHR47333"
+    ]
+  },
+  "disease": {
+    "name": "Marfan syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "15-48421982-C-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": null,
+    "alphamissense_class": null,
+    "cadd_phred": 46.0,
+    "sift_score": null,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:42761014",
+      "pmid": "42761014",
+      "pmcid": "PMC13585583",
+      "title": "Case Report: Late-onset liver cirrhosis in an elderly patient with FBN1-related Geleophysic Dysplasia.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13585583/",
+      "sha256": "4887a394ff2f48c8de34355eded142baf8d68c03504f34fd490d286fa3c1fd3e",
+      "retrieval_tier": "gene_context",
+      "text": "Background FBN1-related geleophysic dysplasia (GD2) is an ultrarare autosomal dominant disorder caused by dominant-negative missense variants in the TGFβ-binding protein-like domain 5 (TB5) of FBN1 . It is characterized by severe short stature, brachydactyly, progressive joint stiffness, and cardiac valvular disease. Although hepatomegaly is known to occur in GD, progression to cirrhosis with portal hypertension in the elderly has never been documented. Case presentation A 76-year-old Chinese man presented with a 1-year history of abdominal distension and was found to have liver cirrhosis during routine examination. He had no history of viral hepatitis, alcohol abuse, or other conventional liver disease risk factors. Physical examination revealed short stature (128 cm), brachydactyly, and mild scleral icterus. His 39-year-old daughter shared a similar skeletal phenotype and had a history of cardiac valve replacement.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 199,
+          "sha256": "2ee5c3924c3be22d85c2a8e3576659ff92f31131f6a01d28b595ce65cfabe053",
+          "hazards": [],
+          "text": "Background FBN1-related geleophysic dysplasia (GD2) is an ultrarare autosomal dominant disorder caused by dominant-negative missense variants in the TGFβ-binding protein-like domain 5 (TB5) of FBN1 ."
+        },
+        {
+          "index": 2,
+          "start": 200,
+          "end": 318,
+          "sha256": "2cee78dc1584975ef72b60bfe5416d56a7d5a04f83cf3f6551d60f9ec4d8082f",
+          "hazards": [],
+          "text": "It is characterized by severe short stature, brachydactyly, progressive joint stiffness, and cardiac valvular disease."
+        },
+        {
+          "index": 3,
+          "start": 319,
+          "end": 457,
+          "sha256": "f41f2ff1c17cda5accb3737b8192ae6e97fef0c59ddd4d044db00b8e699fa2e5",
+          "hazards": [],
+          "text": "Although hepatomegaly is known to occur in GD, progression to cirrhosis with portal hypertension in the elderly has never been documented."
+        },
+        {
+          "index": 4,
+          "start": 458,
+          "end": 623,
+          "sha256": "b88e00742270c706342a4bd233c03d9033dc255c80d8da907f3e4357871698f6",
+          "hazards": [],
+          "text": "Case presentation A 76-year-old Chinese man presented with a 1-year history of abdominal distension and was found to have liver cirrhosis during routine examination."
+        },
+        {
+          "index": 5,
+          "start": 624,
+          "end": 726,
+          "sha256": "072cb3cc56191c68b2ed5ad96b82a023421b586c39d5e240e3cf78f4973a593f",
+          "hazards": [],
+          "text": "He had no history of viral hepatitis, alcohol abuse, or other conventional liver disease risk factors."
+        },
+        {
+          "index": 6,
+          "start": 727,
+          "end": 821,
+          "sha256": "356d429cf645621b31ddcbaafad304b632119dc9821b4525e9cb174acab7fd7a",
+          "hazards": [],
+          "text": "Physical examination revealed short stature (128 cm), brachydactyly, and mild scleral icterus."
+        },
+        {
+          "index": 7,
+          "start": 822,
+          "end": 930,
+          "sha256": "a38689d3fe75933417ff5e527c6eaf97ecc8cb10725614ebd04bb6840aabb299",
+          "hazards": [],
+          "text": "His 39-year-old daughter shared a similar skeletal phenotype and had a history of cardiac valve replacement."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41256009",
+      "pmid": "41256009",
+      "pmcid": "PMC12620623",
+      "title": "A diagnostic RNA sequencing assay for direct identification and interpretation of pathogenic variants in the &lt;i&gt;FBN1&lt;/i&gt; gene.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12620623/",
+      "sha256": "3bb8b0b7f46836e0eaf8874536fa6323704160f1335e765071202b26b51cf4a5",
+      "retrieval_tier": "gene_context",
+      "text": "Introduction The extensive size and multi-exon structure and the tissue-restricted expression of the associated gene FBN1 challenge the genetic diagnosis of Marfan Syndrome (MFS). Current genetic diagnostic methods adopted clinically to confirm or rule out the disease diagnosis rely on high throughput DNA sequencing approaches, including whole exome or genome sequencing. While these approaches are powerful, they are costly, time-consuming, and labor-intensive, and they generate vast data sets that require computational and bioinformatic infrastructure to interpret. This study introduces an alternative sensitive, comprehensive, rapid, and cost-effective assay for genetic screening for MFS using whole blood RNA. Methods Whole blood samples were collected in EDTA tubes, followed by immediate RNA and DNA extraction. A targeted RNA sequencing assay was designed to amplify and sequence the full coding region of FBN1 from whole blood, where Large overlapping cDNA fragments amplified from FBN1- RNA and directly sequenced, effectively addressing the challenge of low transcript expression utilizing nested PCR technique. The assay Applied to five unrelated families with suspected MFS enabled reliable detection of pathogenic variants identified by exome sequencing, and functional characterization of their transcriptional effects.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 179,
+          "sha256": "018f7a5d3c78a54564283f32b4cfa393192d425e4d3e4e0f1927e5914d300de3",
+          "hazards": [],
+          "text": "Introduction The extensive size and multi-exon structure and the tissue-restricted expression of the associated gene FBN1 challenge the genetic diagnosis of Marfan Syndrome (MFS)."
+        },
+        {
+          "index": 2,
+          "start": 180,
+          "end": 373,
+          "sha256": "3830cfefcfd34b4b8523476e53fae51e8f81f0a5ce941bf9bb1913990f61a9da",
+          "hazards": [],
+          "text": "Current genetic diagnostic methods adopted clinically to confirm or rule out the disease diagnosis rely on high throughput DNA sequencing approaches, including whole exome or genome sequencing."
+        },
+        {
+          "index": 3,
+          "start": 374,
+          "end": 571,
+          "sha256": "0ca5780686ecd504b2599d097169d6c263c92cd292e310bfe28e13bd17daa190",
+          "hazards": [],
+          "text": "While these approaches are powerful, they are costly, time-consuming, and labor-intensive, and they generate vast data sets that require computational and bioinformatic infrastructure to interpret."
+        },
+        {
+          "index": 4,
+          "start": 572,
+          "end": 719,
+          "sha256": "79e521ce7bdc3db655e69dbf405486e19ed30206158f33de80cf0606436bc9ce",
+          "hazards": [],
+          "text": "This study introduces an alternative sensitive, comprehensive, rapid, and cost-effective assay for genetic screening for MFS using whole blood RNA."
+        },
+        {
+          "index": 5,
+          "start": 720,
+          "end": 823,
+          "sha256": "d80d9defef5a56d33233ce6826393e1cf32a77157d09af4d28a9636ad51409a1",
+          "hazards": [],
+          "text": "Methods Whole blood samples were collected in EDTA tubes, followed by immediate RNA and DNA extraction."
+        },
+        {
+          "index": 6,
+          "start": 824,
+          "end": 1127,
+          "sha256": "dc0f269fa7ff7e89d4fb3bd7132903fcb9055ca5bdef2f94f9b8979093c2ff21",
+          "hazards": [],
+          "text": "A targeted RNA sequencing assay was designed to amplify and sequence the full coding region of FBN1 from whole blood, where Large overlapping cDNA fragments amplified from FBN1- RNA and directly sequenced, effectively addressing the challenge of low transcript expression utilizing nested PCR technique."
+        },
+        {
+          "index": 7,
+          "start": 1128,
+          "end": 1339,
+          "sha256": "c545d9e6e58e460a175bea279c9d5346064731740b6de21fbc2275648af964a6",
+          "hazards": [],
+          "text": "The assay Applied to five unrelated families with suspected MFS enabled reliable detection of pathogenic variants identified by exome sequencing, and functional characterization of their transcriptional effects."
+        }
+      ]
+    }
+  ]
+}

@@ -24,10 +24,10 @@ From version 0.8.0 the package includes the grounders and the feedback loop desc
 Try it without installing anything:
 [quickstart notebook on Colab](https://colab.research.google.com/github/NingyuSUN/bioai-evidence-validator/blob/main/examples/quickstart.ipynb).
 
-Explore three offline evaluations with authored labels. Eight deterministic (`$0` local CPU), realistic text-only blind 3-vendor frontier LLM and hybrid baselines score 90 sealed items in
-[BioCuration-Bench v1](../evaluation/biocuration_bench/README.md), while 18 arms (1,800 blind long-context calls across 6 frontier LLMs) score 300 real-paper items in
-[BioCuration-Bench v2](../evaluation/biocuration_bench_v2/README.md). The
-[ACMG/AMP triage example](../examples/acmg_triage/README.md) compares unguarded replay, three blind frontier LLMs and evidence-grounded Bayesian triage across 28 clinical variant vignettes.
+Explore four offline evaluations with authored or audited labels. Eight deterministic (`$0` local CPU), realistic text-only blind 3-vendor frontier LLM and hybrid baselines score 90 sealed items in
+[BioCuration-Bench v1](../evaluation/biocuration_bench/README.md), 18 arms (1,800 blind long-context calls across 6 frontier LLMs) score 300 real-paper items in
+[BioCuration-Bench v2](../evaluation/biocuration_bench_v2/README.md), and the [Biomedical LLM Hallucination Atlas](../evaluation/hallucination_atlas/README.md) audits 1,800 open-ended 3-vendor claims across 100 real Open Access PMC papers. The
+[ACMG/AMP triage example](../examples/acmg_triage/README.md) compares unguarded replay, three blind frontier LLMs and evidence-grounded Bayesian triage across 28 clinical variant vignettes, and [ACMG-Triage v2](../examples/acmg_triage_v2/README.md) scales that evaluation to 200 real ClinVar germline alleles (1,200 blind 3-vendor calls).
 
 ## Results at a glance
 
@@ -38,6 +38,7 @@ Explore three offline evaluations with authored labels. Eight deterministic (`$0
 | **[Literature claims without a source](../evaluation/llm_benchmark/README.md)**: 6 models × 18 CIViC claims | 38 of 50 answers cite an invalid paper or quote; 28 of 66 citations are real PMIDs of unrelated papers | 3 answers admitted, all with verified citations and the right decision |
 | **[Literature agent with PubMed tools](../evaluation/llm_benchmark/README.md)**: 108 episodes | 8 of 77 first answers misquote their papers | 0 of 73 admitted answers carry an invalid citation; feedback rescues answers a plain gate would lose |
 | **[ClinVar germline classifications](../examples/clinvar_germline/README.md)**: 5,026 variants, 2023 → 2026 | Schema-only checks admit 160 of 160 injected faults | 0 of 160 admitted; variants held back for a dissenting submission were 4–5× more likely to be reclassified three years later |
+| **[ACMG-Triage v2 (200 real ClinVar variants)](../examples/acmg_triage_v2/README.md)**: 200 GRCh38 germline alleles (`80` P/LP, `80` B/LB, `40` VUS) × 3 vendors × 2 arms = 1,200 blind calls | Naked blind LLMs average **51.4%** binary F1, **2.7%** (`13/480`) critical clinical reversals (`B/LB <-> P/LP`), and **40.9%** (`55.8%` pooled) unverified citations | Grounding (`EvidPort + BEV027 + Tavtigian`) raises binary F1 to **69.1%**, cuts critical reversals by **84.6%** to **0.4%** (`2/480`; **0.0%** at `2/3` consensus), halves Brier (**0.170 → 0.082**), and admits **0.0%** unverified citations |
 
 What it cannot do, also measured:
 - **Semantic errors with valid identifiers and real evidence still get through.** For example, a memory T

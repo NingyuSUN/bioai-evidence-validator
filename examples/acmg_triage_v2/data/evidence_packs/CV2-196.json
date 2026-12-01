@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-196",
+  "variant": {
+    "gene": "TP53",
+    "transcript": "NM_000546.6",
+    "ensembl_transcript_id": "ENST00000269305",
+    "mane_select": "NM_000546.6",
+    "locus_grch38": "chr17:7675199:G>C",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.413C>G",
+    "hgvs_p": "p.Ala138Gly",
+    "protein_aliases": [
+      "p.Ala138Gly",
+      "Ala138Gly",
+      "A138G",
+      "p.A138G"
+    ],
+    "legacy_aliases": [
+      "NM_000546.6(TP53):c.413C>G",
+      "p.Ala138Gly",
+      "A99G",
+      "A138G",
+      "A6G"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 5,
+    "total_exons": 11,
+    "cds_start": 413,
+    "cds_end": 413,
+    "protein_start": 138,
+    "protein_end": 138,
+    "domains": [
+      "1gzh",
+      "1kzy",
+      "1tsr",
+      "1tup",
+      "1uol",
+      "1ycs"
+    ]
+  },
+  "disease": {
+    "name": "Li-Fraumeni syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "17-7675199-G-C",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.842,
+    "alphamissense_score": 0.2073,
+    "alphamissense_class": null,
+    "cadd_phred": 25.8,
+    "sift_score": 0.01,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:28243320",
+      "pmid": "28243320",
+      "pmcid": "PMC5327365",
+      "title": "Construction of a multiplex mutation hot spot PCR panel: the first step towards colorectal cancer genotyping on the GS Junior platform.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2017,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5327365/",
+      "sha256": "3693076033d0b27135f8487ce6b936c88025a6f3f6c0ed03c864c22f6d120d07",
+      "retrieval_tier": "allele_specific",
+      "text": "Background: To support cancer therapy, development of low cost library preparation techniques for targeted next generation sequencing (NGS) is needed. In this study we designed and tested a PCR-based library preparation panel with limited target area for sequencing the top 12 somatic mutation hot spots in colorectal cancer on the GS Junior instrument. Materials and Methods: A multiplex PCR panel was designed to amplify regions of mutation hot spots in 12 selected genes ( APC, BRAF, CTNNB1, EGFR, FBXW7, KRAS, NRAS, MSH6, PIK3CA, SMAD2, SMAD4, TP53 ). Amplicons were sequenced on a GS Junior instrument using ligated and barcoded adaptors. Eight samples were sequenced in a single run. Colonic DNA samples (8 normal mucosa; 33 adenomas; 17 adenocarcinomas) as well as HT-29 and Caco-2 cell lines with known mutation profiles were analyzed. Variants found by the panel on APC, BRAF, KRAS and NRAS genes were validated by conventional sequencing.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 150,
+          "sha256": "31cb5ca308f0a513b90fe3fed286583e995424e5c5664c100f79d6636a39d387",
+          "hazards": [],
+          "text": "Background: To support cancer therapy, development of low cost library preparation techniques for targeted next generation sequencing (NGS) is needed."
+        },
+        {
+          "index": 2,
+          "start": 151,
+          "end": 353,
+          "sha256": "e1f78540af38f598d670e27c41571a25dcb3a4ee683e59bbaa9af8152a9d2739",
+          "hazards": [],
+          "text": "In this study we designed and tested a PCR-based library preparation panel with limited target area for sequencing the top 12 somatic mutation hot spots in colorectal cancer on the GS Junior instrument."
+        },
+        {
+          "index": 3,
+          "start": 354,
+          "end": 555,
+          "sha256": "a0ed5539a8422990e7ab181eb89ee531b416acdbd572274cbc384014d63b2505",
+          "hazards": [],
+          "text": "Materials and Methods: A multiplex PCR panel was designed to amplify regions of mutation hot spots in 12 selected genes ( APC, BRAF, CTNNB1, EGFR, FBXW7, KRAS, NRAS, MSH6, PIK3CA, SMAD2, SMAD4, TP53 )."
+        },
+        {
+          "index": 4,
+          "start": 556,
+          "end": 643,
+          "sha256": "867ae010ead0e2fa6f3834d20741a05d77b1faff78d99d1b4dd67a4de88e6f17",
+          "hazards": [],
+          "text": "Amplicons were sequenced on a GS Junior instrument using ligated and barcoded adaptors."
+        },
+        {
+          "index": 5,
+          "start": 644,
+          "end": 689,
+          "sha256": "194e9d3a69c01235c90b9ed6442a972f3b2a83d60add562312bd520c3148b544",
+          "hazards": [],
+          "text": "Eight samples were sequenced in a single run."
+        },
+        {
+          "index": 6,
+          "start": 690,
+          "end": 843,
+          "sha256": "a889f102971c925a90a83d9e3d718616c5c43a13f44398f53383530a1d892f01",
+          "hazards": [],
+          "text": "Colonic DNA samples (8 normal mucosa; 33 adenomas; 17 adenocarcinomas) as well as HT-29 and Caco-2 cell lines with known mutation profiles were analyzed."
+        },
+        {
+          "index": 7,
+          "start": 844,
+          "end": 948,
+          "sha256": "6ffbcf6d4825f3ac71dc7140b1a983efd7178f231d0261e155291939b5d10c8e",
+          "hazards": [],
+          "text": "Variants found by the panel on APC, BRAF, KRAS and NRAS genes were validated by conventional sequencing."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:32294448",
+      "pmid": "32294448",
+      "pmcid": "PMC7175379",
+      "title": "Thermodynamic and Evolutionary Coupling between the Native and Amyloid State of Globular Proteins.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2020,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7175379/",
+      "sha256": "bf2601a631fc36d671210a756de62075f0bcd208e0494e14bd12fb7d1ad58352",
+      "retrieval_tier": "allele_specific",
+      "text": "To introduce both mutations while maintaining the native state of the protein, the ΔΔG analysis above showed that, for each aggregation-reducing mutation, at least one concomitant compensatory mutation would need to be found to rescue the thermodynamic stability of the native p53DBD. A FoldX scan for compensatory mutations identified R267L and N268D on the adjacent β strand and A138G in a distal loop. So to completely suppress aggregation while maintaining protein structure and DNA binding, we had to introduce two aggregation-suppressing mutations (L252K/T256R) and three compensating stabilizing mutations (A138G, R267L, and N268D) (Figure 4G). We dubbed the final quintuple mutant (A138G/L252K/T256R/R267L/N268D) “p53 charged core” or p53cc. The need for combining two aggregation-breaking residues with three compensatory stabilizing mutations again illustrates the high degree of coupling between both properties and makes it highly unlikely for natural variation to eliminate the amyloid propensity of this segment; this would require four concomitant single-base substitutions to suppress the amyloid propensity together with three additional single-base substitutions to maintain a stable native fold.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 284,
+          "sha256": "605503a04ddffe2056645b043e28fb25c6cf3c80cb3fd0bbb771ac47e195b6d6",
+          "hazards": [],
+          "text": "To introduce both mutations while maintaining the native state of the protein, the ΔΔG analysis above showed that, for each aggregation-reducing mutation, at least one concomitant compensatory mutation would need to be found to rescue the thermodynamic stability of the native p53DBD."
+        },
+        {
+          "index": 2,
+          "start": 285,
+          "end": 404,
+          "sha256": "0b0f8bb459fbcff02b8460f469328ffda49013c47891008c4c9a34c1d8a23d4a",
+          "hazards": [],
+          "text": "A FoldX scan for compensatory mutations identified R267L and N268D on the adjacent β strand and A138G in a distal loop."
+        },
+        {
+          "index": 3,
+          "start": 405,
+          "end": 651,
+          "sha256": "8aa13b361cfcf54299c3b4007008e7b24da4bdda74b6bc1bad5d4c4e9917390d",
+          "hazards": [],
+          "text": "So to completely suppress aggregation while maintaining protein structure and DNA binding, we had to introduce two aggregation-suppressing mutations (L252K/T256R) and three compensating stabilizing mutations (A138G, R267L, and N268D) (Figure 4G)."
+        },
+        {
+          "index": 4,
+          "start": 652,
+          "end": 749,
+          "sha256": "e81c2a341b2223aafbdb9c2e31f294e563b134c65879fb0caf110d719eda69ae",
+          "hazards": [],
+          "text": "We dubbed the final quintuple mutant (A138G/L252K/T256R/R267L/N268D) “p53 charged core” or p53cc."
+        },
+        {
+          "index": 5,
+          "start": 750,
+          "end": 1214,
+          "sha256": "5880c8764d47c718a9d5974a96eb5f880c44ca92048104e421d8128d80756193",
+          "hazards": [],
+          "text": "The need for combining two aggregation-breaking residues with three compensatory stabilizing mutations again illustrates the high degree of coupling between both properties and makes it highly unlikely for natural variation to eliminate the amyloid propensity of this segment; this would require four concomitant single-base substitutions to suppress the amyloid propensity together with three additional single-base substitutions to maintain a stable native fold."
+        }
+      ]
+    }
+  ]
+}

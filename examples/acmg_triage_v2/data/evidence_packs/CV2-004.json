@@ -1,0 +1,231 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-004",
+  "variant": {
+    "gene": "APC",
+    "transcript": "NM_000038.6",
+    "ensembl_transcript_id": "ENST00000257430",
+    "mane_select": "NM_000038.6",
+    "locus_grch38": "chr5:112780881:A>G",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.623A>G",
+    "hgvs_p": "p.Gln208Arg",
+    "protein_aliases": [
+      "p.Gln208Arg",
+      "Gln208Arg",
+      "Q208R",
+      "p.Q208R"
+    ],
+    "legacy_aliases": [
+      "NM_001354906.2:c.-413A>G",
+      "Q149R",
+      "Q183R",
+      "Q208R",
+      "Q218R"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 6,
+    "total_exons": 16,
+    "cds_start": 623,
+    "cds_end": 623,
+    "protein_start": 208,
+    "protein_end": 208,
+    "domains": [
+      "1",
+      "1m5i",
+      "8x2q",
+      "PTHR12607",
+      "SSF82931"
+    ]
+  },
+  "disease": {
+    "name": "Familial adenomatous polyposis",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "5-112780881-A-G",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.838,
+    "alphamissense_score": 0.124,
+    "alphamissense_class": null,
+    "cadd_phred": 24.9,
+    "sift_score": 0.0,
+    "polyphen_score": 0.605,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:43015079",
+      "pmid": "43015079",
+      "pmcid": "PMC13755696",
+      "title": "APC regulates NSLIT2-induced internalization and signaling of the chemorepellent receptor, ROBO1.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2027,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755696/",
+      "sha256": "9237400c91dc1e538223f3964fad348cf2625e1615d194ed3d3804c897f02527",
+      "retrieval_tier": "gene_context",
+      "text": "The SLIT-Roundabout signaling pathway regulates axon guidance and cell migration, and ROBO1 is a receptor for SLIT ligands. ROBO1 undergoes constitutive endocytosis, which is enhanced upon NSLIT2 binding, but the molecular mechanisms and functional consequences of this process are not well understood. Using pharmacologic inhibitors and molecular techniques, we found that clathrin-mediated endocytosis is necessary for NSLIT2-induced inhibition of cell spreading. To explore the underlying mechanisms, we performed proximity-dependent biotin identification to identify ROBO1-interacting proteins whose association with the cytoplasmic domain of ROBO1 is differentially regulated by NSLIT2. We discovered that adenomatous polyposis coli, a multifunctional tumor suppressor, is in close proximity to ROBO1 but dissociates upon binding of NSLIT2 and that this dissociation is necessary for clathrin-mediated endocytosis of ROBO1 and subsequent effects on cell morphology. These findings provide new insights into the functional mechanisms by which NSLIT2 binding to ROBO1 affects changes in actin cytoskeletal architecture.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 123,
+          "sha256": "0a839591a8ea4f02b70fe42d8c295eeea0429217c560a758512a869856a8a667",
+          "hazards": [],
+          "text": "The SLIT-Roundabout signaling pathway regulates axon guidance and cell migration, and ROBO1 is a receptor for SLIT ligands."
+        },
+        {
+          "index": 2,
+          "start": 124,
+          "end": 302,
+          "sha256": "6371b546427eb45187cdf013d7147020dc472d4c5bee0061672c717f47b0a289",
+          "hazards": [],
+          "text": "ROBO1 undergoes constitutive endocytosis, which is enhanced upon NSLIT2 binding, but the molecular mechanisms and functional consequences of this process are not well understood."
+        },
+        {
+          "index": 3,
+          "start": 303,
+          "end": 465,
+          "sha256": "e811623c229ecea07e4f9873f839386af4db0a4bea89c7d504a39582673bced2",
+          "hazards": [],
+          "text": "Using pharmacologic inhibitors and molecular techniques, we found that clathrin-mediated endocytosis is necessary for NSLIT2-induced inhibition of cell spreading."
+        },
+        {
+          "index": 4,
+          "start": 466,
+          "end": 691,
+          "sha256": "ee3ae0a26f02ef050b22910ea919dba07c6ccc1d72a72b2dfde937da10117247",
+          "hazards": [],
+          "text": "To explore the underlying mechanisms, we performed proximity-dependent biotin identification to identify ROBO1-interacting proteins whose association with the cytoplasmic domain of ROBO1 is differentially regulated by NSLIT2."
+        },
+        {
+          "index": 5,
+          "start": 692,
+          "end": 970,
+          "sha256": "29c344ee36260f7642f56f7cd8bd4892866bc8bb7079461955179522e4e09ff8",
+          "hazards": [],
+          "text": "We discovered that adenomatous polyposis coli, a multifunctional tumor suppressor, is in close proximity to ROBO1 but dissociates upon binding of NSLIT2 and that this dissociation is necessary for clathrin-mediated endocytosis of ROBO1 and subsequent effects on cell morphology."
+        },
+        {
+          "index": 6,
+          "start": 971,
+          "end": 1122,
+          "sha256": "2506de592ee186c41def9952e87e0f6d6f60db5c6d837a8f3637a2020dab8729",
+          "hazards": [],
+          "text": "These findings provide new insights into the functional mechanisms by which NSLIT2 binding to ROBO1 affects changes in actin cytoskeletal architecture."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41528660",
+      "pmid": "41528660",
+      "pmcid": "PMC12799675",
+      "title": "Development of an APC and TP53-based duplex sequencing assay to positively predict colorectal cancer response to anti-EGFR therapy.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12799675/",
+      "sha256": "cc2a3b2aa9216f8acd1b14328029e90d23be7210f63c622c95b7a27f0b7db814",
+      "retrieval_tier": "gene_context",
+      "text": "Purpose EGFR inhibitor (EGFRi) therapies have been FDA-approved for metastatic colorectal cancer (CRC). However, extended RAS/RAF testing required in the drug labels, identifies only non-responders, and only ~50% of selected patients respond to therapy, suggesting an unmet need to develop additional biomarkers. Methods We previously reported combined mutations in APC and TP53 as a potential positive biomarker to identify EGFRi-sensitive patients. By leveraging the TwinStrand Duplex Sequencing (DS) technology, this study developed an ultrasensitive 6-gene panel DS assay that adds a positive filter for APC(A) and TP53(P) mutations in addition to the negative KRAS(K), BRAF(B), and NRAS(N) mutation filters for EGFRi therapy. Results The 6-gene DS assay was analytically validated using reference cell lines (n = 9, individually sequenced to > 3,000x Duplex depth). The assay yielded exceptionally high assay performance on (1) accuracy, (2) sensitivity, (3) specificity and (4) precision. Application to fresh frozen (FF):FFPE paired tissues from 21 CRC patients demonstrates that the ultrasensitive DS assay can accurately detect additional \"new\" mutations at low allelic frequencies compared to a standard NGS method (13 of the 17 new mutations had Conclusion These data suggest the potential of the 6-gene Duplex Sequencing assay to improve EGFRi patient selection and therapeutic outcomes.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 103,
+          "sha256": "6386639333338a311bd74fdcb020334b66490bd6c1c9a70885ef5c2c2ff2cf12",
+          "hazards": [],
+          "text": "Purpose EGFR inhibitor (EGFRi) therapies have been FDA-approved for metastatic colorectal cancer (CRC)."
+        },
+        {
+          "index": 2,
+          "start": 104,
+          "end": 312,
+          "sha256": "0d079d52cfb9402f099ff850f4c32de9a7fe96cc3a12ad990534cb5912d835ae",
+          "hazards": [],
+          "text": "However, extended RAS/RAF testing required in the drug labels, identifies only non-responders, and only ~50% of selected patients respond to therapy, suggesting an unmet need to develop additional biomarkers."
+        },
+        {
+          "index": 3,
+          "start": 313,
+          "end": 450,
+          "sha256": "07fcd461495e364119872c6485175464c330a0ea57ea3abbe925b70414ea6198",
+          "hazards": [],
+          "text": "Methods We previously reported combined mutations in APC and TP53 as a potential positive biomarker to identify EGFRi-sensitive patients."
+        },
+        {
+          "index": 4,
+          "start": 451,
+          "end": 730,
+          "sha256": "e15b494822118cdf0a1778ed7d276c5ca329023482da2f9157feb2b615f6f3fa",
+          "hazards": [],
+          "text": "By leveraging the TwinStrand Duplex Sequencing (DS) technology, this study developed an ultrasensitive 6-gene panel DS assay that adds a positive filter for APC(A) and TP53(P) mutations in addition to the negative KRAS(K), BRAF(B), and NRAS(N) mutation filters for EGFRi therapy."
+        },
+        {
+          "index": 5,
+          "start": 731,
+          "end": 870,
+          "sha256": "da93e05b1a79721dfda44cc208dd0fa38585f70c4d401810d7a662978e71c694",
+          "hazards": [],
+          "text": "Results The 6-gene DS assay was analytically validated using reference cell lines (n = 9, individually sequenced to > 3,000x Duplex depth)."
+        },
+        {
+          "index": 6,
+          "start": 871,
+          "end": 994,
+          "sha256": "10534796f571d68deb61a857994cfaa0fe3e38a1919d1e5ff650d9bb2192d8a2",
+          "hazards": [],
+          "text": "The assay yielded exceptionally high assay performance on (1) accuracy, (2) sensitivity, (3) specificity and (4) precision."
+        },
+        {
+          "index": 7,
+          "start": 995,
+          "end": 1399,
+          "sha256": "6a872e569dc68009fc124632a1963fca4108e716c1dac6d0bc147a29703aa6c9",
+          "hazards": [],
+          "text": "Application to fresh frozen (FF):FFPE paired tissues from 21 CRC patients demonstrates that the ultrasensitive DS assay can accurately detect additional \"new\" mutations at low allelic frequencies compared to a standard NGS method (13 of the 17 new mutations had Conclusion These data suggest the potential of the 6-gene Duplex Sequencing assay to improve EGFRi patient selection and therapeutic outcomes."
+        }
+      ]
+    }
+  ]
+}

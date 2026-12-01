@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bio-hallucination-atlas"
+version = "0.1.0"
+description = "Empirical Hallucination Atlas across 100 real Open Access PMC biomedical papers and 3 frontier LLM vendors, audited with EvidPort verbatim quote gates, BEV027 semantic checks, and cross-vendor adjudication."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Ningyu Sun" }
+]
+keywords = [
+  "biomedical-nlp",
+  "hallucination-atlas",
+  "scientific-curation",
+  "provenance",
+  "llm-benchmark",
+  "bioinformatics",
+  "ai4science"
+]
+dependencies = [
+  "pydantic>=2.7",
+  "requests>=2.31",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+grounding = [
+  "bioai-evidence-validator>=0.9.0",
+  "evidport @ git+https://github.com/NingyuSUN/evidport.git",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+hallucination-atlas = "hallucination_atlas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

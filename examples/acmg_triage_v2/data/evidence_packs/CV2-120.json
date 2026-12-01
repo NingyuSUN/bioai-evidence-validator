@@ -1,0 +1,236 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-120",
+  "variant": {
+    "gene": "MYBPC3",
+    "transcript": "NM_000256.3",
+    "ensembl_transcript_id": "ENST00000545968",
+    "mane_select": "NM_000256.3",
+    "locus_grch38": "chr11:47342719:G>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1483C>T",
+    "hgvs_p": "p.Arg495Trp",
+    "protein_aliases": [
+      "p.Arg495Trp",
+      "Arg495Trp",
+      "R495W",
+      "p.R495W"
+    ],
+    "legacy_aliases": [
+      "R495W"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 17,
+    "total_exons": 35,
+    "cds_start": 1483,
+    "cds_end": 1483,
+    "protein_start": 495,
+    "protein_end": 495,
+    "domains": [
+      "2",
+      "2mq0",
+      "2mq3",
+      "8g4l",
+      "AF",
+      "PF07679"
+    ]
+  },
+  "disease": {
+    "name": "Hypertrophic cardiomyopathy",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "11-47342719-G-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.698,
+    "alphamissense_score": 0.1716,
+    "alphamissense_class": null,
+    "cadd_phred": 25.1,
+    "sift_score": 0.0,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:42741831",
+      "pmid": "42741831",
+      "pmcid": "PMC13693976",
+      "title": "Natural Missplicing Events Amplified by an Elusive Deep-Intronic &lt;i&gt;MYBPC3&lt;/i&gt; Variant Cause Hypertrophic Cardiomyopathy.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13693976/",
+      "sha256": "b2bf543bcad1ffc2e7fa173331886eee8ea869cd69869bf739e8d59e24ebc235",
+      "retrieval_tier": "allele_specific",
+      "text": "Genetic testing of phenotype-first probands with a clinical diagnosis of HCM led to the identification of a previously unreported MYBPC3 sequence variant of unknown significance. This variant is a single-nucleotide substitution, NM_000256.3:c.2308+227G>A, located deep within intron 23 at genomic coordinate g.47338293C>T (hg38) or g.47359844C>T (hg19). Therefore, these patients with HCM were considered genotype-negative at the time this research was first conceived. Of a total of 893 evaluated HCM probands, 818 underwent genotyping, and results were available for 754 of these individuals. The MYBPC3 c.2308+227G>A variant was found in 35 index cases who previously had an unresolved genetic cause. This deep-intronic variant, newly identified and characterized as pathogenic in this study, increased the number of genotype-positive cases to 172, raising the overall diagnostic yield to 23%. As a result, MYBPC3 c.2308+227G>A now represents the predominant genetic cause of HCM in our cohort, accounting for 20% of genotype-positive probands and approximately 5% of the overall HCM cohort with genetic data.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 178,
+          "sha256": "62145707f51e31f21053044fa9d956c158d3a8e78ad00e95e5bd47de7733b37c",
+          "hazards": [],
+          "text": "Genetic testing of phenotype-first probands with a clinical diagnosis of HCM led to the identification of a previously unreported MYBPC3 sequence variant of unknown significance."
+        },
+        {
+          "index": 2,
+          "start": 179,
+          "end": 353,
+          "sha256": "21ce629b6ed9b55f57c2e19a1563b2852632287b83e05e08abafab01d01e1cd5",
+          "hazards": [],
+          "text": "This variant is a single-nucleotide substitution, NM_000256.3:c.2308+227G>A, located deep within intron 23 at genomic coordinate g.47338293C>T (hg38) or g.47359844C>T (hg19)."
+        },
+        {
+          "index": 3,
+          "start": 354,
+          "end": 469,
+          "sha256": "75a4e4b3f9bba01ace88df0a9305f2ef9cb5b1aea841c5e5cdea2d96c229fc83",
+          "hazards": [],
+          "text": "Therefore, these patients with HCM were considered genotype-negative at the time this research was first conceived."
+        },
+        {
+          "index": 4,
+          "start": 470,
+          "end": 594,
+          "sha256": "61a385a5b9f5d74a1ea90f0c6e8c6e3b4e5ffd2ff339cd1cd6eee7c0c86aa1aa",
+          "hazards": [],
+          "text": "Of a total of 893 evaluated HCM probands, 818 underwent genotyping, and results were available for 754 of these individuals."
+        },
+        {
+          "index": 5,
+          "start": 595,
+          "end": 703,
+          "sha256": "7975f2d300b716c182ad7a95fb1023c4fd920042bb101a34c1adb105ffe98500",
+          "hazards": [],
+          "text": "The MYBPC3 c.2308+227G>A variant was found in 35 index cases who previously had an unresolved genetic cause."
+        },
+        {
+          "index": 6,
+          "start": 704,
+          "end": 896,
+          "sha256": "7b5d2f38fea9c6b3cd09a8d56a28e30bbe0b88f4c5cffdbb9dc50e1b596fce97",
+          "hazards": [],
+          "text": "This deep-intronic variant, newly identified and characterized as pathogenic in this study, increased the number of genotype-positive cases to 172, raising the overall diagnostic yield to 23%."
+        },
+        {
+          "index": 7,
+          "start": 897,
+          "end": 1112,
+          "sha256": "8bd28a192ab5c16aa76fb0323ab9500a0a78783a1eb5cd0f5413d20232a5bb0f",
+          "hazards": [],
+          "text": "As a result, MYBPC3 c.2308+227G>A now represents the predominant genetic cause of HCM in our cohort, accounting for 20% of genotype-positive probands and approximately 5% of the overall HCM cohort with genetic data."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:43083089",
+      "pmid": "43083089",
+      "pmcid": "PMC13802902",
+      "title": "Functional Characterization of a Novel &lt;i&gt;MYBPC3&lt;/i&gt; Splice-Altering Variant Identified in a Chinese Patient with Hypertrophic Cardiomyopathy.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13802902/",
+      "sha256": "5402dc34bf8203461ed144a1148f94366bd5bc851421d9b9a509ae878f5e9994",
+      "retrieval_tier": "gene_context",
+      "text": "Background Hypertrophic cardiomyopathy (HCM) is a genetically heterogeneous myocardial disorder in which variants in MYBPC3 represent a major genetic cause, although the functional significance of newly identified splice-region variants often remains uncertain. Methods We investigated a previously unreported heterozygous MYBPC3 variant, NM_000256.3: c.2414-6_2421del, identified by whole-exome sequencing in a Chinese male patient with HCM and cardiac dysfunction. Adenoviral vectors expressing wild-type (Ad-WT) or mutant (Ad-MUT) MYBPC3 were used to establish cardiomyocyte models. Results Compared with Ad-WT cells, Ad-MUT cells showed increased ANP and BNP expression, enhanced ERK phosphorylation, and cytoskeletal alterations assessed by phalloidin staining, indicating a hypertrophic cellular response. Three region-specific RT-qPCR assays demonstrated reduced MYBPC3 transcript abundance in Ad-MUT cells, with a greater reduction in the exon 25-26-spanning amplicon, suggesting altered RNA processing involving the variant-adjacent region. Cycloheximide treatment increased the abundance of mutant-associated transcripts, supporting their degradation through nonsense-mediated mRNA decay. Conclusions MYBPC3 c.2414-6_2421del disrupts transcript processing and promotes nonsense-mediated mRNA decay (NMD)-associated transcript depletion, accompanied by cardiomyocyte hypertrophic remodeling.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 261,
+          "sha256": "b2c6e7686d2a55d23d6d3b54ce2fb17c6b4a645aeb855eac7ddcaa3b53680de8",
+          "hazards": [],
+          "text": "Background Hypertrophic cardiomyopathy (HCM) is a genetically heterogeneous myocardial disorder in which variants in MYBPC3 represent a major genetic cause, although the functional significance of newly identified splice-region variants often remains uncertain."
+        },
+        {
+          "index": 2,
+          "start": 262,
+          "end": 466,
+          "sha256": "c3e0769438a2f908db655af092f989e9053643e7de65349dc4cb92d7d723a0f7",
+          "hazards": [],
+          "text": "Methods We investigated a previously unreported heterozygous MYBPC3 variant, NM_000256.3: c.2414-6_2421del, identified by whole-exome sequencing in a Chinese male patient with HCM and cardiac dysfunction."
+        },
+        {
+          "index": 3,
+          "start": 467,
+          "end": 585,
+          "sha256": "cf75b1e963ecff950b9650d6c30a8ae0aa8503f4e133bf617544a944c7aeb4d3",
+          "hazards": [],
+          "text": "Adenoviral vectors expressing wild-type (Ad-WT) or mutant (Ad-MUT) MYBPC3 were used to establish cardiomyocyte models."
+        },
+        {
+          "index": 4,
+          "start": 586,
+          "end": 811,
+          "sha256": "732294ef072aa7a05989eddfcc7dae30f560eb34f69a85eb3e280435dcba8fca",
+          "hazards": [],
+          "text": "Results Compared with Ad-WT cells, Ad-MUT cells showed increased ANP and BNP expression, enhanced ERK phosphorylation, and cytoskeletal alterations assessed by phalloidin staining, indicating a hypertrophic cellular response."
+        },
+        {
+          "index": 5,
+          "start": 812,
+          "end": 1049,
+          "sha256": "c30e3803b3ab5a4ca68b4916b23db649af8b3933bd6f1037f151e6e3ec7d2526",
+          "hazards": [],
+          "text": "Three region-specific RT-qPCR assays demonstrated reduced MYBPC3 transcript abundance in Ad-MUT cells, with a greater reduction in the exon 25-26-spanning amplicon, suggesting altered RNA processing involving the variant-adjacent region."
+        },
+        {
+          "index": 6,
+          "start": 1050,
+          "end": 1198,
+          "sha256": "8447b8cbcaed2962746c1ccdea8e08dc9acbcca936d720091fb27dc89c2172cd",
+          "hazards": [],
+          "text": "Cycloheximide treatment increased the abundance of mutant-associated transcripts, supporting their degradation through nonsense-mediated mRNA decay."
+        },
+        {
+          "index": 7,
+          "start": 1199,
+          "end": 1400,
+          "sha256": "bb20dd6413b853795aaaec49ac8784c2687cd6a2f4f43d2adcec496b1f4ac238",
+          "hazards": [],
+          "text": "Conclusions MYBPC3 c.2414-6_2421del disrupts transcript processing and promotes nonsense-mediated mRNA decay (NMD)-associated transcript depletion, accompanied by cardiomyocyte hypertrophic remodeling."
+        }
+      ]
+    }
+  ]
+}

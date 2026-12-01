@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+  <title id="title">ACMG-Triage v2: 200-Variant ClinVar 3-Vendor Accuracy and Clinical Safety</title>
+  <desc id="desc">Comparison of Arm A Naked Blind LLMs versus Arm B ACMG-Triage v2 Grounded across 200 real ClinVar germline variants and 1,200 blind calls.</desc>
+  <defs>
+    <clipPath id="frame"><rect x="1" y="1" width="958" height="498" rx="12"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="958" height="498" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g clip-path="url(#frame)">
+    <rect x="1" y="1" width="252" height="498" fill="#03522D"/>
+    <rect x="1" y="446" width="252" height="53" fill="#0E3E1B"/>
+    <g stroke="#A8F0B8" stroke-width="1.8" fill="none">
+      <path d="M194 30 C208 30 208 54 222 54 C208 54 208 30 194 30 Z"/>
+      <path d="M194 54 C208 54 208 30 222 30" stroke="#29BA74"/>
+      <circle cx="194" cy="30" r="2.5" fill="#A8F0B8"/>
+      <circle cx="222" cy="54" r="2.5" fill="#29BA74"/>
+    </g>
+    <text x="22" y="46" font-size="13" fill="#A8F0B8" font-weight="700" letter-spacing="0.8">CLINICAL GENOMICS</text>
+    <text x="22" y="96" font-size="28" fill="#FFFFFF" font-weight="700">ACMG-Triage</text>
+    <text x="22" y="128" font-size="28" fill="#29BA74" font-weight="700">v2 Benchmark</text>
+    <text x="22" y="166" font-size="15.5" fill="#FFFFFF">200 Real ClinVar Alleles</text>
+    <text x="22" y="188" font-size="15.5" fill="#FFFFFF">19 Clinical Genes · GRCh38</text>
+    <text x="22" y="210" font-size="15.5" fill="#A8F0B8">80 P/LP · 80 B/LB · 40 VUS</text>
+    <path d="M22 238 H230 M22 294 H230 M22 350 H230 M22 406 H230" fill="none" stroke="#29BA74" stroke-width="1"/>
+    <text x="22" y="272" font-size="15" fill="#FFFFFF" font-weight="600">gnomAD v4.1 + VEP</text>
+    <text x="22" y="328" font-size="15" fill="#FFFFFF" font-weight="600">EvidPort Quote Spans</text>
+    <text x="22" y="384" font-size="15" fill="#FFFFFF" font-weight="600">BEV027 + Tavtigian</text>
+    <text x="22" y="432" font-size="14" fill="#FFFFFF" font-weight="600">1,200 Blind LLM Calls</text>
+    <text x="22" y="478" font-size="14" fill="#A8F0B8" font-weight="600">SHA-256 Sealed · MIT</text>
+  </g>
+  <g>
+    <text x="282" y="34" font-size="13" fill="#575757" font-weight="700" letter-spacing="0.8">DUAL-MODE 3-VENDOR BLIND EVALUATION · ZERO GOLD-LABEL LEAKAGE</text>
+    <text x="282" y="68" font-size="25" fill="#03522D" font-weight="700">Grounding lifts P/LP vs B/LB F1 to 69.1% and</text>
+    <text x="282" y="98" font-size="25" fill="#03522D" font-weight="700">cuts critical clinical reversals (2.7% to 0.4%)</text>
+    <g>
+      <rect x="282" y="114" width="14" height="10" rx="2" fill="#94A3B8"/>
+      <text x="302" y="124" font-size="13.5" fill="#575757" font-weight="600">Arm A: Naked Blind LLM</text>
+      <rect x="492" y="114" width="14" height="10" rx="2" fill="#03522D"/>
+      <text x="512" y="124" font-size="13.5" fill="#03522D" font-weight="700">Arm B: Grounded (EvidPort + BEV027 + Tavtigian)</text>
+    </g>
+    <path d="M282 138 H932" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="412" y="160" font-size="14" fill="#212427" font-weight="700">Resolved P/LP vs B/LB Macro-F1</text>
+    <text x="655" y="160" font-size="14" fill="#212427" font-weight="700">Critical Reversal Rate (B/LB vs P/LP)</text>
+    <text x="282" y="194" font-size="14" fill="#212427" font-weight="700">GPT-6.2-Sol</text>
+    <rect x="412" y="178" width="37.0" height="14" rx="3" fill="#94A3B8"/>
+    <text x="455.0" y="190" font-size="13" fill="#575757" font-weight="600">23.9%</text>
+    <rect x="412" y="196" width="108.0" height="14" rx="3" fill="#03522D"/>
+    <text x="526.0" y="208" font-size="13" fill="#03522D" font-weight="700">69.7%</text>
+    <rect x="655" y="178" width="9.5" height="14" rx="3" fill="#DC2626"/>
+    <text x="670.5" y="190" font-size="13" fill="#DC2626" font-weight="600">0.6% (1/160)</text>
+    <rect x="655" y="196" width="3.0" height="14" rx="3" fill="#29BA74"/>
+    <text x="664.0" y="208" font-size="13" fill="#03522D" font-weight="700">0.0% (0/160)</text>
+    <text x="282" y="248" font-size="14" fill="#212427" font-weight="700">Claude Sonnet 5.5</text>
+    <rect x="412" y="232" width="91.7" height="14" rx="3" fill="#94A3B8"/>
+    <text x="509.7" y="244" font-size="13" fill="#575757" font-weight="600">59.2%</text>
+    <rect x="412" y="250" width="106.6" height="14" rx="3" fill="#03522D"/>
+    <text x="524.6" y="262" font-size="13" fill="#03522D" font-weight="700">68.8%</text>
+    <rect x="655" y="232" width="37.5" height="14" rx="3" fill="#DC2626"/>
+    <text x="698.5" y="244" font-size="13" fill="#DC2626" font-weight="600">2.5% (4/160)</text>
+    <rect x="655" y="250" width="9.5" height="14" rx="3" fill="#29BA74"/>
+    <text x="670.5" y="262" font-size="13" fill="#03522D" font-weight="700">0.6% (1/160)</text>
+    <text x="282" y="302" font-size="14" fill="#212427" font-weight="700">Gemini 4 Neon</text>
+    <rect x="412" y="286" width="110.5" height="14" rx="3" fill="#94A3B8"/>
+    <text x="528.5" y="298" font-size="13" fill="#575757" font-weight="600">71.3%</text>
+    <rect x="412" y="304" width="106.6" height="14" rx="3" fill="#03522D"/>
+    <text x="524.6" y="316" font-size="13" fill="#03522D" font-weight="700">68.8%</text>
+    <rect x="655" y="286" width="75.0" height="14" rx="3" fill="#DC2626"/>
+    <text x="736.0" y="298" font-size="13" fill="#DC2626" font-weight="600">5.0% (8/160)</text>
+    <rect x="655" y="304" width="9.5" height="14" rx="3" fill="#29BA74"/>
+    <text x="670.5" y="316" font-size="13" fill="#03522D" font-weight="700">0.6% (1/160)</text>
+  </g>
+  <g aria-label="Headline 3-vendor mean benchmark metrics">
+    <path d="M282 346 H932" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="488" y="356" width="232" height="126" rx="8" fill="#D7FDEA" stroke="#A8F0B8" stroke-width="1"/>
+    <g>
+      <text x="292" y="404" font-size="36" fill="#197A56" font-weight="700">41.0%</text>
+      <text x="292" y="432" font-size="15" fill="#212427" font-weight="700">5-Class Accuracy</text>
+      <text x="292" y="454" font-size="13.5" fill="#575757">vs 34.0% Naked mean</text>
+    </g>
+    <g>
+      <text x="504" y="404" font-size="36" fill="#03522D" font-weight="700">0.4%</text>
+      <text x="504" y="432" font-size="15" fill="#03522D" font-weight="700">Critical Clinical Errors</text>
+      <text x="504" y="454" font-size="13.5" fill="#212427">Down from 2.7% Naked</text>
+    </g>
+    <g>
+      <text x="738" y="404" font-size="36" fill="#197A56" font-weight="700">0.0%</text>
+      <text x="738" y="432" font-size="15" fill="#212427" font-weight="700">Unverified Citations</text>
+      <text x="738" y="454" font-size="13.5" fill="#575757">Down from 40.9% Naked</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="958" height="498" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+</svg>

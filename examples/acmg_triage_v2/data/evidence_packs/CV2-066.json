@@ -1,0 +1,214 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-066",
+  "variant": {
+    "gene": "GJB2",
+    "transcript": "NM_004004.6",
+    "ensembl_transcript_id": "ENST00000382848",
+    "mane_select": "NM_004004.6",
+    "locus_grch38": "chr13:20188997:C>G",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.585G>C",
+    "hgvs_p": "p.Met195Ile",
+    "protein_aliases": [
+      "p.Met195Ile",
+      "Met195Ile",
+      "M195I",
+      "p.M195I"
+    ],
+    "legacy_aliases": [
+      "NM_004004.6(GJB2):c.585G>C",
+      "p.Met195Ile",
+      "M195I"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 2,
+    "total_exons": 2,
+    "cds_start": 585,
+    "cds_end": 585,
+    "protein_start": 195,
+    "protein_end": 195,
+    "domains": [
+      "1",
+      "2zw3",
+      "3iz1",
+      "3iz2",
+      "5er7",
+      "5era"
+    ]
+  },
+  "disease": {
+    "name": "Nonsyndromic genetic hearing loss",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "13-20188997-C-G",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 74,
+    "overall_an": 1614010,
+    "overall_af": 4.585e-05,
+    "popmax_population": "sas",
+    "popmax_ac": 56,
+    "popmax_an": 91086,
+    "popmax_af": 0.0006148,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 3,
+        "an": 75050,
+        "af": 3.997e-05
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60022,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 44880,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 2,
+        "an": 1179920,
+        "af": 1.7e-06
+      },
+      "sas": {
+        "ac": 56,
+        "an": 91086,
+        "af": 0.0006148
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.928,
+    "alphamissense_score": 0.9955,
+    "alphamissense_class": null,
+    "cadd_phred": 24.6,
+    "sift_score": 0.0,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:29921236",
+      "pmid": "29921236",
+      "pmcid": "PMC6008914",
+      "title": "Role of DFNB1 mutations in hereditary hearing loss among assortative mating hearing impaired families from South India.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2018,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6008914/",
+      "sha256": "c021af0452812f3890b3e4abf96543f3864eb567684139f67611b97fe6823ecd",
+      "retrieval_tier": "allele_specific",
+      "text": "Twenty three GJB2 variants were observed; 11 pathogenic, one novel variant and 11 polymorphisms (Table 4). Out of the 118 HI mates, 63.79% (37/58) of the deaf husbands and 66.67% (40/60) of the deaf wives had at least one nucleotide change in the GJB2 gene. Fifteen different mutations/ variants in the GJB2 gene were observed among the 118 HI mates (Table 5). A novel mutation, p.E42D hitherto unreported was observed in this study (Fig. 1).Table 4Summary of mutations/ variants in GJB2 gene observed among the DXD, DXN mates and normal hearing controlsS. No.GJB2 VARIANTSDOMAIN/ LOCATIONNo. of alleles in DXD mates (n=236)Frequency in DXD mating (%)No of alleles in affected partners of DXN mating (n=92)Frequency in HI partners of DXN mating (%)No of alleles in normal partners of DXN mating (n=86)Frequency in normal hearing partners of DXN (%)No. of alleles in normal hearing control (n=330)Frequency in Normal hearing controls (%)CODONPROTEIN1c.71 G>Ap.W24XTM16025.422830.4366.9861.822c.79 G>Ap.V27ITM120.850000003c.104 T>Gp.I35STM120.850000004c. 109 G>Ap.V37ITM110.420000005c. 126 G>Tp.E42DEC131.270000006c.135 A>Gp.G45GEC100000010.37c.165 C>Ap.T55TEC110.42000030.918c. 185 A>Gp.N62SEC100000010.39c. 224 G>Ap. R75QTM210.4200000010c.231 G>Ap.W77XTM252.1211.09000011c.240 G>Ap.Q80QTM200000020.6112c.257C>Tp.T86MTM20022.1711.160013c.262 G>Ap.A88ATM20022.1711.160014c.341 A>Gp.E114GIC220.8500000015c. 370 C>Tp.Q124XIC231.2722.1711.160016c.380 G>Ap.R127HIC22510.5944.3566.985717.2717c.439 G>Ap.E147KTM300000010.318c.457 G>Ap.V153ITM3145.9311.0933.4961.8219c.493 C>Tp.R165WEC210.420011.1630.9120c. 551G>Ap.R184QEC210.4200000021c.585 G>Ap.M195ITM40011.090010.322c.675 A>Tp.P225PIC30011.090010.323c.IVS 1+1 G>A (-3172 G>A)Intronic Splice site region41.7000000TOTAL12552.964245.651922.098224.85TM1-4 – Transmembrane domain 1 -4; EC1 & EC2 – extracellular domains 1 & 2; IC – cytoplasmic domainTable 5Summary of pathogenic mutations/ variants in the GJB2 gene observed among the HI mates of 60 DXD familiesFig. 1Partial chromatograms of GJB2 and GJB6 variants observed in the study",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 106,
+          "sha256": "e36cb9a8b1ffe56d98d57081d756ca11d0cb493fcfdac2eb283348121bdc2b01",
+          "hazards": [],
+          "text": "Twenty three GJB2 variants were observed; 11 pathogenic, one novel variant and 11 polymorphisms (Table 4)."
+        },
+        {
+          "index": 2,
+          "start": 107,
+          "end": 257,
+          "sha256": "0c80cd4f3c0b42beda6c183f9136689cc6c8c0fd59021a6019e7fb8282da93cd",
+          "hazards": [],
+          "text": "Out of the 118 HI mates, 63.79% (37/58) of the deaf husbands and 66.67% (40/60) of the deaf wives had at least one nucleotide change in the GJB2 gene."
+        },
+        {
+          "index": 3,
+          "start": 258,
+          "end": 360,
+          "sha256": "a24725691299d93087ec941c3dc696ec5fdf6c92527160a96367c2a715d66a8b",
+          "hazards": [],
+          "text": "Fifteen different mutations/ variants in the GJB2 gene were observed among the 118 HI mates (Table 5)."
+        },
+        {
+          "index": 4,
+          "start": 361,
+          "end": 556,
+          "sha256": "cd558b6cd336410b8532066dc0d56efedaa5086d049d1367e81d84c7e371e8b4",
+          "hazards": [],
+          "text": "A novel mutation, p.E42D hitherto unreported was observed in this study (Fig. 1).Table 4Summary of mutations/ variants in GJB2 gene observed among the DXD, DXN mates and normal hearing controlsS."
+        },
+        {
+          "index": 5,
+          "start": 557,
+          "end": 1216,
+          "sha256": "2282f1c56f424cdc35e5023faaeee55cf9489700d6f6a32d7fe20c5a89021b14",
+          "hazards": [],
+          "text": "No.GJB2 VARIANTSDOMAIN/ LOCATIONNo. of alleles in DXD mates (n=236)Frequency in DXD mating (%)No of alleles in affected partners of DXN mating (n=92)Frequency in HI partners of DXN mating (%)No of alleles in normal partners of DXN mating (n=86)Frequency in normal hearing partners of DXN (%)No. of alleles in normal hearing control (n=330)Frequency in Normal hearing controls (%)CODONPROTEIN1c.71 G>Ap.W24XTM16025.422830.4366.9861.822c.79 G>Ap.V27ITM120.850000003c.104 T>Gp.I35STM120.850000004c. 109 G>Ap.V37ITM110.420000005c. 126 G>Tp.E42DEC131.270000006c.135 A>Gp.G45GEC100000010.37c.165 C>Ap.T55TEC110.42000030.918c. 185 A>Gp.N62SEC100000010.39c. 224 G>Ap."
+        },
+        {
+          "index": 6,
+          "start": 1217,
+          "end": 2078,
+          "sha256": "20c0c0ed1a8e809315967af7b6cdae8e3ecd89a00ee88123b733ac6bcaf8c08a",
+          "hazards": [],
+          "text": "R75QTM210.4200000010c.231 G>Ap.W77XTM252.1211.09000011c.240 G>Ap.Q80QTM200000020.6112c.257C>Tp.T86MTM20022.1711.160013c.262 G>Ap.A88ATM20022.1711.160014c.341 A>Gp.E114GIC220.8500000015c. 370 C>Tp.Q124XIC231.2722.1711.160016c.380 G>Ap.R127HIC22510.5944.3566.985717.2717c.439 G>Ap.E147KTM300000010.318c.457 G>Ap.V153ITM3145.9311.0933.4961.8219c.493 C>Tp.R165WEC210.420011.1630.9120c. 551G>Ap.R184QEC210.4200000021c.585 G>Ap.M195ITM40011.090010.322c.675 A>Tp.P225PIC30011.090010.323c.IVS 1+1 G>A (-3172 G>A)Intronic Splice site region41.7000000TOTAL12552.964245.651922.098224.85TM1-4 – Transmembrane domain 1 -4; EC1 & EC2 – extracellular domains 1 & 2; IC – cytoplasmic domainTable 5Summary of pathogenic mutations/ variants in the GJB2 gene observed among the HI mates of 60 DXD familiesFig. 1Partial chromatograms of GJB2 and GJB6 variants observed in the study"
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41889596",
+      "pmid": "41889596",
+      "pmcid": "PMC13016102",
+      "title": "E114G de Novo Mutation in GJB2 Gene in a Chinese Patient with Classical Vohwinkel Syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13016102/",
+      "sha256": "2928aa7fb1594a2ac5226c7b46a2a8a60bb796f40688725991d80de22652cf3e",
+      "retrieval_tier": "gene_context",
+      "text": "Vohwinkel syndrome (VS) is a rare autosomal dominant form of palmoplantar keratoderma (PPK), characterized by diffuse hyperkeratosis of the palms and soles, starfish-shaped keratotic lesions, and pseudo-ainhum. Mutations in GJB2 have been implicated in VS pathogenesis. In this study, Sanger sequencing of the GJB2 coding exons and exon-intron boundaries was performed in a Chinese patient with VS. A missense mutation c.341A>G (E114G) was also identified. This finding expands the mutational spectrum of VS and provides further insight into its genetic basis, which may facilitate improved genetic screening and counseling of affected families.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 210,
+          "sha256": "c291764a6e11904c333e622e50313df69be5c15dbc21504d695fa8f832f26647",
+          "hazards": [],
+          "text": "Vohwinkel syndrome (VS) is a rare autosomal dominant form of palmoplantar keratoderma (PPK), characterized by diffuse hyperkeratosis of the palms and soles, starfish-shaped keratotic lesions, and pseudo-ainhum."
+        },
+        {
+          "index": 2,
+          "start": 211,
+          "end": 269,
+          "sha256": "8ac2aabfa646aa0041b1ee59cb3354f42b175ef52639989449840a309402f912",
+          "hazards": [],
+          "text": "Mutations in GJB2 have been implicated in VS pathogenesis."
+        },
+        {
+          "index": 3,
+          "start": 270,
+          "end": 398,
+          "sha256": "e96e35154bcf983cd85b931ee4050bf3e988691318211249b01e8da5d9a6a03a",
+          "hazards": [],
+          "text": "In this study, Sanger sequencing of the GJB2 coding exons and exon-intron boundaries was performed in a Chinese patient with VS."
+        },
+        {
+          "index": 4,
+          "start": 399,
+          "end": 456,
+          "sha256": "36241d40f042c581999cf927bdd50ea08f09539cb0309e8f147875eb50d23ab0",
+          "hazards": [],
+          "text": "A missense mutation c.341A>G (E114G) was also identified."
+        },
+        {
+          "index": 5,
+          "start": 457,
+          "end": 645,
+          "sha256": "7f8938ebeedb4ceaac60b4f208b005cd24db1503566499a66cbb8e165ca700b8",
+          "hazards": [],
+          "text": "This finding expands the mutational spectrum of VS and provides further insight into its genetic basis, which may facilitate improved genetic screening and counseling of affected families."
+        }
+      ]
+    }
+  ]
+}

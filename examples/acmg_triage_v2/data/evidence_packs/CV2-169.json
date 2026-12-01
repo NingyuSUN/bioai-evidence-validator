@@ -1,0 +1,226 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-169",
+  "variant": {
+    "gene": "SCN1A",
+    "transcript": "NM_001165963.4",
+    "ensembl_transcript_id": "ENST00000674923",
+    "mane_select": "NM_001165963.4",
+    "locus_grch38": "chr2:165994386:C>T",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.4612G>A",
+    "hgvs_p": "p.Val1538Ile",
+    "protein_aliases": [
+      "p.Val1538Ile",
+      "Val1538Ile",
+      "V1538I",
+      "p.V1538I"
+    ],
+    "legacy_aliases": [
+      "NM_001165963.4(SCN1A):c.4612G>A",
+      "p.Val1538Ile",
+      "V1527I",
+      "V1538I",
+      "V1509I",
+      "V1526I"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 28,
+    "total_exons": 29,
+    "cds_start": 4612,
+    "cds_end": 4612,
+    "protein_start": 1538,
+    "protein_end": 1538,
+    "domains": [
+      "1",
+      "7dtd",
+      "AF",
+      "CYTOPLASMIC_DOMAIN",
+      "PTHR10037"
+    ]
+  },
+  "disease": {
+    "name": "SCN1A-related seizure disorder",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "2-165994386-C-T",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 19,
+    "overall_an": 1612632,
+    "overall_af": 1.178e-05,
+    "popmax_population": "amr",
+    "popmax_ac": 3,
+    "popmax_an": 59828,
+    "popmax_af": 5.014e-05,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 3,
+        "an": 74814,
+        "af": 4.01e-05
+      },
+      "amr": {
+        "ac": 3,
+        "an": 59828,
+        "af": 5.014e-05
+      },
+      "eas": {
+        "ac": 1,
+        "an": 44790,
+        "af": 2.233e-05
+      },
+      "nfe": {
+        "ac": 10,
+        "an": 1179222,
+        "af": 8.48e-06
+      },
+      "sas": {
+        "ac": 1,
+        "an": 91034,
+        "af": 1.098e-05
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": 0.1688,
+    "alphamissense_class": null,
+    "cadd_phred": 26.0,
+    "sift_score": 0.0,
+    "polyphen_score": 0.23,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:42490276",
+      "pmid": "42490276",
+      "pmcid": "PMC13395061",
+      "title": "Computational protein stability analysis of SCN1A missense variants reveals domain-dependent stability patterns.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13395061/",
+      "sha256": "35acfb145b3af95f97fb2531d58b571cc5ebdcbeac74ff286bb11b751b8e0a62",
+      "retrieval_tier": "gene_context",
+      "text": "Objective To determine whether computational protein-stability predictions discriminate pathogenic from benign SCN1A missense variants, and to characterize the structural distribution of predicted destabilization among pathogenic variants. Pathogenic variants were stratified by functional domain. Results Pathogenic variants were more destabilizing than benign (FoldX 2.61 vs. 0.31 kcal/mol, p = 1.27 × 10 -11 ; ROC-AUC = 0.760), concordant with Rosetta (ROC-AUC = 0.697; ρ = 0.660). Destabilization was domain-dependent: pore (P-loop/selectivity-filter) pathogenic variants were depleted of stability-neutral variants (0.40-fold; Bonferroni-adjusted p = 4.3 × 10 -7 ), whereas S4 voltage-sensor variants were enriched for them (2.32-fold; p = 0.013). Among 64 patch-clamp variants, stability did not separate gain- from loss-of-function, though gain-of-function variants clustered in voltage-sensing domains and were absent from the pore. Significance Computational stability analysis thus adds a mechanistic layer complementary to the conventional gating-dysfunction view, distinguishing a destabilized pore-region subset-for which proteostasis impairment is a candidate, though unproven, mechanism-from a structurally tolerated S4 subset whose pathogenicity is stability-independent. PLAIN LANGUAGE SUMMARY: We used computational modeling to predict how thousands of SCN1A genetic variants influence the stability of the Nav1.1 sodium channel protein.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 239,
+          "sha256": "143397bef8b2067ec7f2cccfc23d562ccae3f335831e17f9f4867f5bd5f4365a",
+          "hazards": [],
+          "text": "Objective To determine whether computational protein-stability predictions discriminate pathogenic from benign SCN1A missense variants, and to characterize the structural distribution of predicted destabilization among pathogenic variants."
+        },
+        {
+          "index": 2,
+          "start": 240,
+          "end": 297,
+          "sha256": "c457a054c52689545350974b5ea416fe2a6c762a88cd674c316321c7ba84cd52",
+          "hazards": [],
+          "text": "Pathogenic variants were stratified by functional domain."
+        },
+        {
+          "index": 3,
+          "start": 298,
+          "end": 484,
+          "sha256": "657ce7932c7e75bbeea854c24187eb4a8aae6748360d3c423ca7513753df490c",
+          "hazards": [],
+          "text": "Results Pathogenic variants were more destabilizing than benign (FoldX 2.61 vs. 0.31 kcal/mol, p = 1.27 × 10 -11 ; ROC-AUC = 0.760), concordant with Rosetta (ROC-AUC = 0.697; ρ = 0.660)."
+        },
+        {
+          "index": 4,
+          "start": 485,
+          "end": 752,
+          "sha256": "bc2945fa1a225dd430691c7dbb740264a5a9163be3dd88935977ce49138ab7ba",
+          "hazards": [],
+          "text": "Destabilization was domain-dependent: pore (P-loop/selectivity-filter) pathogenic variants were depleted of stability-neutral variants (0.40-fold; Bonferroni-adjusted p = 4.3 × 10 -7 ), whereas S4 voltage-sensor variants were enriched for them (2.32-fold; p = 0.013)."
+        },
+        {
+          "index": 5,
+          "start": 753,
+          "end": 940,
+          "sha256": "28bff7b6d55c4fbb5cc144fbe60bd98a971ba18de94dec9204e7e06b907c6834",
+          "hazards": [
+            "line_end_hyphenation"
+          ],
+          "text": "Among 64 patch-clamp variants, stability did not separate gain- from loss-of-function, though gain-of-function variants clustered in voltage-sensing domains and were absent from the pore."
+        },
+        {
+          "index": 6,
+          "start": 941,
+          "end": 1287,
+          "sha256": "6bc04b5d0534831856bdb0eba09b814b61a0dca0c7360addab997b7cb96dbe38",
+          "hazards": [],
+          "text": "Significance Computational stability analysis thus adds a mechanistic layer complementary to the conventional gating-dysfunction view, distinguishing a destabilized pore-region subset-for which proteostasis impairment is a candidate, though unproven, mechanism-from a structurally tolerated S4 subset whose pathogenicity is stability-independent."
+        },
+        {
+          "index": 7,
+          "start": 1288,
+          "end": 1455,
+          "sha256": "152b4aa2ab9a9e79886558009af567245a9f0e508144122d30e1d534f4bda84f",
+          "hazards": [],
+          "text": "PLAIN LANGUAGE SUMMARY: We used computational modeling to predict how thousands of SCN1A genetic variants influence the stability of the Nav1.1 sodium channel protein."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:43089370",
+      "pmid": "43089370",
+      "pmcid": "PMC13802059",
+      "title": "Fenfluramine in &lt;i&gt;SCN1A&lt;/i&gt;-Related Genetic Epilepsy with Febrile Seizures Plus (GEFS+): Toward a Precision Therapeutic Approach.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13802059/",
+      "sha256": "12a71ba2e095fc55255737e6aa2c38c81ba6fb096bbbe3ddb5e2cf124e5da0c3",
+      "retrieval_tier": "gene_context",
+      "text": "Background SCN1A -related genetic epilepsy with febrile seizures plus (GEFS+) is characterized by marked intrafamilial phenotypic variability, ranging from asymptomatic variant carriers to severe, drug-resistant epilepsy. Methods and results We present a two-generation family in which two clinically affected sisters inherited a causative heterozygous SCN1A missense variant (c.3824G>A) from the mother, who likely carries the variant in a mosaic state. The proband, a 23-year-old woman, presented with a long-standing drug-resistant febrile and afebrile epilepsy with onset in early infancy, complicated by mild intellectual disability, impulse control disorder, and behavioral comorbidities, leading to a delayed genetic diagnosis in adulthood. Following insufficient control by multiple antiseizure medications, fenfluramine was introduced at age 21, resulting in complete seizure freedom sustained over two years, alongside measurable neuropsychological improvements in cognition, adaptive functioning, socialization and quality of life. Conclusions This case highlights the importance of systematic family history and targeted genetic workup in patients with drug-resistant epilepsy, adds preliminary evidence for fenfluramine beyond Dravet and Lennox-Gastaut syndromes, and illustrates the potential of precise genetic diagnosis to guide treatment in SCN1A -related GEFS+.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 221,
+          "sha256": "472996947eb03072da724a3136ac79d42c98602a6ef6ef2ff073d9fadaeeddb2",
+          "hazards": [],
+          "text": "Background SCN1A -related genetic epilepsy with febrile seizures plus (GEFS+) is characterized by marked intrafamilial phenotypic variability, ranging from asymptomatic variant carriers to severe, drug-resistant epilepsy."
+        },
+        {
+          "index": 2,
+          "start": 222,
+          "end": 454,
+          "sha256": "b3baca06661d9cf2389800cc334778481455d86a743e3f18405016f21bb2c72f",
+          "hazards": [],
+          "text": "Methods and results We present a two-generation family in which two clinically affected sisters inherited a causative heterozygous SCN1A missense variant (c.3824G>A) from the mother, who likely carries the variant in a mosaic state."
+        },
+        {
+          "index": 3,
+          "start": 455,
+          "end": 747,
+          "sha256": "b940ede9e3963193d9705b22ab43bc79c9f93ff902715dcb5d5ae78287a0f16f",
+          "hazards": [],
+          "text": "The proband, a 23-year-old woman, presented with a long-standing drug-resistant febrile and afebrile epilepsy with onset in early infancy, complicated by mild intellectual disability, impulse control disorder, and behavioral comorbidities, leading to a delayed genetic diagnosis in adulthood."
+        },
+        {
+          "index": 4,
+          "start": 748,
+          "end": 1042,
+          "sha256": "2446d75680684405e68ee886e145c9acf658cb2b2bb96c1a4e79f47bf8e4eb7b",
+          "hazards": [],
+          "text": "Following insufficient control by multiple antiseizure medications, fenfluramine was introduced at age 21, resulting in complete seizure freedom sustained over two years, alongside measurable neuropsychological improvements in cognition, adaptive functioning, socialization and quality of life."
+        },
+        {
+          "index": 5,
+          "start": 1043,
+          "end": 1379,
+          "sha256": "83d882ba98192490011fe9025ff410b7922aca183ad2493ba454f4074294b97e",
+          "hazards": [],
+          "text": "Conclusions This case highlights the importance of systematic family history and targeted genetic workup in patients with drug-resistant epilepsy, adds preliminary evidence for fenfluramine beyond Dravet and Lennox-Gastaut syndromes, and illustrates the potential of precise genetic diagnosis to guide treatment in SCN1A -related GEFS+."
+        }
+      ]
+    }
+  ]
+}

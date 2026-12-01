@@ -1,0 +1,212 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-070",
+  "variant": {
+    "gene": "GJB2",
+    "transcript": "NM_004004.6",
+    "ensembl_transcript_id": "ENST00000382848",
+    "mane_select": "NM_004004.6",
+    "locus_grch38": "chr13:20189580:A>C",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.2T>G",
+    "hgvs_p": "p.Met1?",
+    "protein_aliases": [
+      "p.Met1?",
+      "Met1?"
+    ],
+    "legacy_aliases": [
+      "NM_004004.6(GJB2):c.2T>G",
+      "p.Met1Arg",
+      "M1R"
+    ],
+    "consequence": "start_lost",
+    "vep_consequence_terms": [
+      "start_lost"
+    ],
+    "exon_number": 2,
+    "total_exons": 2,
+    "cds_start": 2,
+    "cds_end": 2,
+    "protein_start": 1,
+    "protein_end": 1,
+    "domains": [
+      "1",
+      "2zw3",
+      "3iz1",
+      "5er7",
+      "5era",
+      "5kj3"
+    ]
+  },
+  "disease": {
+    "name": "Nonsyndromic genetic hearing loss",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "13-20189580-A-C",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": null,
+    "alphamissense_class": null,
+    "cadd_phred": 21.2,
+    "sift_score": 0.0,
+    "polyphen_score": 0.946,
+    "spliceai_max_ds": 0.14
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:39988971",
+      "pmid": "39988971",
+      "pmcid": "PMC11847965",
+      "title": "Saliva Sample-Based Non-Invasive Carrier Screening for Spinal Muscular Atrophy, Hereditary Hearing Loss, and Thalassemia in 13,926 Women of Reproductive Age From South Zhejiang.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11847965/",
+      "sha256": "6d07fcd0c68319871ed5ba1df1729babe3e6ed85ce8e562f6912552cc08309ee",
+      "retrieval_tier": "allele_specific",
+      "text": "Common variant sites in the HBA1, HBA2, and HBB genes were detected by PCR coupled with rapid flow‐through hybridization (PCR‐FH) technology (Kaipu Biotechnology Co. Ltd., Guangdong) for female subjects and their participating husbands. Six variants associated with the HBA1/HBA2 gene, including three deletion variants ‐SEA, ‐α3.7, and ‐α4.2, as well as three non‐deletion variants, HBA2:c.427T>C (αCSα), HBA2:c.377T>C (αQSα), and HBA2:c.369C>G (αWSα), were investigated. Seventeen variants associated with the HBB gene, including c.‐78A>G (−28 (A>G)), c.‐79A>G(−29 (A>G)), c.‐80T>C(−30 (T>C)), c.2T>G (Initiation codon (ATG>AGG)), c.45_46insG (codons 14/15 (+G)), c.52A>T (codon 17 (AAG>TAG)), c.79G>A(codon 26 (GAG>AAG)), c.84_85insC (codons 27/28 (+C)), c.94delC (codon 31 (–C)), c.126_129delCTTT (codons 41/42 (–CTTT)), c.130G>T (codon 43 (GAG>TAG)), c.216_217insA (codons 71/72 (+A)), c.‐11_‐8delAAAC (5′UTR; +43 to +40 (‐AAAC)), c.92+1G>A/T (IVS‐I‐1 (G>A/T)), c.92+5G>C (IVS‐I‐5 (G>C)), c.316‐197C>T (IVS‐II‐654 (C>T)), and c.‐82C>A (−32 (C>A)), were investigated. The experimental procedures and interpretation of results were based on the kit instructions. MLPA (P140, MRC‐Holland) or Sanger sequencing was performed for validation of the samples from families requiring prenatal diagnosis, in addition to PCR‐FH.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 165,
+          "sha256": "348c7da1f47f2ac896fe8954facaef769e5a4e0ef876b693880925b23d2e43c3",
+          "hazards": [],
+          "text": "Common variant sites in the HBA1, HBA2, and HBB genes were detected by PCR coupled with rapid flow‐through hybridization (PCR‐FH) technology (Kaipu Biotechnology Co."
+        },
+        {
+          "index": 2,
+          "start": 166,
+          "end": 236,
+          "sha256": "ba181c1c659ba413475d4ef8576785e21ce421a7be045575e82ae0eaade27c35",
+          "hazards": [],
+          "text": "Ltd., Guangdong) for female subjects and their participating husbands."
+        },
+        {
+          "index": 3,
+          "start": 237,
+          "end": 472,
+          "sha256": "edff4258d24ff2d6a496797e1e2369782c5c15fd9edf69708942bb9bb2d2fb46",
+          "hazards": [],
+          "text": "Six variants associated with the HBA1/HBA2 gene, including three deletion variants ‐SEA, ‐α3.7, and ‐α4.2, as well as three non‐deletion variants, HBA2:c.427T>C (αCSα), HBA2:c.377T>C (αQSα), and HBA2:c.369C>G (αWSα), were investigated."
+        },
+        {
+          "index": 4,
+          "start": 473,
+          "end": 1071,
+          "sha256": "b8ccbac8968bed66465f62486a6804fbe18e3015a59b08efa397377d0543137e",
+          "hazards": [],
+          "text": "Seventeen variants associated with the HBB gene, including c.‐78A>G (−28 (A>G)), c.‐79A>G(−29 (A>G)), c.‐80T>C(−30 (T>C)), c.2T>G (Initiation codon (ATG>AGG)), c.45_46insG (codons 14/15 (+G)), c.52A>T (codon 17 (AAG>TAG)), c.79G>A(codon 26 (GAG>AAG)), c.84_85insC (codons 27/28 (+C)), c.94delC (codon 31 (–C)), c.126_129delCTTT (codons 41/42 (–CTTT)), c.130G>T (codon 43 (GAG>TAG)), c.216_217insA (codons 71/72 (+A)), c.‐11_‐8delAAAC (5′UTR; +43 to +40 (‐AAAC)), c.92+1G>A/T (IVS‐I‐1 (G>A/T)), c.92+5G>C (IVS‐I‐5 (G>C)), c.316‐197C>T (IVS‐II‐654 (C>T)), and c.‐82C>A (−32 (C>A)), were investigated."
+        },
+        {
+          "index": 5,
+          "start": 1072,
+          "end": 1165,
+          "sha256": "e1816d60e22d98177fa46fe02677d284a6bbf5fd8a35c8fd0cc2c3ee4803f02f",
+          "hazards": [],
+          "text": "The experimental procedures and interpretation of results were based on the kit instructions."
+        },
+        {
+          "index": 6,
+          "start": 1166,
+          "end": 1322,
+          "sha256": "056bfd7d2fee4cd3569d16f7d8a0cd091050e738823afb888a4ebceffb0daade",
+          "hazards": [],
+          "text": "MLPA (P140, MRC‐Holland) or Sanger sequencing was performed for validation of the samples from families requiring prenatal diagnosis, in addition to PCR‐FH."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41889596",
+      "pmid": "41889596",
+      "pmcid": "PMC13016102",
+      "title": "E114G de Novo Mutation in GJB2 Gene in a Chinese Patient with Classical Vohwinkel Syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13016102/",
+      "sha256": "2928aa7fb1594a2ac5226c7b46a2a8a60bb796f40688725991d80de22652cf3e",
+      "retrieval_tier": "gene_context",
+      "text": "Vohwinkel syndrome (VS) is a rare autosomal dominant form of palmoplantar keratoderma (PPK), characterized by diffuse hyperkeratosis of the palms and soles, starfish-shaped keratotic lesions, and pseudo-ainhum. Mutations in GJB2 have been implicated in VS pathogenesis. In this study, Sanger sequencing of the GJB2 coding exons and exon-intron boundaries was performed in a Chinese patient with VS. A missense mutation c.341A>G (E114G) was also identified. This finding expands the mutational spectrum of VS and provides further insight into its genetic basis, which may facilitate improved genetic screening and counseling of affected families.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 210,
+          "sha256": "c291764a6e11904c333e622e50313df69be5c15dbc21504d695fa8f832f26647",
+          "hazards": [],
+          "text": "Vohwinkel syndrome (VS) is a rare autosomal dominant form of palmoplantar keratoderma (PPK), characterized by diffuse hyperkeratosis of the palms and soles, starfish-shaped keratotic lesions, and pseudo-ainhum."
+        },
+        {
+          "index": 2,
+          "start": 211,
+          "end": 269,
+          "sha256": "8ac2aabfa646aa0041b1ee59cb3354f42b175ef52639989449840a309402f912",
+          "hazards": [],
+          "text": "Mutations in GJB2 have been implicated in VS pathogenesis."
+        },
+        {
+          "index": 3,
+          "start": 270,
+          "end": 398,
+          "sha256": "e96e35154bcf983cd85b931ee4050bf3e988691318211249b01e8da5d9a6a03a",
+          "hazards": [],
+          "text": "In this study, Sanger sequencing of the GJB2 coding exons and exon-intron boundaries was performed in a Chinese patient with VS."
+        },
+        {
+          "index": 4,
+          "start": 399,
+          "end": 456,
+          "sha256": "36241d40f042c581999cf927bdd50ea08f09539cb0309e8f147875eb50d23ab0",
+          "hazards": [],
+          "text": "A missense mutation c.341A>G (E114G) was also identified."
+        },
+        {
+          "index": 5,
+          "start": 457,
+          "end": 645,
+          "sha256": "7f8938ebeedb4ceaac60b4f208b005cd24db1503566499a66cbb8e165ca700b8",
+          "hazards": [],
+          "text": "This finding expands the mutational spectrum of VS and provides further insight into its genetic basis, which may facilitate improved genetic screening and counseling of affected families."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-187",
+  "variant": {
+    "gene": "SLC26A4",
+    "transcript": "NM_000441.2",
+    "ensembl_transcript_id": "ENST00000644269",
+    "mane_select": "NM_000441.2",
+    "locus_grch38": "chr7:107701083:T>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1708-18T>A",
+    "hgvs_p": null,
+    "protein_aliases": [],
+    "legacy_aliases": [],
+    "consequence": "intronic",
+    "vep_consequence_terms": [
+      "intron_variant"
+    ],
+    "exon_number": null,
+    "total_exons": null,
+    "cds_start": null,
+    "cds_end": null,
+    "protein_start": null,
+    "protein_end": null,
+    "domains": []
+  },
+  "disease": {
+    "name": "Pendred syndrome",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "7-107701083-T-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 43081,
+    "overall_an": 1490604,
+    "overall_af": 0.02890171,
+    "popmax_population": "nfe",
+    "popmax_ac": 35063,
+    "popmax_an": 1067460,
+    "popmax_af": 0.03284713,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 373,
+        "an": 72636,
+        "af": 0.00513519
+      },
+      "amr": {
+        "ac": 1160,
+        "an": 59824,
+        "af": 0.01939021
+      },
+      "eas": {
+        "ac": 0,
+        "an": 44322,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 35063,
+        "an": 1067460,
+        "af": 0.03284713
+      },
+      "sas": {
+        "ac": 770,
+        "an": 88512,
+        "af": 0.00869939
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": null,
+    "alphamissense_class": null,
+    "cadd_phred": 19.8,
+    "sift_score": null,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.01
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:41226768",
+      "pmid": "41226768",
+      "pmcid": "PMC12610559",
+      "title": "Assessing the Functional Significance of Novel and Rare Variants of the &lt;i&gt;SLC26A4&lt;/i&gt; Gene Found in Patients with Hearing Loss by Minigene Assay.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12610559/",
+      "sha256": "5db6d0281208f49d59d12d7be3b92651183c8c66db328bfc11fc4187f1c229f8",
+      "retrieval_tier": "allele_specific",
+      "text": "The SLC26A4 gene is one of the key genes involved in the etiology of hearing loss. It encodes pendrin, a transmembrane transporter protein functioning as a multifunctional anion exchanger. About 600 pathogenic SLC26A4 variants are known to cause either nonsyndromic recessive hearing loss (DFNB4) or Pendred syndrome (hearing loss and thyroid dysfunction). While most pathogenic variants occur in coding regions and disrupt pendrin structure or function, about 25% are thought to impair splicing. For many, pathogenicity has been assessed only in silico , with limited experimental confirmation. We identified several novel and rare SLC26A4 variants in patients with hearing loss from the Tyva and Altai Republics (Southern Siberia, Russia). Based on splicing predictions, six variants-intronic c.2034+1G>A, c.1545-168A>G, c.1708-125T>C, c.1708-18T>A, c.1804-31C>T, and exonic c.942A>G-were selected for analysis using a minigene assay.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 82,
+          "sha256": "910046e135e490a1026121dc1165178070fe9104012b3fb67b421dce93368da1",
+          "hazards": [],
+          "text": "The SLC26A4 gene is one of the key genes involved in the etiology of hearing loss."
+        },
+        {
+          "index": 2,
+          "start": 83,
+          "end": 188,
+          "sha256": "6d8aabfac422f2d4da99ac45cd7e2d160b6a607f62089c8d652df69d69202285",
+          "hazards": [],
+          "text": "It encodes pendrin, a transmembrane transporter protein functioning as a multifunctional anion exchanger."
+        },
+        {
+          "index": 3,
+          "start": 189,
+          "end": 356,
+          "sha256": "af8b53330aed34e3927729bc8da99e02f2af7f82ac6e3b56d9ec6d5b56298e09",
+          "hazards": [],
+          "text": "About 600 pathogenic SLC26A4 variants are known to cause either nonsyndromic recessive hearing loss (DFNB4) or Pendred syndrome (hearing loss and thyroid dysfunction)."
+        },
+        {
+          "index": 4,
+          "start": 357,
+          "end": 496,
+          "sha256": "e5877bd954a59c89f3dccf29a8f73cc755d728598776642960aa8ce1166409cb",
+          "hazards": [],
+          "text": "While most pathogenic variants occur in coding regions and disrupt pendrin structure or function, about 25% are thought to impair splicing."
+        },
+        {
+          "index": 5,
+          "start": 497,
+          "end": 595,
+          "sha256": "f592fce4fc44696f112c59bf174e39cb320758b85df9360d860dbad902e84b45",
+          "hazards": [],
+          "text": "For many, pathogenicity has been assessed only in silico , with limited experimental confirmation."
+        },
+        {
+          "index": 6,
+          "start": 596,
+          "end": 741,
+          "sha256": "ab11811a062f84b7df421f5c9a132b204c1f3c0b755065710439450223a111a4",
+          "hazards": [],
+          "text": "We identified several novel and rare SLC26A4 variants in patients with hearing loss from the Tyva and Altai Republics (Southern Siberia, Russia)."
+        },
+        {
+          "index": 7,
+          "start": 742,
+          "end": 936,
+          "sha256": "02223a43df1f1ead43a07bf51410d2bc30314d861b8141c1a2224a20bdf8f089",
+          "hazards": [],
+          "text": "Based on splicing predictions, six variants-intronic c.2034+1G>A, c.1545-168A>G, c.1708-125T>C, c.1708-18T>A, c.1804-31C>T, and exonic c.942A>G-were selected for analysis using a minigene assay."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42387562",
+      "pmid": "42387562",
+      "pmcid": "PMC13587510",
+      "title": "Mutational spectrum of SLC26A4 and SLC26A5 associated with hereditary hearing loss in Moroccan families.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587510/",
+      "sha256": "96bc911fa4a56add01473dbf7a1b001b19ae241a4c6bbf1a908f6511142081fe",
+      "retrieval_tier": "gene_context",
+      "text": "Background The solute carrier family 26 (SLC26) encodes multifunctional anion transporters that mediate the transmembrane exchange of monovalent and divalent anions. While pathogenic variants in several SLC26 genes cause inherited disorders, only SLC26A4 and SLC26A5 have been linked to hereditary hearing loss (HHL). Results Exome sequencing performed in probands from nine unrelated Moroccan families with sensorineural hearing loss identified eight SLC26A4 variants, including previously reported and novel variants, as well as a homozygous canonical splice-site variant in SLC26A5 (c.1311 + 1G > T). Sanger sequencing confirmed co-segregation of all identified variants, and in silico prediction tools consistently supported their pathogenicity. Molecular dynamics simulations performed on three SLC26A4 missense variants (p. Leu582Pro) indicated significant, state-dependent alteration in pendrin's structural stability, suggesting impaired conformational transitions required for efficient Cl⁻/HCO₃⁻ exchange. Conclusion This study provides a comprehensive molecular characterization of SLC26A4- and SLC26A5-related hearing loss in Moroccan families and significantly expands the mutational landscape of hereditary hearing loss in North Africa.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 165,
+          "sha256": "f058902682bd38294a0f8ba5a758ef21f8bb8c64a7a3205a7d30378c54e2a956",
+          "hazards": [],
+          "text": "Background The solute carrier family 26 (SLC26) encodes multifunctional anion transporters that mediate the transmembrane exchange of monovalent and divalent anions."
+        },
+        {
+          "index": 2,
+          "start": 166,
+          "end": 317,
+          "sha256": "187837d95a47687f83ba8fd9436a34b2a2ab986f5a5b9505665e0b72f899bd50",
+          "hazards": [],
+          "text": "While pathogenic variants in several SLC26 genes cause inherited disorders, only SLC26A4 and SLC26A5 have been linked to hereditary hearing loss (HHL)."
+        },
+        {
+          "index": 3,
+          "start": 318,
+          "end": 603,
+          "sha256": "9c96f4a2218c08f2722babbd86a727648f998ba6423ace0eff19461f07527211",
+          "hazards": [],
+          "text": "Results Exome sequencing performed in probands from nine unrelated Moroccan families with sensorineural hearing loss identified eight SLC26A4 variants, including previously reported and novel variants, as well as a homozygous canonical splice-site variant in SLC26A5 (c.1311 + 1G > T)."
+        },
+        {
+          "index": 4,
+          "start": 604,
+          "end": 749,
+          "sha256": "386ec5749dc5d98c13d14d8c5c76473adf2c6c76106847c2e787f16cf79afbc2",
+          "hazards": [],
+          "text": "Sanger sequencing confirmed co-segregation of all identified variants, and in silico prediction tools consistently supported their pathogenicity."
+        },
+        {
+          "index": 5,
+          "start": 750,
+          "end": 829,
+          "sha256": "69b291652028567c2ae0e136b873cb996a51fe40e9440b59c3588fa7f4bccd0d",
+          "hazards": [],
+          "text": "Molecular dynamics simulations performed on three SLC26A4 missense variants (p."
+        },
+        {
+          "index": 6,
+          "start": 830,
+          "end": 1015,
+          "sha256": "8945eb05048bae932543aabe74e15bbe6f092602d060f962fe2bc8023d4f38f2",
+          "hazards": [],
+          "text": "Leu582Pro) indicated significant, state-dependent alteration in pendrin's structural stability, suggesting impaired conformational transitions required for efficient Cl⁻/HCO₃⁻ exchange."
+        },
+        {
+          "index": 7,
+          "start": 1016,
+          "end": 1250,
+          "sha256": "b29763c6718e89d011df682e9545236f71410bb75dc1951be3402a72079ad6d4",
+          "hazards": [],
+          "text": "Conclusion This study provides a comprehensive molecular characterization of SLC26A4- and SLC26A5-related hearing loss in Moroccan families and significantly expands the mutational landscape of hereditary hearing loss in North Africa."
+        }
+      ]
+    }
+  ]
+}

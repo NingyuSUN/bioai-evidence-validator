@@ -1,0 +1,291 @@
+{
+  "schema_version": "2.0.0",
+  "description": "ClinGen VCEP and ACMG/SVI aligned gene-disease specifications for deterministic sequence and population evaluation.",
+  "genes": {
+    "BRCA1": {
+      "disease": "Hereditary breast and ovarian cancer syndrome",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0001,
+      "pm2_threshold": 0.00002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "RING domain", "aa_start": 1, "aa_end": 109},
+        {"name": "BRCT repeats", "aa_start": 1646, "aa_end": 1859}
+      ]
+    },
+    "BRCA2": {
+      "disease": "Hereditary breast and ovarian cancer syndrome",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0001,
+      "pm2_threshold": 0.00002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "DNA-binding helical/OB/tower domain", "aa_start": 2479, "aa_end": 3190}
+      ]
+    },
+    "TP53": {
+      "disease": "Li-Fraumeni syndrome",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0003,
+      "pm2_threshold": 0.00003,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "p53 DNA-binding domain", "aa_start": 102, "aa_end": 292},
+        {"name": "Tetramerization domain", "aa_start": 325, "aa_end": 356}
+      ]
+    },
+    "GJB2": {
+      "disease": "Nonsyndromic genetic hearing loss",
+      "inheritance": "AR",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.05,
+      "bs1_threshold": 0.025,
+      "pm2_threshold": 0.0007,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Connexin transmembrane/pore domain", "aa_start": 1, "aa_end": 215}
+      ]
+    },
+    "MYO7A": {
+      "disease": "Usher syndrome type 1B",
+      "inheritance": "AR",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.005,
+      "bs1_threshold": 0.001,
+      "pm2_threshold": 0.0002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Myosin motor domain", "aa_start": 65, "aa_end": 741}
+      ]
+    },
+    "SLC26A4": {
+      "disease": "Pendred syndrome",
+      "inheritance": "AR",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.005,
+      "bs1_threshold": 0.002,
+      "pm2_threshold": 0.0004,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Sulfate/anion transporter core & STAS domain", "aa_start": 88, "aa_end": 729}
+      ]
+    },
+    "LDLR": {
+      "disease": "Familial hypercholesterolemia",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.005,
+      "bs1_threshold": 0.002,
+      "pm2_threshold": 0.0002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "LDLR ligand-binding repeats & EGF precursor domain", "aa_start": 25, "aa_end": 710}
+      ]
+    },
+    "PAH": {
+      "disease": "Phenylketonuria",
+      "inheritance": "AR",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.015,
+      "bs1_threshold": 0.002,
+      "pm2_threshold": 0.0002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Biopterin-dependent aromatic amino acid hydroxylase catalytic domain", "aa_start": 143, "aa_end": 410}
+      ]
+    },
+    "CFTR": {
+      "disease": "Cystic fibrosis",
+      "inheritance": "AR",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.05,
+      "bs1_threshold": 0.01,
+      "pm2_threshold": 0.0005,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "NBD1 domain", "aa_start": 433, "aa_end": 634},
+        {"name": "NBD2 domain", "aa_start": 1207, "aa_end": 1395}
+      ]
+    },
+    "SCN1A": {
+      "disease": "SCN1A-related seizure disorder",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.0005,
+      "bs1_threshold": 0.0001,
+      "pm2_threshold": 0.00001,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Ion transport pore & voltage-sensor segments", "aa_start": 120, "aa_end": 1785}
+      ]
+    },
+    "MLH1": {
+      "disease": "Lynch syndrome",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0002,
+      "pm2_threshold": 0.00002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Histidine kinase-like ATPase & MutL transducer domain", "aa_start": 25, "aa_end": 340},
+        {"name": "PMS2 interaction domain", "aa_start": 500, "aa_end": 756}
+      ]
+    },
+    "MSH2": {
+      "disease": "Lynch syndrome",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0002,
+      "pm2_threshold": 0.00002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "MutS connector, lever & ATPase domain", "aa_start": 125, "aa_end": 855}
+      ]
+    },
+    "PTEN": {
+      "disease": "PTEN hamartoma tumor syndrome",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.00056,
+      "bs1_threshold": 0.000043,
+      "pm2_threshold": 0.00001,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Dual-specificity phosphatase catalytic & C2 domain", "aa_start": 15, "aa_end": 351}
+      ]
+    },
+    "APC": {
+      "disease": "Familial adenomatous polyposis",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0001,
+      "pm2_threshold": 0.00001,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Armadillo repeat & beta-catenin binding domain", "aa_start": 453, "aa_end": 767}
+      ]
+    },
+    "KCNQ1": {
+      "disease": "Long QT syndrome type 1",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.004,
+      "bs1_threshold": 0.0004,
+      "pm2_threshold": 0.00004,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Kv7.1 S1-S6 transmembrane & pore-loop domain", "aa_start": 122, "aa_end": 365},
+        {"name": "C-terminal subunit assembly domain", "aa_start": 535, "aa_end": 620}
+      ]
+    },
+    "MYBPC3": {
+      "disease": "Hypertrophic cardiomyopathy",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0002,
+      "pm2_threshold": 0.00004,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Myosin/titin C-terminal Ig/FnIII domains", "aa_start": 770, "aa_end": 1274}
+      ]
+    },
+    "FBN1": {
+      "disease": "Marfan syndrome",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0001,
+      "pm2_threshold": 0.00002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Calcium-binding EGF-like & TB cysteine-rich repeats", "aa_start": 115, "aa_end": 2720}
+      ]
+    },
+    "LMNA": {
+      "disease": "LMNA-related dilated cardiomyopathy and laminopathy",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0002,
+      "pm2_threshold": 0.00002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Intermediate filament coiled-coil rod & Ig-like fold", "aa_start": 28, "aa_end": 552}
+      ]
+    },
+    "PALB2": {
+      "disease": "PALB2-related hereditary breast and pancreatic cancer",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.001,
+      "bs1_threshold": 0.0001,
+      "pm2_threshold": 0.00002,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "Coiled-coil BRCA1-binding & WD40 beta-propeller domain", "aa_start": 853, "aa_end": 1186}
+      ]
+    },
+    "ATM": {
+      "disease": "Ataxia-telangiectasia and hereditary cancer predisposition",
+      "inheritance": "AD",
+      "lof_mechanism": true,
+      "ba1_threshold": 0.005,
+      "bs1_threshold": 0.0005,
+      "pm2_threshold": 0.00005,
+      "min_allele_number": 2000,
+      "missense_predictor": "revel",
+      "probands_for_supporting": 2,
+      "curated_functional_domains": [
+        {"name": "FAT, PIKK catalytic kinase & FATC domain", "aa_start": 1960, "aa_end": 3056}
+      ]
+    }
+  }
+}

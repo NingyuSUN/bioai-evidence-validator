@@ -1,0 +1,237 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-017",
+  "variant": {
+    "gene": "ATM",
+    "transcript": "NM_000051.4",
+    "ensembl_transcript_id": "ENST00000675843",
+    "mane_select": "NM_000051.4",
+    "locus_grch38": "chr11:108304722:T>C",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.5544T>C",
+    "hgvs_p": "p.Asp1848=",
+    "protein_aliases": [
+      "p.Asp1848=",
+      "Asp1848=",
+      "D1848=",
+      "D1848D"
+    ],
+    "legacy_aliases": [
+      "NM_000051.3(ATM):c.5544T>C",
+      "p.Asp1848="
+    ],
+    "consequence": "synonymous",
+    "vep_consequence_terms": [
+      "synonymous_variant"
+    ],
+    "exon_number": 37,
+    "total_exons": 63,
+    "cds_start": 5544,
+    "cds_end": 5544,
+    "protein_start": 1848,
+    "protein_end": 1848,
+    "domains": [
+      "5np0",
+      "5np1",
+      "6k9k",
+      "6k9l",
+      "7ni4",
+      "7ni5"
+    ]
+  },
+  "disease": {
+    "name": "Ataxia-telangiectasia and hereditary cancer predisposition",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "11-108304722-T-C",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 1,
+    "overall_an": 152222,
+    "overall_af": 6.57e-06,
+    "popmax_population": "afr",
+    "popmax_ac": 1,
+    "popmax_an": 41454,
+    "popmax_af": 2.412e-05,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 1,
+        "an": 41454,
+        "af": 2.412e-05
+      },
+      "amr": {
+        "ac": 0,
+        "an": 15282,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 5200,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 68038,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 4832,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": null,
+    "alphamissense_class": null,
+    "cadd_phred": 8.136,
+    "sift_score": null,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:42824340",
+      "pmid": "42824340",
+      "pmcid": "PMC13627820",
+      "title": "Classic Ataxia-Telangiectasia associated with a homozygous missense ATM variant: A case report.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627820/",
+      "sha256": "53bf898b0a5e9ed03d0dc4bcca0c1c35393a768d4e2ebac3ff9fcde705b1daab",
+      "retrieval_tier": "gene_context",
+      "text": "Ataxia-telangiectasia (A-T) is a rare autosomal recessive disorder caused by mutations in the ATM gene, characterized by progressive cerebellar ataxia, telangiectasias, immunodeficiency, and increased cancer risk Reporting the phenotypic spectrum of ATM variants is essential to refine genotype-phenotype correlations. We report a 6-year-old boy presenting with progressive gait ataxia, recurrent respiratory infections, chronic otorrhea, and conjunctival telangiectasias. Laboratory studies revealed immunodeficiency with reduced IgG and IgA, and elevated IgM. Brain MRI showed mild cerebellar atrophy, while chest X-ray revealed bilateral interstitial infiltrates. Family genetic testing was recommended given parental consanguinity and an affected sibling. This case illustrates the classical phenotype of A-T with immunodeficiency and neurological dysfunction. Such cases reinforce genotype-phenotype correlations and may guide diagnosis and counseling.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 318,
+          "sha256": "26aca8a5cb48e945fcee01c1f98f4cdf9757e122812af2e6801747c0ae434c36",
+          "hazards": [],
+          "text": "Ataxia-telangiectasia (A-T) is a rare autosomal recessive disorder caused by mutations in the ATM gene, characterized by progressive cerebellar ataxia, telangiectasias, immunodeficiency, and increased cancer risk Reporting the phenotypic spectrum of ATM variants is essential to refine genotype-phenotype correlations."
+        },
+        {
+          "index": 2,
+          "start": 319,
+          "end": 472,
+          "sha256": "d1177e8a2bc6c976d6a355e796669239b1780a0c8b6533c8e6a5655ff146b54b",
+          "hazards": [],
+          "text": "We report a 6-year-old boy presenting with progressive gait ataxia, recurrent respiratory infections, chronic otorrhea, and conjunctival telangiectasias."
+        },
+        {
+          "index": 3,
+          "start": 473,
+          "end": 561,
+          "sha256": "3e787eca3bf7b0784159cf98e5065299c36a0dd20108d36895952c8cd4bff59a",
+          "hazards": [],
+          "text": "Laboratory studies revealed immunodeficiency with reduced IgG and IgA, and elevated IgM."
+        },
+        {
+          "index": 4,
+          "start": 562,
+          "end": 666,
+          "sha256": "7f60d7d2b5481be082b1994e41044f6189e8a99caff1f2635c4c3f4f9183eabe",
+          "hazards": [],
+          "text": "Brain MRI showed mild cerebellar atrophy, while chest X-ray revealed bilateral interstitial infiltrates."
+        },
+        {
+          "index": 5,
+          "start": 667,
+          "end": 759,
+          "sha256": "f89b67609955d334c126bac427bebf5f304e69a182dd51001b90e1e028056e6f",
+          "hazards": [],
+          "text": "Family genetic testing was recommended given parental consanguinity and an affected sibling."
+        },
+        {
+          "index": 6,
+          "start": 760,
+          "end": 864,
+          "sha256": "a883cca2604520aa2a7e93b49aa0bca3b1ee7d0039b38678fc2b3e01777e6c20",
+          "hazards": [],
+          "text": "This case illustrates the classical phenotype of A-T with immunodeficiency and neurological dysfunction."
+        },
+        {
+          "index": 7,
+          "start": 865,
+          "end": 957,
+          "sha256": "48118c70148fc7e35597644cd59bc62f829a46fb178b57b0518000550718cf64",
+          "hazards": [],
+          "text": "Such cases reinforce genotype-phenotype correlations and may guide diagnosis and counseling."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42057669",
+      "pmid": "42057669",
+      "pmcid": "PMC13530683",
+      "title": "&lt;i&gt;ATM&lt;/i&gt; Variants and Breast Cancer Risk in North Macedonia: Focus on the Regionally Enriched &lt;i&gt;p.(Leu2492Arg)&lt;/i&gt; Variant.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530683/",
+      "sha256": "420cd77bc75da904868970c4d1d59b56ecc770606b05599f7931288036a00810",
+      "retrieval_tier": "gene_context",
+      "text": "Background Germline pathogenic variants (PVs) in the ataxia-telangiectasia mutated ( ATM ) gene are established moderate-risk factors for breast cancer (BC), however, population-specific variant spectra and the clinical significance of many missense variants remain incompletely characterized. Aims To evaluate the prevalence of ATM variants in a large cohort of patients with BC from North Macedonia and compare it with that in the general population, with a particular focus on the frequency of the p.(Leu2492Arg) variant and its distribution relative to global genomic datasets. Study design Retrospective case–control study. Methods ATM variants were analyzed in 1,211 patients with BC from North Macedonia using a targeted hereditary cancer gene panel. These findings were compared with those from 1,303 population-based controls analyzed by clinical exome or whole-exome sequencing. Results Pathogenic ATM variants were identified in 1.9% of BC cases and 0.4% of controls, indicating a significantly increased risk of BC [odds ratio (OR) = 5.02, p = 0.0006]. Most PVs were protein-truncating, with six recurrent variants accounting for over 70% of detections, suggesting regional enrichment.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 293,
+          "sha256": "5b91b1f916c3dc808a81dd057f8ba7f8f950feceb22a9361aec4c30f78a17ccb",
+          "hazards": [],
+          "text": "Background Germline pathogenic variants (PVs) in the ataxia-telangiectasia mutated ( ATM ) gene are established moderate-risk factors for breast cancer (BC), however, population-specific variant spectra and the clinical significance of many missense variants remain incompletely characterized."
+        },
+        {
+          "index": 2,
+          "start": 294,
+          "end": 581,
+          "sha256": "83d6c7307b079ce14384d8db436d0d8311b28de84fbd090e67148c143e9ed1ee",
+          "hazards": [],
+          "text": "Aims To evaluate the prevalence of ATM variants in a large cohort of patients with BC from North Macedonia and compare it with that in the general population, with a particular focus on the frequency of the p.(Leu2492Arg) variant and its distribution relative to global genomic datasets."
+        },
+        {
+          "index": 3,
+          "start": 582,
+          "end": 628,
+          "sha256": "641aa2a3ac683a6c67230e797f89d6a83c44c87bee7d845e2ec25ca60a785f1e",
+          "hazards": [],
+          "text": "Study design Retrospective case–control study."
+        },
+        {
+          "index": 4,
+          "start": 629,
+          "end": 757,
+          "sha256": "272e9d083e428c2f42909c6a5fc7ddbfb1b7ce78783447dab924884d568f0c88",
+          "hazards": [],
+          "text": "Methods ATM variants were analyzed in 1,211 patients with BC from North Macedonia using a targeted hereditary cancer gene panel."
+        },
+        {
+          "index": 5,
+          "start": 758,
+          "end": 888,
+          "sha256": "07053fbd6a11006cdcd607f69441ee690cbe70614a5887b9f3ba56d42e99edd1",
+          "hazards": [],
+          "text": "These findings were compared with those from 1,303 population-based controls analyzed by clinical exome or whole-exome sequencing."
+        },
+        {
+          "index": 6,
+          "start": 889,
+          "end": 1064,
+          "sha256": "49093e2bad7f61e6af2f2558ef0f4f918a9dfe668ac9477cac7299891c6b1ae1",
+          "hazards": [],
+          "text": "Results Pathogenic ATM variants were identified in 1.9% of BC cases and 0.4% of controls, indicating a significantly increased risk of BC [odds ratio (OR) = 5.02, p = 0.0006]."
+        },
+        {
+          "index": 7,
+          "start": 1065,
+          "end": 1197,
+          "sha256": "7a59859e73e771e2264a4fdb9f8e7960554748a34cfd9f0146bf436d670a8725",
+          "hazards": [],
+          "text": "Most PVs were protein-truncating, with six recurrent variants accounting for over 70% of detections, suggesting regional enrichment."
+        }
+      ]
+    }
+  ]
+}

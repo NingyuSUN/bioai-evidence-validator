@@ -1,0 +1,222 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-068",
+  "variant": {
+    "gene": "GJB2",
+    "transcript": "NM_004004.6",
+    "ensembl_transcript_id": "ENST00000382848",
+    "mane_select": "NM_004004.6",
+    "locus_grch38": "chr13:20189443:C>T",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.139G>A",
+    "hgvs_p": "p.Glu47Lys",
+    "protein_aliases": [
+      "p.Glu47Lys",
+      "Glu47Lys",
+      "E47K",
+      "p.E47K"
+    ],
+    "legacy_aliases": [
+      "NM_004004.6(GJB2):c.139G>A",
+      "p.Glu47Lys",
+      "E47K"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 2,
+    "total_exons": 2,
+    "cds_start": 139,
+    "cds_end": 139,
+    "protein_start": 47,
+    "protein_end": 47,
+    "domains": [
+      "1",
+      "2zw3",
+      "3iz1",
+      "3iz2",
+      "5er7",
+      "5era"
+    ]
+  },
+  "disease": {
+    "name": "Nonsyndromic genetic hearing loss",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "13-20189443-C-T",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 1,
+    "overall_an": 1460126,
+    "overall_af": 6.8e-07,
+    "popmax_population": "nfe",
+    "popmax_ac": 1,
+    "popmax_an": 1110566,
+    "popmax_af": 9e-07,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 33436,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 44694,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 39664,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 1,
+        "an": 1110566,
+        "af": 9e-07
+      },
+      "sas": {
+        "ac": 0,
+        "an": 86200,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.971,
+    "alphamissense_score": 0.9801,
+    "alphamissense_class": null,
+    "cadd_phred": 25.7,
+    "sift_score": 0.0,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:41889596",
+      "pmid": "41889596",
+      "pmcid": "PMC13016102",
+      "title": "E114G de Novo Mutation in GJB2 Gene in a Chinese Patient with Classical Vohwinkel Syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13016102/",
+      "sha256": "2928aa7fb1594a2ac5226c7b46a2a8a60bb796f40688725991d80de22652cf3e",
+      "retrieval_tier": "gene_context",
+      "text": "Vohwinkel syndrome (VS) is a rare autosomal dominant form of palmoplantar keratoderma (PPK), characterized by diffuse hyperkeratosis of the palms and soles, starfish-shaped keratotic lesions, and pseudo-ainhum. Mutations in GJB2 have been implicated in VS pathogenesis. In this study, Sanger sequencing of the GJB2 coding exons and exon-intron boundaries was performed in a Chinese patient with VS. A missense mutation c.341A>G (E114G) was also identified. This finding expands the mutational spectrum of VS and provides further insight into its genetic basis, which may facilitate improved genetic screening and counseling of affected families.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 210,
+          "sha256": "c291764a6e11904c333e622e50313df69be5c15dbc21504d695fa8f832f26647",
+          "hazards": [],
+          "text": "Vohwinkel syndrome (VS) is a rare autosomal dominant form of palmoplantar keratoderma (PPK), characterized by diffuse hyperkeratosis of the palms and soles, starfish-shaped keratotic lesions, and pseudo-ainhum."
+        },
+        {
+          "index": 2,
+          "start": 211,
+          "end": 269,
+          "sha256": "8ac2aabfa646aa0041b1ee59cb3354f42b175ef52639989449840a309402f912",
+          "hazards": [],
+          "text": "Mutations in GJB2 have been implicated in VS pathogenesis."
+        },
+        {
+          "index": 3,
+          "start": 270,
+          "end": 398,
+          "sha256": "e96e35154bcf983cd85b931ee4050bf3e988691318211249b01e8da5d9a6a03a",
+          "hazards": [],
+          "text": "In this study, Sanger sequencing of the GJB2 coding exons and exon-intron boundaries was performed in a Chinese patient with VS."
+        },
+        {
+          "index": 4,
+          "start": 399,
+          "end": 456,
+          "sha256": "36241d40f042c581999cf927bdd50ea08f09539cb0309e8f147875eb50d23ab0",
+          "hazards": [],
+          "text": "A missense mutation c.341A>G (E114G) was also identified."
+        },
+        {
+          "index": 5,
+          "start": 457,
+          "end": 645,
+          "sha256": "7f8938ebeedb4ceaac60b4f208b005cd24db1503566499a66cbb8e165ca700b8",
+          "hazards": [],
+          "text": "This finding expands the mutational spectrum of VS and provides further insight into its genetic basis, which may facilitate improved genetic screening and counseling of affected families."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42702049",
+      "pmid": "42702049",
+      "pmcid": "PMC13556929",
+      "title": "GJB2, a novel transcription target of HSF4, confers tumorigenic and metastatic phenotypes and sustains mitochondrial homeostasis in lung adenocarcinoma via the PI3K/AKT pathway.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13556929/",
+      "sha256": "659f72dbae838c63268f7cb9c0b7fae487938c877e91e41a7b807d7e793aaec5",
+      "retrieval_tier": "gene_context",
+      "text": "The ion channel gene GJB2 emerges as a therapeutic target for LUAD with significant prognostic value. Herein, the potential mechanisms of GJB2 were investigated. GJB2 expression was analyzed by bioinformatics, RT-qPCR and western blotting. In vitro functional assays and A549 xenografts detected the role of GJB2. The upstream mechanism of GJB2 was explored. GJB2 was up-regulated and associated with the poor overall survival of LUAD patients. GJB2 knockdown inhibited cell malignancy and impaired mitochondrial homeostasis.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 101,
+          "sha256": "5f5d49849798c8567d2db41ea1c8ca4941ce9d3a87f35fbbbc67476209ad4f41",
+          "hazards": [],
+          "text": "The ion channel gene GJB2 emerges as a therapeutic target for LUAD with significant prognostic value."
+        },
+        {
+          "index": 2,
+          "start": 102,
+          "end": 161,
+          "sha256": "5ee66bfb6c8ca0ed5b42a7ae2715a541bbaefe2f1ae035ed075ba05f74577d22",
+          "hazards": [],
+          "text": "Herein, the potential mechanisms of GJB2 were investigated."
+        },
+        {
+          "index": 3,
+          "start": 162,
+          "end": 239,
+          "sha256": "41469e7c9ee3598a1c2b752866a78bae613cbf141a2fb9bf5294438e0b54db60",
+          "hazards": [],
+          "text": "GJB2 expression was analyzed by bioinformatics, RT-qPCR and western blotting."
+        },
+        {
+          "index": 4,
+          "start": 240,
+          "end": 313,
+          "sha256": "9d180e6990afd5cd5a05392f8174fa2c742f74b193d5882aab8dda415cae1376",
+          "hazards": [],
+          "text": "In vitro functional assays and A549 xenografts detected the role of GJB2."
+        },
+        {
+          "index": 5,
+          "start": 314,
+          "end": 358,
+          "sha256": "84b12752d6a4087ab5b991ea72fe9953992633217a2914d31dded27ff718261f",
+          "hazards": [],
+          "text": "The upstream mechanism of GJB2 was explored."
+        },
+        {
+          "index": 6,
+          "start": 359,
+          "end": 444,
+          "sha256": "af2c751c06b249a7904fbbc3979f4a5e3352f7f8231c291166f5f9cf50df651c",
+          "hazards": [],
+          "text": "GJB2 was up-regulated and associated with the poor overall survival of LUAD patients."
+        },
+        {
+          "index": 7,
+          "start": 445,
+          "end": 525,
+          "sha256": "3412c965020d7c420319f060f0a47442626648f8daff2565c6c68e2964fc802a",
+          "hazards": [],
+          "text": "GJB2 knockdown inhibited cell malignancy and impaired mitochondrial homeostasis."
+        }
+      ]
+    }
+  ]
+}

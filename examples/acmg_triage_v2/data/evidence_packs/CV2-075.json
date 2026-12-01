@@ -1,0 +1,239 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-075",
+  "variant": {
+    "gene": "KCNQ1",
+    "transcript": "NM_000218.3",
+    "ensembl_transcript_id": "ENST00000155840",
+    "mane_select": "NM_000218.3",
+    "locus_grch38": "chr11:2570664:G>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.514G>A",
+    "hgvs_p": "p.Val172Met",
+    "protein_aliases": [
+      "p.Val172Met",
+      "Val172Met",
+      "V172M",
+      "p.V172M"
+    ],
+    "legacy_aliases": [
+      "NM_000218.3(KCNQ1):c.514G>A",
+      "V172M",
+      "V45M",
+      "V82M"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 3,
+    "total_exons": 16,
+    "cds_start": 514,
+    "cds_end": 514,
+    "protein_start": 172,
+    "protein_end": 172,
+    "domains": [
+      "1",
+      "6mie",
+      "6uzz",
+      "6v00",
+      "6v01",
+      "7xni"
+    ]
+  },
+  "disease": {
+    "name": "Long QT syndrome type 1",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "11-2570664-G-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.71,
+    "alphamissense_score": 0.1355,
+    "alphamissense_class": null,
+    "cadd_phred": 23.2,
+    "sift_score": 0.04,
+    "polyphen_score": 0.192,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:41299264",
+      "pmid": "41299264",
+      "pmcid": "PMC12659328",
+      "title": "Long QT syndrome type 1: clinical and functional characterization of KCNQ1 variant c.1111G &gt; C.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12659328/",
+      "sha256": "4c4e2a8c1ec22d3a4d03fd1e0ed237a51c8380db227b99c163df2fd50a5a6259",
+      "retrieval_tier": "gene_context",
+      "text": "BACKGROUND: Congenital long QT syndrome is a clinical disorder of genetic origin characterized by delayed repolarization of the myocardium, electrocardiographic QT prolongation, and increased risk of syncope, and sudden cardiac death due to polymorphic ventricular tachycardia. KCNQ1-related congenital long QT syndrome (LQT1) is the most prevalent of the long QT syndrome genetic subgroups and is typically caused by pathogenic missense or protein-truncating gene variants. Phenotypic features, computational analysis, and electrophysiological characterization of the variant are essential steps in assessing the pathogenicity of DNA variants and contribute to the future management of patients. METHODS: We report the results of the clinical evaluation of five Lithuanian families with a rare pathogenic heterozygous KCNQ1 variant c.1111G > C [p.(Ala371Pro)], including computational Kv7.1 protein structure analysis, molecular dynamics simulations, and electrophysiological characterization of the affected Kv7.1 channel. The sudden cardiac deaths of two females at the age of 34 years were reported in these families. Molecular dynamics simulations showed that the change p.Ala371Pro might disrupt the structure of the helix A in the Kv7.1 protein. CONCLUSIONS: This is the first functional description of the KCNQ1 variant c.1111G > C that causes LQT1 phenotypic features.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 277,
+          "sha256": "1e18f9dd3e650b4d62b103b7a3cbe09a54c78585982e580eb471feb981d2b455",
+          "hazards": [],
+          "text": "BACKGROUND: Congenital long QT syndrome is a clinical disorder of genetic origin characterized by delayed repolarization of the myocardium, electrocardiographic QT prolongation, and increased risk of syncope, and sudden cardiac death due to polymorphic ventricular tachycardia."
+        },
+        {
+          "index": 2,
+          "start": 278,
+          "end": 474,
+          "sha256": "f272ac6df765dfd5ee34788b1271823897fb18fd6f82fc0b442eb0b0295f3a7a",
+          "hazards": [],
+          "text": "KCNQ1-related congenital long QT syndrome (LQT1) is the most prevalent of the long QT syndrome genetic subgroups and is typically caused by pathogenic missense or protein-truncating gene variants."
+        },
+        {
+          "index": 3,
+          "start": 475,
+          "end": 696,
+          "sha256": "6552241d0e9805259cdcf932c961de593108bff6fa7257a85b0e4932f0a9c0c4",
+          "hazards": [],
+          "text": "Phenotypic features, computational analysis, and electrophysiological characterization of the variant are essential steps in assessing the pathogenicity of DNA variants and contribute to the future management of patients."
+        },
+        {
+          "index": 4,
+          "start": 697,
+          "end": 1024,
+          "sha256": "6d1b08949aecca90e42edd305fc807fbda5bdd422cd04b2743043fc788020e64",
+          "hazards": [],
+          "text": "METHODS: We report the results of the clinical evaluation of five Lithuanian families with a rare pathogenic heterozygous KCNQ1 variant c.1111G > C [p.(Ala371Pro)], including computational Kv7.1 protein structure analysis, molecular dynamics simulations, and electrophysiological characterization of the affected Kv7.1 channel."
+        },
+        {
+          "index": 5,
+          "start": 1025,
+          "end": 1121,
+          "sha256": "5c748ce0248941d6743660a14a294641ef998f9c1c302d8a9f403e646f237c62",
+          "hazards": [],
+          "text": "The sudden cardiac deaths of two females at the age of 34 years were reported in these families."
+        },
+        {
+          "index": 6,
+          "start": 1122,
+          "end": 1252,
+          "sha256": "8c0b4bd605cb7b5ed813848f70bba33591e880dabfeb80ed116632a5dfc3e68c",
+          "hazards": [],
+          "text": "Molecular dynamics simulations showed that the change p.Ala371Pro might disrupt the structure of the helix A in the Kv7.1 protein."
+        },
+        {
+          "index": 7,
+          "start": 1253,
+          "end": 1377,
+          "sha256": "0fb25462cc959afa111562d2ea1a94c793b49bbea5f473745f7f0a5f5446e396",
+          "hazards": [],
+          "text": "CONCLUSIONS: This is the first functional description of the KCNQ1 variant c.1111G > C that causes LQT1 phenotypic features."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42816482",
+      "pmid": "42816482",
+      "pmcid": "PMC13627702",
+      "title": "The SIMDA framework maps PIP2-binding sites regulating the KCNQ1 channel.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627702/",
+      "sha256": "ff8e9ef4f8691e8f94c26c48e005643b79951afdb3e51fa0e2c2305fb08d6ca6",
+      "retrieval_tier": "gene_context",
+      "text": "Voltage-gated potassium channel KCNQ1 (Kv7.1) underpins cardiac repolarization, epithelial ion transport, and inner ear function. Its versatility arises from interactions with KCNE proteins, calmodulin (CaM), and the lipid phosphatidylinositol 4,5-bisphosphate (PIP2), yet the molecular basis of PIP2 regulation remains incompletely understood. Here, we present the Stepwise Integrated Multi-scale Dynamics and Advanced Analysis (SIMDA) framework, which integrates coarse-grained and all-atom molecular dynamics, well-tempered metadynamics, and clustering and energy analyses. Over 2,000 µs of simulations across eight functional states find six recurrent PIP2 sites (C0-C5), each complex populating three to four. Sites C1 and C3 agree with experimental densities, whereas C0, C4, and C5 are forward predictions. KCNE3 stabilizes the primary C1 site by amplifying a C-terminal twist motion, while CaM tunes binding at C4 and C5. Interconnected transfer pathways form a dynamic circular route among sites.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 129,
+          "sha256": "577f892d84e745a79ff0a80d73e62f7e95ae65d5c0992ff3266479f614939854",
+          "hazards": [],
+          "text": "Voltage-gated potassium channel KCNQ1 (Kv7.1) underpins cardiac repolarization, epithelial ion transport, and inner ear function."
+        },
+        {
+          "index": 2,
+          "start": 130,
+          "end": 344,
+          "sha256": "46317e10ffe8d482ed8e3ee6fcdd6b0b1e630ab3b86cd8fa6e2346354e70b25f",
+          "hazards": [],
+          "text": "Its versatility arises from interactions with KCNE proteins, calmodulin (CaM), and the lipid phosphatidylinositol 4,5-bisphosphate (PIP2), yet the molecular basis of PIP2 regulation remains incompletely understood."
+        },
+        {
+          "index": 3,
+          "start": 345,
+          "end": 576,
+          "sha256": "b1d753a90efd56a4acb2ac1523a12a9b85794e4385380f0df87e76922e4ede72",
+          "hazards": [],
+          "text": "Here, we present the Stepwise Integrated Multi-scale Dynamics and Advanced Analysis (SIMDA) framework, which integrates coarse-grained and all-atom molecular dynamics, well-tempered metadynamics, and clustering and energy analyses."
+        },
+        {
+          "index": 4,
+          "start": 577,
+          "end": 714,
+          "sha256": "5386031e00793fce466db96a0531be1497036f40455beb65bcae0ac468402388",
+          "hazards": [],
+          "text": "Over 2,000 µs of simulations across eight functional states find six recurrent PIP2 sites (C0-C5), each complex populating three to four."
+        },
+        {
+          "index": 5,
+          "start": 715,
+          "end": 813,
+          "sha256": "a20cafb7386ce716b079638a3b38ccb636b685d2360bdfda054814783ea14c55",
+          "hazards": [],
+          "text": "Sites C1 and C3 agree with experimental densities, whereas C0, C4, and C5 are forward predictions."
+        },
+        {
+          "index": 6,
+          "start": 814,
+          "end": 929,
+          "sha256": "6441e8fc933744588db7c3cba3aa28aee848d508edc977495908cba583bbd73f",
+          "hazards": [],
+          "text": "KCNE3 stabilizes the primary C1 site by amplifying a C-terminal twist motion, while CaM tunes binding at C4 and C5."
+        },
+        {
+          "index": 7,
+          "start": 930,
+          "end": 1005,
+          "sha256": "58eca58c2ad5c7279427135f3e79dfd151a613ea6d1bedb1a7b4c27fa85eae3f",
+          "hazards": [],
+          "text": "Interconnected transfer pathways form a dynamic circular route among sites."
+        }
+      ]
+    }
+  ]
+}

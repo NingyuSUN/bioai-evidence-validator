@@ -1,0 +1,236 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-067",
+  "variant": {
+    "gene": "GJB2",
+    "transcript": "NM_004004.6",
+    "ensembl_transcript_id": "ENST00000382848",
+    "mane_select": "NM_004004.6",
+    "locus_grch38": "chr13:20189066:C>G",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.516G>C",
+    "hgvs_p": "p.Trp172Cys",
+    "protein_aliases": [
+      "p.Trp172Cys",
+      "Trp172Cys",
+      "W172C",
+      "p.W172C"
+    ],
+    "legacy_aliases": [
+      "W172C"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 2,
+    "total_exons": 2,
+    "cds_start": 516,
+    "cds_end": 516,
+    "protein_start": 172,
+    "protein_end": 172,
+    "domains": [
+      "1",
+      "2zw3",
+      "3iz1",
+      "3iz2",
+      "5er7",
+      "5era"
+    ]
+  },
+  "disease": {
+    "name": "Nonsyndromic genetic hearing loss",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "13-20189066-C-G",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.687,
+    "alphamissense_score": 0.8962,
+    "alphamissense_class": null,
+    "cadd_phred": 24.1,
+    "sift_score": 0.0,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:33466560",
+      "pmid": "33466560",
+      "pmcid": "PMC7824951",
+      "title": "Functional Evaluation of a Rare Variant c.516G>C (p.Trp172Cys) in the GJB2 (Connexin 26) Gene Associated with Nonsyndromic Hearing Loss.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2021,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7824951/",
+      "sha256": "25ca601231ebef65177ae16af0b40f1afc5dba7cedd00b69dd935a29ecc36c00",
+      "retrieval_tier": "allele_specific",
+      "text": "Mutations in the GJB2 gene encoding transmembrane protein connexin 26 (Cx26) are the most common cause for hearing loss worldwide. Cx26 plays a crucial role in the ionic and metabolic homeostasis in the inner ear, indispensable for normal hearing process. Different pathogenic mutations in the GJB2 gene can affect all stages of the Cx26 life cycle and result in nonsyndromic autosomal recessive (DFNB1) or dominant (DFNA3) deafness and syndromes associating hearing loss with skin disorders. This study aims to elucidate the functional consequences of a rare GJB2 variant c.516G>C (p.Trp172Cys) found with high frequency in deaf patients from indigenous populations of Southern Siberia (Russia). The substitution c.516G>C leads to the replacement of tryptophan at a conserved amino acid position 172 with cysteine (p.Trp172Cys) in the second extracellular loop of Cx26 protein. We analyzed the subcellular localization of mutant Cx26-p.Trp172Cys protein by immunocytochemistry and the hemichannels permeability by dye loading assay. The GJB2 knockout HeLa cell line has been generated using CRISPR/Cas9 genome editing tool.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 130,
+          "sha256": "6700435e2389206b0f80b990950705a7b0aae4a28c667f75febecdba84507f0f",
+          "hazards": [],
+          "text": "Mutations in the GJB2 gene encoding transmembrane protein connexin 26 (Cx26) are the most common cause for hearing loss worldwide."
+        },
+        {
+          "index": 2,
+          "start": 131,
+          "end": 255,
+          "sha256": "9ff27313e37afc428de52cb8391da01913821ee4e8422ea30b9f4f202e2081d8",
+          "hazards": [],
+          "text": "Cx26 plays a crucial role in the ionic and metabolic homeostasis in the inner ear, indispensable for normal hearing process."
+        },
+        {
+          "index": 3,
+          "start": 256,
+          "end": 492,
+          "sha256": "f574bcffa2cbf568b77f1baf57370e616fe6f1c66551f4eaae97206cf3c4dd1a",
+          "hazards": [],
+          "text": "Different pathogenic mutations in the GJB2 gene can affect all stages of the Cx26 life cycle and result in nonsyndromic autosomal recessive (DFNB1) or dominant (DFNA3) deafness and syndromes associating hearing loss with skin disorders."
+        },
+        {
+          "index": 4,
+          "start": 493,
+          "end": 696,
+          "sha256": "96c12487680cef22aabab9eb089ed3fd87fbd84980a950ff6d177e18294a844b",
+          "hazards": [],
+          "text": "This study aims to elucidate the functional consequences of a rare GJB2 variant c.516G>C (p.Trp172Cys) found with high frequency in deaf patients from indigenous populations of Southern Siberia (Russia)."
+        },
+        {
+          "index": 5,
+          "start": 697,
+          "end": 878,
+          "sha256": "ef943f6b2c2a0f3fc56374678a1afc66c05293f786197a05d0a7850be0ca585e",
+          "hazards": [],
+          "text": "The substitution c.516G>C leads to the replacement of tryptophan at a conserved amino acid position 172 with cysteine (p.Trp172Cys) in the second extracellular loop of Cx26 protein."
+        },
+        {
+          "index": 6,
+          "start": 879,
+          "end": 1033,
+          "sha256": "fccb577d28f3fa72b91919ccee203c9d78d91064700ec6983c8a01c2911914f6",
+          "hazards": [],
+          "text": "We analyzed the subcellular localization of mutant Cx26-p.Trp172Cys protein by immunocytochemistry and the hemichannels permeability by dye loading assay."
+        },
+        {
+          "index": 7,
+          "start": 1034,
+          "end": 1124,
+          "sha256": "e6fb00b4e5bf48359a09e21b7711135e8cb46cd9c4e2f1e975bb925e436c1d13",
+          "hazards": [],
+          "text": "The GJB2 knockout HeLa cell line has been generated using CRISPR/Cas9 genome editing tool."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:31195736",
+      "pmid": "31195736",
+      "pmcid": "PMC6627114",
+      "title": "Unique Mutational Spectrum of the GJB2 Gene and its Pathogenic Contribution to Deafness in Tuvinians (Southern Siberia, Russia): A High Prevalence of Rare Variant c.516G>C (p.Trp172Cys).",
+      "journal": "PubMed Indexed Journal",
+      "year": 2019,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6627114/",
+      "sha256": "dc64519f0d784351c6785ccbbb4198649cc71badacd7431ef2d9442beda8c92f",
+      "retrieval_tier": "allele_specific",
+      "text": "Mutations in the GJB2 gene are the main cause for nonsyndromic autosomal recessive deafness 1A (DFNB1A) in many populations. GJB2 mutational spectrum and pathogenic contribution are widely varying in different populations. Significant efforts have been made worldwide to define DFNB1A molecular epidemiology, but this issue still remains open for some populations. The main aim of study is to estimate the DFNB1A prevalence and GJB2 mutational spectrum in Tuvinians-an indigenous population of the Tyva Republic (Southern Siberia, Russia). Sanger sequencing was applied to analysis of coding (exon 2) and non-coding regions of GJB2 in a cohort of Tuvinian patients with hearing impairments ( n = 220) and ethnically matched controls ( n = 157). Diagnosis of DFNB1A was established for 22.3% patients (28.8% of familial vs 18.6% of sporadic cases). Our results support that patients with monoallelic GJB2 mutations (8.2%) are coincidental carriers.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 124,
+          "sha256": "0d53a1870c4be135325101e36e6d2c7218bc1b1f2f1e10147ffc50389191ff84",
+          "hazards": [],
+          "text": "Mutations in the GJB2 gene are the main cause for nonsyndromic autosomal recessive deafness 1A (DFNB1A) in many populations."
+        },
+        {
+          "index": 2,
+          "start": 125,
+          "end": 222,
+          "sha256": "0a52d5f1085599816d8283cdd9c6f399363969dc1ed1c3806a1199b9b56389dd",
+          "hazards": [],
+          "text": "GJB2 mutational spectrum and pathogenic contribution are widely varying in different populations."
+        },
+        {
+          "index": 3,
+          "start": 223,
+          "end": 364,
+          "sha256": "5cd5df4977363db18cd5f55727c07b8472c8edccf031b24861e190125e0b3218",
+          "hazards": [],
+          "text": "Significant efforts have been made worldwide to define DFNB1A molecular epidemiology, but this issue still remains open for some populations."
+        },
+        {
+          "index": 4,
+          "start": 365,
+          "end": 539,
+          "sha256": "025857f217913bb2a8773be755903925764f664ebf501017ca82949542e90157",
+          "hazards": [],
+          "text": "The main aim of study is to estimate the DFNB1A prevalence and GJB2 mutational spectrum in Tuvinians-an indigenous population of the Tyva Republic (Southern Siberia, Russia)."
+        },
+        {
+          "index": 5,
+          "start": 540,
+          "end": 744,
+          "sha256": "71c6615a6b3f912f15e5d45c13d34052c97fb315d755f968be6daf39c7178416",
+          "hazards": [],
+          "text": "Sanger sequencing was applied to analysis of coding (exon 2) and non-coding regions of GJB2 in a cohort of Tuvinian patients with hearing impairments ( n = 220) and ethnically matched controls ( n = 157)."
+        },
+        {
+          "index": 6,
+          "start": 745,
+          "end": 847,
+          "sha256": "254960934ee0183584f4517a1adccab9dd81e6516a9cbeb045f9e44de2399152",
+          "hazards": [],
+          "text": "Diagnosis of DFNB1A was established for 22.3% patients (28.8% of familial vs 18.6% of sporadic cases)."
+        },
+        {
+          "index": 7,
+          "start": 848,
+          "end": 947,
+          "sha256": "26bd05425b91070cf8ef4cec055502cd9431ad6894c7d942b2da59491c65200c",
+          "hazards": [],
+          "text": "Our results support that patients with monoallelic GJB2 mutations (8.2%) are coincidental carriers."
+        }
+      ]
+    }
+  ]
+}

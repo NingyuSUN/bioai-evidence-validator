@@ -1,0 +1,239 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-162",
+  "variant": {
+    "gene": "PTEN",
+    "transcript": "NM_000314.8",
+    "ensembl_transcript_id": "ENST00000371953",
+    "mane_select": "NM_000314.8",
+    "locus_grch38": "chr10:87933159:A>G",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.400A>G",
+    "hgvs_p": "p.Met134Val",
+    "protein_aliases": [
+      "p.Met134Val",
+      "Met134Val",
+      "M134V",
+      "p.M134V"
+    ],
+    "legacy_aliases": [
+      "NM_000314.8(PTEN):c.400A>G",
+      "p.Met134Val",
+      "M134V",
+      "M307V"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 5,
+    "total_exons": 9,
+    "cds_start": 400,
+    "cds_end": 400,
+    "protein_start": 134,
+    "protein_end": 134,
+    "domains": [
+      "1d5r",
+      "3",
+      "5bug",
+      "5bzx",
+      "5bzz",
+      "7jtx"
+    ]
+  },
+  "disease": {
+    "name": "PTEN hamartoma tumor syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "10-87933159-A-G",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.86,
+    "alphamissense_score": 0.9721,
+    "alphamissense_class": null,
+    "cadd_phred": 28.4,
+    "sift_score": 0.0,
+    "polyphen_score": 0.978,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:42548909",
+      "pmid": "42548909",
+      "pmcid": "PMC13430043",
+      "title": "PTEN Loss in Triple-Negative Breast Cancer: Integrative Molecular and Clinicopathological Insights.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13430043/",
+      "sha256": "30dc3e0108f186173ef35d40a68edcc98afb230e163762cdd0cacbb69b4df0c6",
+      "retrieval_tier": "gene_context",
+      "text": "Background Phosphatase and tensin homolog (PTEN) is a key tumor suppressor gene that negatively regulates the PI3K/AKT pathway. PTEN deficiency is the most frequent molecular alteration in triple-negative breast cancer (TNBC); however, the relationship between PTEN protein loss and underlying genomic alterations remains incompletely understood. Methods Fifty TNBC cases were evaluated for PTEN protein expression by immunohistochemistry on tissue microarrays. PTEN hotspot mutations (Exons 1, 5, 7, and 9) were analyzed using Sanger sequencing, whereas copy number alterations were assessed by multiplex ligation-dependent probe amplification (MLPA) assay. PTEN alterations were correlated with clinicopathological characteristics. External validation of PTEN mRNA and protein expression and prognostic significance was performed using publicly available TCGA/CPTAC datasets and Kaplan-Meier plotter. Results PTEN protein loss was observed in 41/50 TNBC cases (82%), indicating that PTEN deficiency is a frequent event in this subtype.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 127,
+          "sha256": "4048719fc7c02bc5c071881fb4527ee5cd527ed29ef7c5449cc87ed9a9fe894b",
+          "hazards": [],
+          "text": "Background Phosphatase and tensin homolog (PTEN) is a key tumor suppressor gene that negatively regulates the PI3K/AKT pathway."
+        },
+        {
+          "index": 2,
+          "start": 128,
+          "end": 346,
+          "sha256": "fc450bd6bff101b1803f3648acd2dd6c365cea3447ddbbfd5bd3bde43f538602",
+          "hazards": [],
+          "text": "PTEN deficiency is the most frequent molecular alteration in triple-negative breast cancer (TNBC); however, the relationship between PTEN protein loss and underlying genomic alterations remains incompletely understood."
+        },
+        {
+          "index": 3,
+          "start": 347,
+          "end": 461,
+          "sha256": "9fdfea593333631b3cc8ea1e1a81ad5dfc4165c895579daef9e0298d6629e299",
+          "hazards": [],
+          "text": "Methods Fifty TNBC cases were evaluated for PTEN protein expression by immunohistochemistry on tissue microarrays."
+        },
+        {
+          "index": 4,
+          "start": 462,
+          "end": 658,
+          "sha256": "ba09f24f174ab55ce0a3e4c082de8bbc99ef6da9666907e100b67e255094e882",
+          "hazards": [],
+          "text": "PTEN hotspot mutations (Exons 1, 5, 7, and 9) were analyzed using Sanger sequencing, whereas copy number alterations were assessed by multiplex ligation-dependent probe amplification (MLPA) assay."
+        },
+        {
+          "index": 5,
+          "start": 659,
+          "end": 733,
+          "sha256": "7d097f798b71490930de8fffd1bbd627b549018f5e21b54dc178a9f8205e7084",
+          "hazards": [],
+          "text": "PTEN alterations were correlated with clinicopathological characteristics."
+        },
+        {
+          "index": 6,
+          "start": 734,
+          "end": 902,
+          "sha256": "a278aa4df037585d9f3688058d59fbc777485ae626686eed3397057ec2d13b55",
+          "hazards": [],
+          "text": "External validation of PTEN mRNA and protein expression and prognostic significance was performed using publicly available TCGA/CPTAC datasets and Kaplan-Meier plotter."
+        },
+        {
+          "index": 7,
+          "start": 903,
+          "end": 1037,
+          "sha256": "308b17313035a6bfc54efe098b5b0598d29e55a3c7eef435523cc5f05fcbf2c7",
+          "hazards": [],
+          "text": "Results PTEN protein loss was observed in 41/50 TNBC cases (82%), indicating that PTEN deficiency is a frequent event in this subtype."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42930168",
+      "pmid": "42930168",
+      "pmcid": "PMC13703249",
+      "title": "Targeted Hotspot Mutation Analysis of KRAS, TP53, and PTEN in Endometrial Cancer Revealed by Next-Generation Sequencing.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13703249/",
+      "sha256": "d05423339ecbb4d64a243a5d95103238d019746701e13abc156ab6c97930fc44",
+      "retrieval_tier": "gene_context",
+      "text": "Endometrial cancer (EC) is a heterogeneous malignancy characterized by diverse molecular and clinicopathological features. This study investigated somatic mutations in three hotspot-region genes commonly implicated in EC pathogenesis (KRAS, TP53, PTEN) and their associations with clinical characteristics and biomarkers, rather than comprehensive genomic profiling. Targeted next-generation sequencing (NGS) was used to analyze hotspot regions of KRAS (exons 2 and 4), TP53 (exons 4 and 7), and PTEN (exon 2), while mutation parameters, including mutant allele frequency (MAF), allelic depth, and variant frequency, were assessed alongside clinicopathological data. Pathogenic KRAS missense mutations (p.G12D and p.A146V), TP53 missense (p.G245C) and stop-gain (p.W91*) variants, and a pathogenic PTEN mutation (p.D52Y) were identified, with MAF values ranging from 36.2% to 77.1%. One patient also exhibited microsatellite instability-high (MSI-H) status. Serum CA125 concentrations were significantly higher in serous carcinoma than in endometrioid carcinoma and non-malignant cases, suggesting potential prognostic rather than diagnostic value. This suggests an association between CA125 levels and histological subtype rather than diagnostic or prognostic value, as this study did not evaluate survival, recurrence, or longitudinal outcomes.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 122,
+          "sha256": "f769591d87998831859cf4a4b5a016548796455598d15f6559b872b94c46f1ea",
+          "hazards": [],
+          "text": "Endometrial cancer (EC) is a heterogeneous malignancy characterized by diverse molecular and clinicopathological features."
+        },
+        {
+          "index": 2,
+          "start": 123,
+          "end": 366,
+          "sha256": "32f4ddc64128aca3f5f57bc2adabb23789217526ccd0d774a2fb9259549bc8bf",
+          "hazards": [],
+          "text": "This study investigated somatic mutations in three hotspot-region genes commonly implicated in EC pathogenesis (KRAS, TP53, PTEN) and their associations with clinical characteristics and biomarkers, rather than comprehensive genomic profiling."
+        },
+        {
+          "index": 3,
+          "start": 367,
+          "end": 666,
+          "sha256": "7fb21c2ed1a7516f947ba930b814aa77daec886429dc4d27747a7754eafbcfb4",
+          "hazards": [],
+          "text": "Targeted next-generation sequencing (NGS) was used to analyze hotspot regions of KRAS (exons 2 and 4), TP53 (exons 4 and 7), and PTEN (exon 2), while mutation parameters, including mutant allele frequency (MAF), allelic depth, and variant frequency, were assessed alongside clinicopathological data."
+        },
+        {
+          "index": 4,
+          "start": 667,
+          "end": 882,
+          "sha256": "fa8ad026d6a97cedea15ec50ed6ebaf522e38382964985c91331eaead2f86eb6",
+          "hazards": [],
+          "text": "Pathogenic KRAS missense mutations (p.G12D and p.A146V), TP53 missense (p.G245C) and stop-gain (p.W91*) variants, and a pathogenic PTEN mutation (p.D52Y) were identified, with MAF values ranging from 36.2% to 77.1%."
+        },
+        {
+          "index": 5,
+          "start": 883,
+          "end": 957,
+          "sha256": "d06b92f2e10bf66efe1ccf36488bdefbf00bffd00adad2a5fbdbdb367ac000ae",
+          "hazards": [],
+          "text": "One patient also exhibited microsatellite instability-high (MSI-H) status."
+        },
+        {
+          "index": 6,
+          "start": 958,
+          "end": 1148,
+          "sha256": "f0c84a68938e605379c35f27333920d2855e610b8b309008753060a6621b890b",
+          "hazards": [],
+          "text": "Serum CA125 concentrations were significantly higher in serous carcinoma than in endometrioid carcinoma and non-malignant cases, suggesting potential prognostic rather than diagnostic value."
+        },
+        {
+          "index": 7,
+          "start": 1149,
+          "end": 1346,
+          "sha256": "f2c924d5fd45203e23c6463c45f5bed710ce46ca66f33d9689c3fccbfabe27cc",
+          "hazards": [],
+          "text": "This suggests an association between CA125 levels and histological subtype rather than diagnostic or prognostic value, as this study did not evaluate survival, recurrence, or longitudinal outcomes."
+        }
+      ]
+    }
+  ]
+}

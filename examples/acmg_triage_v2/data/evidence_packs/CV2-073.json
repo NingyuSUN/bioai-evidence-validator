@@ -1,0 +1,222 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-073",
+  "variant": {
+    "gene": "KCNQ1",
+    "transcript": "NM_000218.3",
+    "ensembl_transcript_id": "ENST00000155840",
+    "mane_select": "NM_000218.3",
+    "locus_grch38": "chr11:2528019:G>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.477+1G>A",
+    "hgvs_p": null,
+    "protein_aliases": [],
+    "legacy_aliases": [],
+    "consequence": "canonical_splice",
+    "vep_consequence_terms": [
+      "splice_donor_variant"
+    ],
+    "exon_number": null,
+    "total_exons": null,
+    "cds_start": null,
+    "cds_end": null,
+    "protein_start": null,
+    "protein_end": null,
+    "domains": []
+  },
+  "disease": {
+    "name": "Long QT syndrome type 1",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "11-2528019-G-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 17,
+    "overall_an": 1610662,
+    "overall_af": 1.055e-05,
+    "popmax_population": "nfe",
+    "popmax_ac": 16,
+    "popmax_an": 1177494,
+    "popmax_af": 1.359e-05,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 74852,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60012,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 44872,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 16,
+        "an": 1177494,
+        "af": 1.359e-05
+      },
+      "sas": {
+        "ac": 0,
+        "an": 91034,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": null,
+    "alphamissense_class": null,
+    "cadd_phred": 32.0,
+    "sift_score": null,
+    "polyphen_score": null,
+    "spliceai_max_ds": 1.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:41013213",
+      "pmid": "41013213",
+      "pmcid": "PMC12465144",
+      "title": "Spectrum of genetic variants detected in children tested for long QT syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465144/",
+      "sha256": "e26d4f4111a0fafd7ddf27463096333f95ae77f2b712e4347a67bad9f31b352a",
+      "retrieval_tier": "allele_specific",
+      "text": "We analysed data from 172 unrelated probands who underwent genetic testing for LQTS. The patients were equally distributed by sex, with more than half of them (67%, 116/172) being of adolescent age (Table 1). A broad spectrum of clinical presentations characterised the cohort. The most common clinical symptom was syncope without stress (17%, 29/172), followed by heart palpitations (16%, 28/172), and chest pain (12%, 20/172), while other non-cardiovascular symptoms were present less frequently. In addition, 2% (3/172) experienced cardiac-respiratory arrest, of which one patient was found carrying a pathogentic variant (c.477+1G>A) in KCNQ1. Symptomatic patients accounted for 45% (77/172) of the sample. No statistically significant difference was found between patients in the genetic positive and negative groups in terms of their symptoms.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 84,
+          "sha256": "2150f2a7b91ca3fa59122394be200877c72645d24c434fe410c2ac42cd31436e",
+          "hazards": [],
+          "text": "We analysed data from 172 unrelated probands who underwent genetic testing for LQTS."
+        },
+        {
+          "index": 2,
+          "start": 85,
+          "end": 208,
+          "sha256": "a168eb939287912c71609d53345b4b3638b775548cef7f0dd83113b2de8409b2",
+          "hazards": [],
+          "text": "The patients were equally distributed by sex, with more than half of them (67%, 116/172) being of adolescent age (Table 1)."
+        },
+        {
+          "index": 3,
+          "start": 209,
+          "end": 277,
+          "sha256": "9cbd49b9dd89316e7010b3c5346887e15d1d8d4459d3a560decc1fede88533f9",
+          "hazards": [],
+          "text": "A broad spectrum of clinical presentations characterised the cohort."
+        },
+        {
+          "index": 4,
+          "start": 278,
+          "end": 498,
+          "sha256": "6e0681ac679bd13e6b2f6f2786438d198cdcf449131e3a9491118e95dd7ef87c",
+          "hazards": [],
+          "text": "The most common clinical symptom was syncope without stress (17%, 29/172), followed by heart palpitations (16%, 28/172), and chest pain (12%, 20/172), while other non-cardiovascular symptoms were present less frequently."
+        },
+        {
+          "index": 5,
+          "start": 499,
+          "end": 647,
+          "sha256": "0c7eab1b472d5e3b92993dd318cee503105ddf1da3faad5efc77d361359d44d1",
+          "hazards": [],
+          "text": "In addition, 2% (3/172) experienced cardiac-respiratory arrest, of which one patient was found carrying a pathogentic variant (c.477+1G>A) in KCNQ1."
+        },
+        {
+          "index": 6,
+          "start": 648,
+          "end": 710,
+          "sha256": "4234d73b7f1c2a26602f452d62570f604c3677f45e204d241a8d269b7fbc2351",
+          "hazards": [],
+          "text": "Symptomatic patients accounted for 45% (77/172) of the sample."
+        },
+        {
+          "index": 7,
+          "start": 711,
+          "end": 849,
+          "sha256": "9715cbaae16949e86f865b45f77a9dcf1d86bb9f080e66901551463cda8ca2ca",
+          "hazards": [],
+          "text": "No statistically significant difference was found between patients in the genetic positive and negative groups in terms of their symptoms."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41299264",
+      "pmid": "41299264",
+      "pmcid": "PMC12659328",
+      "title": "Long QT syndrome type 1: clinical and functional characterization of KCNQ1 variant c.1111G &gt; C.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12659328/",
+      "sha256": "4c4e2a8c1ec22d3a4d03fd1e0ed237a51c8380db227b99c163df2fd50a5a6259",
+      "retrieval_tier": "gene_context",
+      "text": "BACKGROUND: Congenital long QT syndrome is a clinical disorder of genetic origin characterized by delayed repolarization of the myocardium, electrocardiographic QT prolongation, and increased risk of syncope, and sudden cardiac death due to polymorphic ventricular tachycardia. KCNQ1-related congenital long QT syndrome (LQT1) is the most prevalent of the long QT syndrome genetic subgroups and is typically caused by pathogenic missense or protein-truncating gene variants. Phenotypic features, computational analysis, and electrophysiological characterization of the variant are essential steps in assessing the pathogenicity of DNA variants and contribute to the future management of patients. METHODS: We report the results of the clinical evaluation of five Lithuanian families with a rare pathogenic heterozygous KCNQ1 variant c.1111G > C [p.(Ala371Pro)], including computational Kv7.1 protein structure analysis, molecular dynamics simulations, and electrophysiological characterization of the affected Kv7.1 channel. The sudden cardiac deaths of two females at the age of 34 years were reported in these families. Molecular dynamics simulations showed that the change p.Ala371Pro might disrupt the structure of the helix A in the Kv7.1 protein. CONCLUSIONS: This is the first functional description of the KCNQ1 variant c.1111G > C that causes LQT1 phenotypic features.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 277,
+          "sha256": "1e18f9dd3e650b4d62b103b7a3cbe09a54c78585982e580eb471feb981d2b455",
+          "hazards": [],
+          "text": "BACKGROUND: Congenital long QT syndrome is a clinical disorder of genetic origin characterized by delayed repolarization of the myocardium, electrocardiographic QT prolongation, and increased risk of syncope, and sudden cardiac death due to polymorphic ventricular tachycardia."
+        },
+        {
+          "index": 2,
+          "start": 278,
+          "end": 474,
+          "sha256": "f272ac6df765dfd5ee34788b1271823897fb18fd6f82fc0b442eb0b0295f3a7a",
+          "hazards": [],
+          "text": "KCNQ1-related congenital long QT syndrome (LQT1) is the most prevalent of the long QT syndrome genetic subgroups and is typically caused by pathogenic missense or protein-truncating gene variants."
+        },
+        {
+          "index": 3,
+          "start": 475,
+          "end": 696,
+          "sha256": "6552241d0e9805259cdcf932c961de593108bff6fa7257a85b0e4932f0a9c0c4",
+          "hazards": [],
+          "text": "Phenotypic features, computational analysis, and electrophysiological characterization of the variant are essential steps in assessing the pathogenicity of DNA variants and contribute to the future management of patients."
+        },
+        {
+          "index": 4,
+          "start": 697,
+          "end": 1024,
+          "sha256": "6d1b08949aecca90e42edd305fc807fbda5bdd422cd04b2743043fc788020e64",
+          "hazards": [],
+          "text": "METHODS: We report the results of the clinical evaluation of five Lithuanian families with a rare pathogenic heterozygous KCNQ1 variant c.1111G > C [p.(Ala371Pro)], including computational Kv7.1 protein structure analysis, molecular dynamics simulations, and electrophysiological characterization of the affected Kv7.1 channel."
+        },
+        {
+          "index": 5,
+          "start": 1025,
+          "end": 1121,
+          "sha256": "5c748ce0248941d6743660a14a294641ef998f9c1c302d8a9f403e646f237c62",
+          "hazards": [],
+          "text": "The sudden cardiac deaths of two females at the age of 34 years were reported in these families."
+        },
+        {
+          "index": 6,
+          "start": 1122,
+          "end": 1252,
+          "sha256": "8c0b4bd605cb7b5ed813848f70bba33591e880dabfeb80ed116632a5dfc3e68c",
+          "hazards": [],
+          "text": "Molecular dynamics simulations showed that the change p.Ala371Pro might disrupt the structure of the helix A in the Kv7.1 protein."
+        },
+        {
+          "index": 7,
+          "start": 1253,
+          "end": 1377,
+          "sha256": "0fb25462cc959afa111562d2ea1a94c793b49bbea5f473745f7f0a5f5446e396",
+          "hazards": [],
+          "text": "CONCLUSIONS: This is the first functional description of the KCNQ1 variant c.1111G > C that causes LQT1 phenotypic features."
+        }
+      ]
+    }
+  ]
+}

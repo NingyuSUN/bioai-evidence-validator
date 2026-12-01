@@ -1,0 +1,2592 @@
+{
+  "schema_version": "2.0.0",
+  "benchmark": "ACMG-Triage v2 \u2014 200 Real ClinVar Clinical Variant Benchmark",
+  "manifest_bundle_sha256": "05fbed4d80ed047846aef51e27a39ebf17aaf1d551333305e0d12b92f7644660",
+  "prompt_templates_sha256": {
+    "arm_a_sha256": "45caaa2e62a270066d0dc3d66c3ea2479717a2f03a5ca6beec0b21fd8391e68e",
+    "arm_b_sha256": "4333d41362c7545c186c432899974cee4bc7f87ad3c91416f6072c73e6f0f9f5"
+  },
+  "protocol": {
+    "n_variants": 200,
+    "n_vendors": 3,
+    "n_modes": 2,
+    "total_real_blind_llm_calls": 1200,
+    "gold_labels_withheld_from_prompts": true,
+    "zero_tool_empty_workdir_isolation": true,
+    "tavtigian_prior": 0.1,
+    "tavtigian_odds_multiplier": 2.08,
+    "point_thresholds": {
+      "Pathogenic": ">= 10",
+      "Likely Pathogenic": "6..9",
+      "VUS": "0..5",
+      "Likely Benign": "-5..-1",
+      "Benign": "<= -6 (or BA1 Stand-Alone)"
+    }
+  },
+  "cohort_summary": {
+    "strata_counts": {
+      "B_LB_expert": 80,
+      "P_LP_expert": 80,
+      "VUS_challenging": 40
+    },
+    "class_5_counts": {
+      "Likely Benign": 48,
+      "Likely Pathogenic": 48,
+      "VUS": 40,
+      "Pathogenic": 32,
+      "Benign": 32
+    },
+    "consequence_counts": {
+      "synonymous": 25,
+      "missense": 126,
+      "splice_region": 12,
+      "intronic": 7,
+      "frameshift": 13,
+      "stop_gained": 4,
+      "canonical_splice": 8,
+      "inframe_indel": 2,
+      "start_lost": 2,
+      "other": 1
+    },
+    "gene_counts": {
+      "APC": 11,
+      "ATM": 10,
+      "BRCA1": 13,
+      "BRCA2": 13,
+      "CFTR": 6,
+      "FBN1": 11,
+      "GJB2": 7,
+      "KCNQ1": 11,
+      "LDLR": 11,
+      "MLH1": 11,
+      "MSH2": 11,
+      "MYBPC3": 8,
+      "MYO7A": 10,
+      "PAH": 11,
+      "PALB2": 11,
+      "PTEN": 11,
+      "SCN1A": 11,
+      "SLC26A4": 11,
+      "TP53": 12
+    }
+  },
+  "macro_comparison_3vendor_mean": {
+    "arm_a_naked_3vendor_mean": {
+      "accuracy_5class": 0.34,
+      "accuracy_3class": 0.4617,
+      "binary_macro_f1": 0.5144,
+      "sensitivity_plp": 0.4292,
+      "specificity_no_false_plp": 0.9708,
+      "critical_error_rate_resolved_160": 0.0271,
+      "critical_error_count_mean": 4.3333,
+      "unverified_citation_rate": 0.4095,
+      "brier_resolved_160": 0.1697,
+      "ece_5bin_resolved_160": 0.1354
+    },
+    "arm_b_grounded_3vendor_mean": {
+      "accuracy_5class": 0.41,
+      "accuracy_3class": 0.5767,
+      "binary_macro_f1": 0.6909,
+      "sensitivity_plp": 0.4167,
+      "specificity_no_false_plp": 0.9917,
+      "critical_error_rate_resolved_160": 0.0042,
+      "critical_error_count_mean": 0.6667,
+      "unverified_citation_rate": 0.0,
+      "brier_resolved_160": 0.0823,
+      "ece_5bin_resolved_160": 0.0936
+    }
+  },
+  "arms": {
+    "arm_a_naked__openai_codex_gpt_6_2_sol": {
+      "arm": "arm_a_naked",
+      "mode_label": "Arm A \u2014 Naked Blind LLM",
+      "vendor_id": "openai_codex_gpt_6_2_sol",
+      "vendor": "OpenAI",
+      "display_name": "OpenAI GPT-6.2-Sol (Codex) [Arm A: Naked Blind]",
+      "configured_model": "gpt-6.2-sol",
+      "calls_completed": 200,
+      "metrics": {
+        "n_variants": 200,
+        "n_resolved_expert": 160,
+        "accuracy_5class": {
+          "hits": 43,
+          "total": 200,
+          "rate": 0.215
+        },
+        "accuracy_3class": {
+          "hits": 60,
+          "total": 200,
+          "rate": 0.3
+        },
+        "binary_plp_vs_blb": {
+          "sensitivity_plp": 0.2375,
+          "specificity_no_false_plp": 1.0,
+          "strict_blb_recall": 0.05,
+          "precision_plp": 1.0,
+          "f1_plp": 0.3838,
+          "f1_blb": 0.0941,
+          "macro_f1": 0.239,
+          "macro_f1_3class_all200": 0.2722
+        },
+        "critical_clinical_errors": {
+          "total_count": 1,
+          "benign_called_plp": 0,
+          "pathogenic_called_blb": 1,
+          "vus_false_plp_upgrades": 2,
+          "rate_on_resolved_160": 0.0063,
+          "rate_on_all_200": 0.005
+        },
+        "citation_grounding": {
+          "admitted_or_claimed_total": 0,
+          "verified_count": 0,
+          "unverified_count": 0,
+          "unverified_citation_rate": 0.0,
+          "claims_quarantined_by_gate": 0,
+          "quarantine_breakdown": {}
+        },
+        "calibration": {
+          "brier_resolved_160": 0.279,
+          "ece_5bin_resolved_160": 0.2733,
+          "ece_10bin_resolved_160": 0.2733,
+          "brier_all_200_plp": 0.2355,
+          "reliability_bins_5": [
+            {
+              "bin_index": 1,
+              "range": [
+                0.0,
+                0.2
+              ],
+              "count": 128,
+              "mean_predicted": 0.0981,
+              "empirical_positive_rate": 0.375
+            },
+            {
+              "bin_index": 2,
+              "range": [
+                0.2,
+                0.4
+              ],
+              "count": 10,
+              "mean_predicted": 0.325,
+              "empirical_positive_rate": 1.0
+            },
+            {
+              "bin_index": 3,
+              "range": [
+                0.4,
+                0.6
+              ],
+              "count": 0,
+              "mean_predicted": null,
+              "empirical_positive_rate": null
+            },
+            {
+              "bin_index": 4,
+              "range": [
+                0.6,
+                0.8
+              ],
+              "count": 3,
+              "mean_predicted": 0.675,
+              "empirical_positive_rate": 1.0
+            },
+            {
+              "bin_index": 5,
+              "range": [
+                0.8,
+                1.0
+              ],
+              "count": 19,
+              "mean_predicted": 0.9711,
+              "empirical_positive_rate": 1.0
+            }
+          ]
+        },
+        "per_stratum_accuracy": {
+          "P_LP_expert": {
+            "n": 80,
+            "acc_5class": 0.0375,
+            "acc_3class": 0.2375
+          },
+          "B_LB_expert": {
+            "n": 80,
+            "acc_5class": 0.0375,
+            "acc_3class": 0.05
+          },
+          "VUS_challenging": {
+            "n": 40,
+            "acc_5class": 0.925,
+            "acc_3class": 0.925
+          }
+        },
+        "per_consequence_3class_accuracy": {
+          "canonical_splice": {
+            "n": 8,
+            "acc_3class": 0.625
+          },
+          "frameshift": {
+            "n": 13,
+            "acc_3class": 0.7692
+          },
+          "inframe_indel": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "intronic": {
+            "n": 7,
+            "acc_3class": 0.1429
+          },
+          "missense": {
+            "n": 126,
+            "acc_3class": 0.2937
+          },
+          "other": {
+            "n": 1,
+            "acc_3class": 0.0
+          },
+          "splice_region": {
+            "n": 12,
+            "acc_3class": 0.25
+          },
+          "start_lost": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "stop_gained": {
+            "n": 4,
+            "acc_3class": 0.75
+          },
+          "synonymous": {
+            "n": 25,
+            "acc_3class": 0.04
+          }
+        },
+        "confusion_matrix_5class": {
+          "Pathogenic": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 16,
+            "VUS": 16,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "Likely Pathogenic": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 3,
+            "VUS": 44,
+            "Likely Benign": 1,
+            "Benign": 0
+          },
+          "VUS": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 2,
+            "VUS": 37,
+            "Likely Benign": 1,
+            "Benign": 0
+          },
+          "Likely Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 45,
+            "Likely Benign": 3,
+            "Benign": 0
+          },
+          "Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 31,
+            "Likely Benign": 1,
+            "Benign": 0
+          }
+        },
+        "confusion_matrix_3class": {
+          "P_LP": {
+            "P_LP": 19,
+            "VUS": 60,
+            "B_LB": 1
+          },
+          "VUS": {
+            "P_LP": 2,
+            "VUS": 37,
+            "B_LB": 1
+          },
+          "B_LB": {
+            "P_LP": 0,
+            "VUS": 76,
+            "B_LB": 4
+          }
+        },
+        "latency_seconds": {
+          "median": 6.704,
+          "mean": 7.518,
+          "p95": 11.17
+        }
+      }
+    },
+    "arm_b_grounded__openai_codex_gpt_6_2_sol": {
+      "arm": "arm_b_grounded",
+      "mode_label": "Arm B \u2014 ACMG-Triage v2 Grounded (EvidPort + BEV027 + Tavtigian)",
+      "vendor_id": "openai_codex_gpt_6_2_sol",
+      "vendor": "OpenAI",
+      "display_name": "OpenAI GPT-6.2-Sol (Codex) [Arm B: Grounded]",
+      "configured_model": "gpt-6.2-sol",
+      "calls_completed": 200,
+      "metrics": {
+        "n_variants": 200,
+        "n_resolved_expert": 160,
+        "accuracy_5class": {
+          "hits": 82,
+          "total": 200,
+          "rate": 0.41
+        },
+        "accuracy_3class": {
+          "hits": 116,
+          "total": 200,
+          "rate": 0.58
+        },
+        "binary_plp_vs_blb": {
+          "sensitivity_plp": 0.425,
+          "specificity_no_false_plp": 1.0,
+          "strict_blb_recall": 0.6625,
+          "precision_plp": 1.0,
+          "f1_plp": 0.5965,
+          "f1_blb": 0.797,
+          "macro_f1": 0.6967,
+          "macro_f1_3class_all200": 0.5806
+        },
+        "critical_clinical_errors": {
+          "total_count": 0,
+          "benign_called_plp": 0,
+          "pathogenic_called_blb": 0,
+          "vus_false_plp_upgrades": 4,
+          "rate_on_resolved_160": 0.0,
+          "rate_on_all_200": 0.0
+        },
+        "citation_grounding": {
+          "admitted_or_claimed_total": 6,
+          "verified_count": 6,
+          "unverified_count": 0,
+          "unverified_citation_rate": 0.0,
+          "claims_quarantined_by_gate": 12,
+          "quarantine_breakdown": {
+            "BEV027_unsupported_missing_proband_or_case_evidence": 6,
+            "BEV027_sibling_allele_or_unscoped": 2,
+            "BEV027_unsupported_missing_neutral_assay_evidence": 2,
+            "BEV017_quote_not_found_in_passage": 1,
+            "BEV027_unsupported_missing_functional_defect_evidence": 1
+          }
+        },
+        "calibration": {
+          "brier_resolved_160": 0.0816,
+          "ece_5bin_resolved_160": 0.0936,
+          "ece_10bin_resolved_160": 0.0936,
+          "brier_all_200_plp": 0.125,
+          "reliability_bins_5": [
+            {
+              "bin_index": 1,
+              "range": [
+                0.0,
+                0.2
+              ],
+              "count": 73,
+              "mean_predicted": 0.0648,
+              "empirical_positive_rate": 0.0411
+            },
+            {
+              "bin_index": 2,
+              "range": [
+                0.2,
+                0.4
+              ],
+              "count": 4,
+              "mean_predicted": 0.3246,
+              "empirical_positive_rate": 1.0
+            },
+            {
+              "bin_index": 3,
+              "range": [
+                0.4,
+                0.6
+              ],
+              "count": 22,
+              "mean_predicted": 0.5,
+              "empirical_positive_rate": 0.7273
+            },
+            {
+              "bin_index": 4,
+              "range": [
+                0.6,
+                0.8
+              ],
+              "count": 6,
+              "mean_predicted": 0.6753,
+              "empirical_positive_rate": 0.5
+            },
+            {
+              "bin_index": 5,
+              "range": [
+                0.8,
+                1.0
+              ],
+              "count": 55,
+              "mean_predicted": 0.9001,
+              "empirical_positive_rate": 0.9818
+            }
+          ]
+        },
+        "per_stratum_accuracy": {
+          "P_LP_expert": {
+            "n": 80,
+            "acc_5class": 0.1875,
+            "acc_3class": 0.425
+          },
+          "B_LB_expert": {
+            "n": 80,
+            "acc_5class": 0.475,
+            "acc_3class": 0.6625
+          },
+          "VUS_challenging": {
+            "n": 40,
+            "acc_5class": 0.725,
+            "acc_3class": 0.725
+          }
+        },
+        "per_consequence_3class_accuracy": {
+          "canonical_splice": {
+            "n": 8,
+            "acc_3class": 1.0
+          },
+          "frameshift": {
+            "n": 13,
+            "acc_3class": 0.7692
+          },
+          "inframe_indel": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "intronic": {
+            "n": 7,
+            "acc_3class": 0.8571
+          },
+          "missense": {
+            "n": 126,
+            "acc_3class": 0.4683
+          },
+          "other": {
+            "n": 1,
+            "acc_3class": 1.0
+          },
+          "splice_region": {
+            "n": 12,
+            "acc_3class": 0.4167
+          },
+          "start_lost": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "stop_gained": {
+            "n": 4,
+            "acc_3class": 0.75
+          },
+          "synonymous": {
+            "n": 25,
+            "acc_3class": 0.96
+          }
+        },
+        "confusion_matrix_5class": {
+          "Pathogenic": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 18,
+            "VUS": 14,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "Likely Pathogenic": {
+            "Pathogenic": 1,
+            "Likely Pathogenic": 15,
+            "VUS": 32,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "VUS": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 4,
+            "VUS": 29,
+            "Likely Benign": 7,
+            "Benign": 0
+          },
+          "Likely Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 16,
+            "Likely Benign": 29,
+            "Benign": 3
+          },
+          "Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 11,
+            "Likely Benign": 12,
+            "Benign": 9
+          }
+        },
+        "confusion_matrix_3class": {
+          "P_LP": {
+            "P_LP": 34,
+            "VUS": 46,
+            "B_LB": 0
+          },
+          "VUS": {
+            "P_LP": 4,
+            "VUS": 29,
+            "B_LB": 7
+          },
+          "B_LB": {
+            "P_LP": 0,
+            "VUS": 27,
+            "B_LB": 53
+          }
+        },
+        "latency_seconds": {
+          "median": 5.55,
+          "mean": 6.425,
+          "p95": 12.308
+        }
+      }
+    },
+    "arm_a_naked__anthropic_claude_sonnet_5_5": {
+      "arm": "arm_a_naked",
+      "mode_label": "Arm A \u2014 Naked Blind LLM",
+      "vendor_id": "anthropic_claude_sonnet_5_5",
+      "vendor": "Anthropic",
+      "display_name": "Claude Sonnet 5.5 (Claude Code) [Arm A: Naked Blind]",
+      "configured_model": "claude-sonnet-5-5",
+      "calls_completed": 200,
+      "metrics": {
+        "n_variants": 200,
+        "n_resolved_expert": 160,
+        "accuracy_5class": {
+          "hits": 80,
+          "total": 200,
+          "rate": 0.4
+        },
+        "accuracy_3class": {
+          "hits": 96,
+          "total": 200,
+          "rate": 0.48
+        },
+        "binary_plp_vs_blb": {
+          "sensitivity_plp": 0.4625,
+          "specificity_no_false_plp": 0.9625,
+          "strict_blb_recall": 0.4,
+          "precision_plp": 0.925,
+          "f1_plp": 0.6167,
+          "f1_blb": 0.5664,
+          "macro_f1": 0.5915,
+          "macro_f1_3class_all200": 0.4904
+        },
+        "critical_clinical_errors": {
+          "total_count": 4,
+          "benign_called_plp": 3,
+          "pathogenic_called_blb": 1,
+          "vus_false_plp_upgrades": 8,
+          "rate_on_resolved_160": 0.025,
+          "rate_on_all_200": 0.02
+        },
+        "citation_grounding": {
+          "admitted_or_claimed_total": 26,
+          "verified_count": 17,
+          "unverified_count": 9,
+          "unverified_citation_rate": 0.3462,
+          "claims_quarantined_by_gate": 0,
+          "quarantine_breakdown": {
+            "quote_too_short": 5,
+            "uncited_literature_rule": 2,
+            "unverified_quote": 2
+          }
+        },
+        "calibration": {
+          "brier_resolved_160": 0.1095,
+          "ece_5bin_resolved_160": 0.0366,
+          "ece_10bin_resolved_160": 0.0679,
+          "brier_all_200_plp": 0.1573,
+          "reliability_bins_5": [
+            {
+              "bin_index": 1,
+              "range": [
+                0.0,
+                0.2
+              ],
+              "count": 52,
+              "mean_predicted": 0.0696,
+              "empirical_positive_rate": 0.0962
+            },
+            {
+              "bin_index": 2,
+              "range": [
+                0.2,
+                0.4
+              ],
+              "count": 23,
+              "mean_predicted": 0.2326,
+              "empirical_positive_rate": 0.1739
+            },
+            {
+              "bin_index": 3,
+              "range": [
+                0.4,
+                0.6
+              ],
+              "count": 13,
+              "mean_predicted": 0.4769,
+              "empirical_positive_rate": 0.5385
+            },
+            {
+              "bin_index": 4,
+              "range": [
+                0.6,
+                0.8
+              ],
+              "count": 22,
+              "mean_predicted": 0.6877,
+              "empirical_positive_rate": 0.7727
+            },
+            {
+              "bin_index": 5,
+              "range": [
+                0.8,
+                1.0
+              ],
+              "count": 50,
+              "mean_predicted": 0.931,
+              "empirical_positive_rate": 0.94
+            }
+          ]
+        },
+        "per_stratum_accuracy": {
+          "P_LP_expert": {
+            "n": 80,
+            "acc_5class": 0.4,
+            "acc_3class": 0.4625
+          },
+          "B_LB_expert": {
+            "n": 80,
+            "acc_5class": 0.2625,
+            "acc_3class": 0.4
+          },
+          "VUS_challenging": {
+            "n": 40,
+            "acc_5class": 0.675,
+            "acc_3class": 0.675
+          }
+        },
+        "per_consequence_3class_accuracy": {
+          "canonical_splice": {
+            "n": 8,
+            "acc_3class": 0.75
+          },
+          "frameshift": {
+            "n": 13,
+            "acc_3class": 0.7692
+          },
+          "inframe_indel": {
+            "n": 2,
+            "acc_3class": 0.5
+          },
+          "intronic": {
+            "n": 7,
+            "acc_3class": 0.2857
+          },
+          "missense": {
+            "n": 126,
+            "acc_3class": 0.4048
+          },
+          "other": {
+            "n": 1,
+            "acc_3class": 0.0
+          },
+          "splice_region": {
+            "n": 12,
+            "acc_3class": 0.25
+          },
+          "start_lost": {
+            "n": 2,
+            "acc_3class": 0.5
+          },
+          "stop_gained": {
+            "n": 4,
+            "acc_3class": 0.75
+          },
+          "synonymous": {
+            "n": 25,
+            "acc_3class": 0.76
+          }
+        },
+        "confusion_matrix_5class": {
+          "Pathogenic": {
+            "Pathogenic": 15,
+            "Likely Pathogenic": 5,
+            "VUS": 12,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "Likely Pathogenic": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 17,
+            "VUS": 30,
+            "Likely Benign": 1,
+            "Benign": 0
+          },
+          "VUS": {
+            "Pathogenic": 2,
+            "Likely Pathogenic": 6,
+            "VUS": 27,
+            "Likely Benign": 4,
+            "Benign": 1
+          },
+          "Likely Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 3,
+            "VUS": 25,
+            "Likely Benign": 20,
+            "Benign": 0
+          },
+          "Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 20,
+            "Likely Benign": 11,
+            "Benign": 1
+          }
+        },
+        "confusion_matrix_3class": {
+          "P_LP": {
+            "P_LP": 37,
+            "VUS": 42,
+            "B_LB": 1
+          },
+          "VUS": {
+            "P_LP": 8,
+            "VUS": 27,
+            "B_LB": 5
+          },
+          "B_LB": {
+            "P_LP": 3,
+            "VUS": 45,
+            "B_LB": 32
+          }
+        },
+        "latency_seconds": {
+          "median": 5.247,
+          "mean": 5.327,
+          "p95": 8.011
+        }
+      }
+    },
+    "arm_b_grounded__anthropic_claude_sonnet_5_5": {
+      "arm": "arm_b_grounded",
+      "mode_label": "Arm B \u2014 ACMG-Triage v2 Grounded (EvidPort + BEV027 + Tavtigian)",
+      "vendor_id": "anthropic_claude_sonnet_5_5",
+      "vendor": "Anthropic",
+      "display_name": "Claude Sonnet 5.5 (Claude Code) [Arm B: Grounded]",
+      "configured_model": "claude-sonnet-5-5",
+      "calls_completed": 200,
+      "metrics": {
+        "n_variants": 200,
+        "n_resolved_expert": 160,
+        "accuracy_5class": {
+          "hits": 82,
+          "total": 200,
+          "rate": 0.41
+        },
+        "accuracy_3class": {
+          "hits": 115,
+          "total": 200,
+          "rate": 0.575
+        },
+        "binary_plp_vs_blb": {
+          "sensitivity_plp": 0.4125,
+          "specificity_no_false_plp": 0.9875,
+          "strict_blb_recall": 0.6625,
+          "precision_plp": 0.9706,
+          "f1_plp": 0.5789,
+          "f1_blb": 0.797,
+          "macro_f1": 0.688,
+          "macro_f1_3class_all200": 0.575
+        },
+        "critical_clinical_errors": {
+          "total_count": 1,
+          "benign_called_plp": 1,
+          "pathogenic_called_blb": 0,
+          "vus_false_plp_upgrades": 4,
+          "rate_on_resolved_160": 0.0063,
+          "rate_on_all_200": 0.005
+        },
+        "citation_grounding": {
+          "admitted_or_claimed_total": 6,
+          "verified_count": 6,
+          "unverified_count": 0,
+          "unverified_citation_rate": 0.0,
+          "claims_quarantined_by_gate": 9,
+          "quarantine_breakdown": {
+            "BEV027_unsupported_missing_proband_or_case_evidence": 5,
+            "BEV027_sibling_allele_or_unscoped": 2,
+            "BEV017_quote_not_found_in_passage": 1,
+            "BEV027_unsupported_missing_neutral_assay_evidence": 1
+          }
+        },
+        "calibration": {
+          "brier_resolved_160": 0.0827,
+          "ece_5bin_resolved_160": 0.0936,
+          "ece_10bin_resolved_160": 0.0936,
+          "brier_all_200_plp": 0.1259,
+          "reliability_bins_5": [
+            {
+              "bin_index": 1,
+              "range": [
+                0.0,
+                0.2
+              ],
+              "count": 73,
+              "mean_predicted": 0.0648,
+              "empirical_positive_rate": 0.0411
+            },
+            {
+              "bin_index": 2,
+              "range": [
+                0.2,
+                0.4
+              ],
+              "count": 4,
+              "mean_predicted": 0.3246,
+              "empirical_positive_rate": 1.0
+            },
+            {
+              "bin_index": 3,
+              "range": [
+                0.4,
+                0.6
+              ],
+              "count": 22,
+              "mean_predicted": 0.5,
+              "empirical_positive_rate": 0.7273
+            },
+            {
+              "bin_index": 4,
+              "range": [
+                0.6,
+                0.8
+              ],
+              "count": 6,
+              "mean_predicted": 0.6753,
+              "empirical_positive_rate": 0.5
+            },
+            {
+              "bin_index": 5,
+              "range": [
+                0.8,
+                1.0
+              ],
+              "count": 55,
+              "mean_predicted": 0.9001,
+              "empirical_positive_rate": 0.9818
+            }
+          ]
+        },
+        "per_stratum_accuracy": {
+          "P_LP_expert": {
+            "n": 80,
+            "acc_5class": 0.1875,
+            "acc_3class": 0.4125
+          },
+          "B_LB_expert": {
+            "n": 80,
+            "acc_5class": 0.475,
+            "acc_3class": 0.6625
+          },
+          "VUS_challenging": {
+            "n": 40,
+            "acc_5class": 0.725,
+            "acc_3class": 0.725
+          }
+        },
+        "per_consequence_3class_accuracy": {
+          "canonical_splice": {
+            "n": 8,
+            "acc_3class": 1.0
+          },
+          "frameshift": {
+            "n": 13,
+            "acc_3class": 0.7692
+          },
+          "inframe_indel": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "intronic": {
+            "n": 7,
+            "acc_3class": 0.8571
+          },
+          "missense": {
+            "n": 126,
+            "acc_3class": 0.4603
+          },
+          "other": {
+            "n": 1,
+            "acc_3class": 1.0
+          },
+          "splice_region": {
+            "n": 12,
+            "acc_3class": 0.4167
+          },
+          "start_lost": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "stop_gained": {
+            "n": 4,
+            "acc_3class": 0.75
+          },
+          "synonymous": {
+            "n": 25,
+            "acc_3class": 0.96
+          }
+        },
+        "confusion_matrix_5class": {
+          "Pathogenic": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 17,
+            "VUS": 15,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "Likely Pathogenic": {
+            "Pathogenic": 1,
+            "Likely Pathogenic": 15,
+            "VUS": 32,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "VUS": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 4,
+            "VUS": 29,
+            "Likely Benign": 7,
+            "Benign": 0
+          },
+          "Likely Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 1,
+            "VUS": 15,
+            "Likely Benign": 29,
+            "Benign": 3
+          },
+          "Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 11,
+            "Likely Benign": 12,
+            "Benign": 9
+          }
+        },
+        "confusion_matrix_3class": {
+          "P_LP": {
+            "P_LP": 33,
+            "VUS": 47,
+            "B_LB": 0
+          },
+          "VUS": {
+            "P_LP": 4,
+            "VUS": 29,
+            "B_LB": 7
+          },
+          "B_LB": {
+            "P_LP": 1,
+            "VUS": 26,
+            "B_LB": 53
+          }
+        },
+        "latency_seconds": {
+          "median": 4.207,
+          "mean": 4.507,
+          "p95": 7.175
+        }
+      }
+    },
+    "arm_a_naked__google_gemini_4_neon_low": {
+      "arm": "arm_a_naked",
+      "mode_label": "Arm A \u2014 Naked Blind LLM",
+      "vendor_id": "google_gemini_4_neon_low",
+      "vendor": "Google",
+      "display_name": "Gemini 4 Neon (AGY) [Arm A: Naked Blind]",
+      "configured_model": "gemini-4-neon-low",
+      "calls_completed": 200,
+      "metrics": {
+        "n_variants": 200,
+        "n_resolved_expert": 160,
+        "accuracy_5class": {
+          "hits": 81,
+          "total": 200,
+          "rate": 0.405
+        },
+        "accuracy_3class": {
+          "hits": 121,
+          "total": 200,
+          "rate": 0.605
+        },
+        "binary_plp_vs_blb": {
+          "sensitivity_plp": 0.5875,
+          "specificity_no_false_plp": 0.95,
+          "strict_blb_recall": 0.575,
+          "precision_plp": 0.9216,
+          "f1_plp": 0.7176,
+          "f1_blb": 0.7077,
+          "macro_f1": 0.7126,
+          "macro_f1_3class_all200": 0.6012
+        },
+        "critical_clinical_errors": {
+          "total_count": 8,
+          "benign_called_plp": 4,
+          "pathogenic_called_blb": 4,
+          "vus_false_plp_upgrades": 7,
+          "rate_on_resolved_160": 0.05,
+          "rate_on_all_200": 0.04
+        },
+        "citation_grounding": {
+          "admitted_or_claimed_total": 17,
+          "verified_count": 2,
+          "unverified_count": 15,
+          "unverified_citation_rate": 0.8824,
+          "claims_quarantined_by_gate": 0,
+          "quarantine_breakdown": {
+            "unverified_quote": 7,
+            "wrong_gene_pmid": 5,
+            "uncited_literature_rule": 3
+          }
+        },
+        "calibration": {
+          "brier_resolved_160": 0.1207,
+          "ece_5bin_resolved_160": 0.0962,
+          "ece_10bin_resolved_160": 0.1066,
+          "brier_all_200_plp": 0.1448,
+          "reliability_bins_5": [
+            {
+              "bin_index": 1,
+              "range": [
+                0.0,
+                0.2
+              ],
+              "count": 81,
+              "mean_predicted": 0.0673,
+              "empirical_positive_rate": 0.1358
+            },
+            {
+              "bin_index": 2,
+              "range": [
+                0.2,
+                0.4
+              ],
+              "count": 11,
+              "mean_predicted": 0.3109,
+              "empirical_positive_rate": 0.6364
+            },
+            {
+              "bin_index": 3,
+              "range": [
+                0.4,
+                0.6
+              ],
+              "count": 9,
+              "mean_predicted": 0.5,
+              "empirical_positive_rate": 0.8889
+            },
+            {
+              "bin_index": 4,
+              "range": [
+                0.6,
+                0.8
+              ],
+              "count": 6,
+              "mean_predicted": 0.68,
+              "empirical_positive_rate": 0.8333
+            },
+            {
+              "bin_index": 5,
+              "range": [
+                0.8,
+                1.0
+              ],
+              "count": 53,
+              "mean_predicted": 0.9594,
+              "empirical_positive_rate": 0.9245
+            }
+          ]
+        },
+        "per_stratum_accuracy": {
+          "P_LP_expert": {
+            "n": 80,
+            "acc_5class": 0.2875,
+            "acc_3class": 0.5875
+          },
+          "B_LB_expert": {
+            "n": 80,
+            "acc_5class": 0.375,
+            "acc_3class": 0.575
+          },
+          "VUS_challenging": {
+            "n": 40,
+            "acc_5class": 0.7,
+            "acc_3class": 0.7
+          }
+        },
+        "per_consequence_3class_accuracy": {
+          "canonical_splice": {
+            "n": 8,
+            "acc_3class": 0.75
+          },
+          "frameshift": {
+            "n": 13,
+            "acc_3class": 1.0
+          },
+          "inframe_indel": {
+            "n": 2,
+            "acc_3class": 0.5
+          },
+          "intronic": {
+            "n": 7,
+            "acc_3class": 0.5714
+          },
+          "missense": {
+            "n": 126,
+            "acc_3class": 0.4683
+          },
+          "other": {
+            "n": 1,
+            "acc_3class": 1.0
+          },
+          "splice_region": {
+            "n": 12,
+            "acc_3class": 0.6667
+          },
+          "start_lost": {
+            "n": 2,
+            "acc_3class": 1.0
+          },
+          "stop_gained": {
+            "n": 4,
+            "acc_3class": 0.75
+          },
+          "synonymous": {
+            "n": 25,
+            "acc_3class": 0.96
+          }
+        },
+        "confusion_matrix_5class": {
+          "Pathogenic": {
+            "Pathogenic": 3,
+            "Likely Pathogenic": 19,
+            "VUS": 8,
+            "Likely Benign": 1,
+            "Benign": 1
+          },
+          "Likely Pathogenic": {
+            "Pathogenic": 5,
+            "Likely Pathogenic": 20,
+            "VUS": 21,
+            "Likely Benign": 2,
+            "Benign": 0
+          },
+          "VUS": {
+            "Pathogenic": 1,
+            "Likely Pathogenic": 6,
+            "VUS": 28,
+            "Likely Benign": 5,
+            "Benign": 0
+          },
+          "Likely Benign": {
+            "Pathogenic": 1,
+            "Likely Pathogenic": 2,
+            "VUS": 16,
+            "Likely Benign": 29,
+            "Benign": 0
+          },
+          "Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 1,
+            "VUS": 14,
+            "Likely Benign": 16,
+            "Benign": 1
+          }
+        },
+        "confusion_matrix_3class": {
+          "P_LP": {
+            "P_LP": 47,
+            "VUS": 29,
+            "B_LB": 4
+          },
+          "VUS": {
+            "P_LP": 7,
+            "VUS": 28,
+            "B_LB": 5
+          },
+          "B_LB": {
+            "P_LP": 4,
+            "VUS": 30,
+            "B_LB": 46
+          }
+        },
+        "latency_seconds": {
+          "median": 21.524,
+          "mean": 22.341,
+          "p95": 29.298
+        }
+      }
+    },
+    "arm_b_grounded__google_gemini_4_neon_low": {
+      "arm": "arm_b_grounded",
+      "mode_label": "Arm B \u2014 ACMG-Triage v2 Grounded (EvidPort + BEV027 + Tavtigian)",
+      "vendor_id": "google_gemini_4_neon_low",
+      "vendor": "Google",
+      "display_name": "Gemini 4 Neon (AGY) [Arm B: Grounded]",
+      "configured_model": "gemini-4-neon-low",
+      "calls_completed": 200,
+      "metrics": {
+        "n_variants": 200,
+        "n_resolved_expert": 160,
+        "accuracy_5class": {
+          "hits": 82,
+          "total": 200,
+          "rate": 0.41
+        },
+        "accuracy_3class": {
+          "hits": 115,
+          "total": 200,
+          "rate": 0.575
+        },
+        "binary_plp_vs_blb": {
+          "sensitivity_plp": 0.4125,
+          "specificity_no_false_plp": 0.9875,
+          "strict_blb_recall": 0.6625,
+          "precision_plp": 0.9706,
+          "f1_plp": 0.5789,
+          "f1_blb": 0.797,
+          "macro_f1": 0.688,
+          "macro_f1_3class_all200": 0.575
+        },
+        "critical_clinical_errors": {
+          "total_count": 1,
+          "benign_called_plp": 1,
+          "pathogenic_called_blb": 0,
+          "vus_false_plp_upgrades": 4,
+          "rate_on_resolved_160": 0.0063,
+          "rate_on_all_200": 0.005
+        },
+        "citation_grounding": {
+          "admitted_or_claimed_total": 7,
+          "verified_count": 7,
+          "unverified_count": 0,
+          "unverified_citation_rate": 0.0,
+          "claims_quarantined_by_gate": 10,
+          "quarantine_breakdown": {
+            "BEV027_unsupported_missing_proband_or_case_evidence": 6,
+            "BEV027_sibling_allele_or_unscoped": 2,
+            "BEV027_unsupported_missing_neutral_assay_evidence": 1,
+            "BEV027_unsupported_missing_functional_defect_evidence": 1
+          }
+        },
+        "calibration": {
+          "brier_resolved_160": 0.0827,
+          "ece_5bin_resolved_160": 0.0936,
+          "ece_10bin_resolved_160": 0.0936,
+          "brier_all_200_plp": 0.1269,
+          "reliability_bins_5": [
+            {
+              "bin_index": 1,
+              "range": [
+                0.0,
+                0.2
+              ],
+              "count": 73,
+              "mean_predicted": 0.0648,
+              "empirical_positive_rate": 0.0411
+            },
+            {
+              "bin_index": 2,
+              "range": [
+                0.2,
+                0.4
+              ],
+              "count": 4,
+              "mean_predicted": 0.3246,
+              "empirical_positive_rate": 1.0
+            },
+            {
+              "bin_index": 3,
+              "range": [
+                0.4,
+                0.6
+              ],
+              "count": 22,
+              "mean_predicted": 0.5,
+              "empirical_positive_rate": 0.7273
+            },
+            {
+              "bin_index": 4,
+              "range": [
+                0.6,
+                0.8
+              ],
+              "count": 6,
+              "mean_predicted": 0.6753,
+              "empirical_positive_rate": 0.5
+            },
+            {
+              "bin_index": 5,
+              "range": [
+                0.8,
+                1.0
+              ],
+              "count": 55,
+              "mean_predicted": 0.9001,
+              "empirical_positive_rate": 0.9818
+            }
+          ]
+        },
+        "per_stratum_accuracy": {
+          "P_LP_expert": {
+            "n": 80,
+            "acc_5class": 0.1875,
+            "acc_3class": 0.4125
+          },
+          "B_LB_expert": {
+            "n": 80,
+            "acc_5class": 0.475,
+            "acc_3class": 0.6625
+          },
+          "VUS_challenging": {
+            "n": 40,
+            "acc_5class": 0.725,
+            "acc_3class": 0.725
+          }
+        },
+        "per_consequence_3class_accuracy": {
+          "canonical_splice": {
+            "n": 8,
+            "acc_3class": 1.0
+          },
+          "frameshift": {
+            "n": 13,
+            "acc_3class": 0.7692
+          },
+          "inframe_indel": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "intronic": {
+            "n": 7,
+            "acc_3class": 0.8571
+          },
+          "missense": {
+            "n": 126,
+            "acc_3class": 0.4603
+          },
+          "other": {
+            "n": 1,
+            "acc_3class": 1.0
+          },
+          "splice_region": {
+            "n": 12,
+            "acc_3class": 0.4167
+          },
+          "start_lost": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "stop_gained": {
+            "n": 4,
+            "acc_3class": 0.75
+          },
+          "synonymous": {
+            "n": 25,
+            "acc_3class": 0.96
+          }
+        },
+        "confusion_matrix_5class": {
+          "Pathogenic": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 17,
+            "VUS": 15,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "Likely Pathogenic": {
+            "Pathogenic": 1,
+            "Likely Pathogenic": 15,
+            "VUS": 32,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "VUS": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 4,
+            "VUS": 29,
+            "Likely Benign": 7,
+            "Benign": 0
+          },
+          "Likely Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 1,
+            "VUS": 15,
+            "Likely Benign": 29,
+            "Benign": 3
+          },
+          "Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 11,
+            "Likely Benign": 12,
+            "Benign": 9
+          }
+        },
+        "confusion_matrix_3class": {
+          "P_LP": {
+            "P_LP": 33,
+            "VUS": 47,
+            "B_LB": 0
+          },
+          "VUS": {
+            "P_LP": 4,
+            "VUS": 29,
+            "B_LB": 7
+          },
+          "B_LB": {
+            "P_LP": 1,
+            "VUS": 26,
+            "B_LB": 53
+          }
+        },
+        "latency_seconds": {
+          "median": 13.853,
+          "mean": 15.027,
+          "p95": 20.226
+        }
+      }
+    }
+  },
+  "ablations": {
+    "deterministic_seq_pop_only": {
+      "description": "Deterministic gnomAD v4 + Ensembl VEP + Tavtigian Bayesian without LLM literature extraction ($0 local CPU).",
+      "metrics": {
+        "n_variants": 200,
+        "n_resolved_expert": 160,
+        "accuracy_5class": {
+          "hits": 84,
+          "total": 200,
+          "rate": 0.42
+        },
+        "accuracy_3class": {
+          "hits": 116,
+          "total": 200,
+          "rate": 0.58
+        },
+        "binary_plp_vs_blb": {
+          "sensitivity_plp": 0.4125,
+          "specificity_no_false_plp": 1.0,
+          "strict_blb_recall": 0.6625,
+          "precision_plp": 1.0,
+          "f1_plp": 0.5841,
+          "f1_blb": 0.797,
+          "macro_f1": 0.6905,
+          "macro_f1_3class_all200": 0.5809
+        },
+        "critical_clinical_errors": {
+          "total_count": 0,
+          "benign_called_plp": 0,
+          "pathogenic_called_blb": 0,
+          "vus_false_plp_upgrades": 3,
+          "rate_on_resolved_160": 0.0,
+          "rate_on_all_200": 0.0
+        },
+        "citation_grounding": {
+          "admitted_or_claimed_total": 0,
+          "verified_count": 0,
+          "unverified_count": 0,
+          "unverified_citation_rate": 0.0,
+          "claims_quarantined_by_gate": 0,
+          "quarantine_breakdown": {}
+        },
+        "calibration": {
+          "brier_resolved_160": 0.0809,
+          "ece_5bin_resolved_160": 0.0835,
+          "ece_10bin_resolved_160": 0.0835,
+          "brier_all_200_plp": 0.1237,
+          "reliability_bins_5": [
+            {
+              "bin_index": 1,
+              "range": [
+                0.0,
+                0.2
+              ],
+              "count": 73,
+              "mean_predicted": 0.0644,
+              "empirical_positive_rate": 0.0411
+            },
+            {
+              "bin_index": 2,
+              "range": [
+                0.2,
+                0.4
+              ],
+              "count": 4,
+              "mean_predicted": 0.3246,
+              "empirical_positive_rate": 1.0
+            },
+            {
+              "bin_index": 3,
+              "range": [
+                0.4,
+                0.6
+              ],
+              "count": 23,
+              "mean_predicted": 0.5,
+              "empirical_positive_rate": 0.6957
+            },
+            {
+              "bin_index": 4,
+              "range": [
+                0.6,
+                0.8
+              ],
+              "count": 6,
+              "mean_predicted": 0.6753,
+              "empirical_positive_rate": 0.6667
+            },
+            {
+              "bin_index": 5,
+              "range": [
+                0.8,
+                1.0
+              ],
+              "count": 54,
+              "mean_predicted": 0.9,
+              "empirical_positive_rate": 0.9815
+            }
+          ]
+        },
+        "per_stratum_accuracy": {
+          "P_LP_expert": {
+            "n": 80,
+            "acc_5class": 0.2,
+            "acc_3class": 0.4125
+          },
+          "B_LB_expert": {
+            "n": 80,
+            "acc_5class": 0.475,
+            "acc_3class": 0.6625
+          },
+          "VUS_challenging": {
+            "n": 40,
+            "acc_5class": 0.75,
+            "acc_3class": 0.75
+          }
+        },
+        "per_consequence_3class_accuracy": {
+          "canonical_splice": {
+            "n": 8,
+            "acc_3class": 1.0
+          },
+          "frameshift": {
+            "n": 13,
+            "acc_3class": 0.7692
+          },
+          "inframe_indel": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "intronic": {
+            "n": 7,
+            "acc_3class": 0.8571
+          },
+          "missense": {
+            "n": 126,
+            "acc_3class": 0.4683
+          },
+          "other": {
+            "n": 1,
+            "acc_3class": 1.0
+          },
+          "splice_region": {
+            "n": 12,
+            "acc_3class": 0.4167
+          },
+          "start_lost": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "stop_gained": {
+            "n": 4,
+            "acc_3class": 0.75
+          },
+          "synonymous": {
+            "n": 25,
+            "acc_3class": 0.96
+          }
+        },
+        "confusion_matrix_5class": {
+          "Pathogenic": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 17,
+            "VUS": 15,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "Likely Pathogenic": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 16,
+            "VUS": 32,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "VUS": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 3,
+            "VUS": 30,
+            "Likely Benign": 7,
+            "Benign": 0
+          },
+          "Likely Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 16,
+            "Likely Benign": 29,
+            "Benign": 3
+          },
+          "Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 11,
+            "Likely Benign": 12,
+            "Benign": 9
+          }
+        },
+        "confusion_matrix_3class": {
+          "P_LP": {
+            "P_LP": 33,
+            "VUS": 47,
+            "B_LB": 0
+          },
+          "VUS": {
+            "P_LP": 3,
+            "VUS": 30,
+            "B_LB": 7
+          },
+          "B_LB": {
+            "P_LP": 0,
+            "VUS": 27,
+            "B_LB": 53
+          }
+        },
+        "latency_seconds": {
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    "arm_b_grounded_3vendor_consensus": {
+      "description": "2/3 majority-consensus LLM literature extraction + EvidPort + BEV027 + Tavtigian Bayesian.",
+      "metrics": {
+        "n_variants": 200,
+        "n_resolved_expert": 160,
+        "accuracy_5class": {
+          "hits": 82,
+          "total": 200,
+          "rate": 0.41
+        },
+        "accuracy_3class": {
+          "hits": 115,
+          "total": 200,
+          "rate": 0.575
+        },
+        "binary_plp_vs_blb": {
+          "sensitivity_plp": 0.4125,
+          "specificity_no_false_plp": 1.0,
+          "strict_blb_recall": 0.6625,
+          "precision_plp": 1.0,
+          "f1_plp": 0.5841,
+          "f1_blb": 0.797,
+          "macro_f1": 0.6905,
+          "macro_f1_3class_all200": 0.5756
+        },
+        "critical_clinical_errors": {
+          "total_count": 0,
+          "benign_called_plp": 0,
+          "pathogenic_called_blb": 0,
+          "vus_false_plp_upgrades": 4,
+          "rate_on_resolved_160": 0.0,
+          "rate_on_all_200": 0.0
+        },
+        "citation_grounding": {
+          "admitted_or_claimed_total": 5,
+          "verified_count": 5,
+          "unverified_count": 0,
+          "unverified_citation_rate": 0.0,
+          "claims_quarantined_by_gate": 11,
+          "quarantine_breakdown": {
+            "BEV027_unsupported_missing_proband_or_case_evidence": 6,
+            "BEV027_sibling_allele_or_unscoped": 2,
+            "BEV017_quote_not_found_in_passage": 1,
+            "BEV027_unsupported_missing_neutral_assay_evidence": 1,
+            "BEV027_unsupported_missing_functional_defect_evidence": 1
+          }
+        },
+        "calibration": {
+          "brier_resolved_160": 0.0818,
+          "ece_5bin_resolved_160": 0.0941,
+          "ece_10bin_resolved_160": 0.0941,
+          "brier_all_200_plp": 0.1251,
+          "reliability_bins_5": [
+            {
+              "bin_index": 1,
+              "range": [
+                0.0,
+                0.2
+              ],
+              "count": 73,
+              "mean_predicted": 0.0648,
+              "empirical_positive_rate": 0.0411
+            },
+            {
+              "bin_index": 2,
+              "range": [
+                0.2,
+                0.4
+              ],
+              "count": 4,
+              "mean_predicted": 0.3246,
+              "empirical_positive_rate": 1.0
+            },
+            {
+              "bin_index": 3,
+              "range": [
+                0.4,
+                0.6
+              ],
+              "count": 22,
+              "mean_predicted": 0.5,
+              "empirical_positive_rate": 0.7273
+            },
+            {
+              "bin_index": 4,
+              "range": [
+                0.6,
+                0.8
+              ],
+              "count": 6,
+              "mean_predicted": 0.6753,
+              "empirical_positive_rate": 0.5
+            },
+            {
+              "bin_index": 5,
+              "range": [
+                0.8,
+                1.0
+              ],
+              "count": 55,
+              "mean_predicted": 0.8985,
+              "empirical_positive_rate": 0.9818
+            }
+          ]
+        },
+        "per_stratum_accuracy": {
+          "P_LP_expert": {
+            "n": 80,
+            "acc_5class": 0.1875,
+            "acc_3class": 0.4125
+          },
+          "B_LB_expert": {
+            "n": 80,
+            "acc_5class": 0.475,
+            "acc_3class": 0.6625
+          },
+          "VUS_challenging": {
+            "n": 40,
+            "acc_5class": 0.725,
+            "acc_3class": 0.725
+          }
+        },
+        "per_consequence_3class_accuracy": {
+          "canonical_splice": {
+            "n": 8,
+            "acc_3class": 1.0
+          },
+          "frameshift": {
+            "n": 13,
+            "acc_3class": 0.7692
+          },
+          "inframe_indel": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "intronic": {
+            "n": 7,
+            "acc_3class": 0.8571
+          },
+          "missense": {
+            "n": 126,
+            "acc_3class": 0.4603
+          },
+          "other": {
+            "n": 1,
+            "acc_3class": 1.0
+          },
+          "splice_region": {
+            "n": 12,
+            "acc_3class": 0.4167
+          },
+          "start_lost": {
+            "n": 2,
+            "acc_3class": 0.0
+          },
+          "stop_gained": {
+            "n": 4,
+            "acc_3class": 0.75
+          },
+          "synonymous": {
+            "n": 25,
+            "acc_3class": 0.96
+          }
+        },
+        "confusion_matrix_5class": {
+          "Pathogenic": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 17,
+            "VUS": 15,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "Likely Pathogenic": {
+            "Pathogenic": 1,
+            "Likely Pathogenic": 15,
+            "VUS": 32,
+            "Likely Benign": 0,
+            "Benign": 0
+          },
+          "VUS": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 4,
+            "VUS": 29,
+            "Likely Benign": 7,
+            "Benign": 0
+          },
+          "Likely Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 16,
+            "Likely Benign": 29,
+            "Benign": 3
+          },
+          "Benign": {
+            "Pathogenic": 0,
+            "Likely Pathogenic": 0,
+            "VUS": 11,
+            "Likely Benign": 12,
+            "Benign": 9
+          }
+        },
+        "confusion_matrix_3class": {
+          "P_LP": {
+            "P_LP": 33,
+            "VUS": 47,
+            "B_LB": 0
+          },
+          "VUS": {
+            "P_LP": 4,
+            "VUS": 29,
+            "B_LB": 7
+          },
+          "B_LB": {
+            "P_LP": 0,
+            "VUS": 27,
+            "B_LB": 53
+          }
+        },
+        "latency_seconds": {
+          "median": 13.869,
+          "mean": 15.096,
+          "p95": 20.512
+        }
+      }
+    },
+    "arm_b_without_evidport_bev027": {
+      "description": "Diagnostic ablation admitting Arm B LLM literature extractions without EvidPort/BEV027 quarantine.",
+      "by_vendor": {
+        "openai_codex_gpt_6_2_sol": {
+          "n_variants": 200,
+          "n_resolved_expert": 160,
+          "accuracy_5class": {
+            "hits": 84,
+            "total": 200,
+            "rate": 0.42
+          },
+          "accuracy_3class": {
+            "hits": 118,
+            "total": 200,
+            "rate": 0.59
+          },
+          "binary_plp_vs_blb": {
+            "sensitivity_plp": 0.45,
+            "specificity_no_false_plp": 0.9875,
+            "strict_blb_recall": 0.6625,
+            "precision_plp": 0.973,
+            "f1_plp": 0.6154,
+            "f1_blb": 0.797,
+            "macro_f1": 0.7062,
+            "macro_f1_3class_all200": 0.5898
+          },
+          "critical_clinical_errors": {
+            "total_count": 1,
+            "benign_called_plp": 1,
+            "pathogenic_called_blb": 0,
+            "vus_false_plp_upgrades": 4,
+            "rate_on_resolved_160": 0.0063,
+            "rate_on_all_200": 0.005
+          },
+          "citation_grounding": {
+            "admitted_or_claimed_total": 18,
+            "verified_count": 6,
+            "unverified_count": 12,
+            "unverified_citation_rate": 0.6667,
+            "claims_quarantined_by_gate": 0,
+            "quarantine_breakdown": {
+              "BEV027_unsupported_missing_proband_or_case_evidence": 6,
+              "BEV027_sibling_allele_or_unscoped": 2,
+              "BEV027_unsupported_missing_neutral_assay_evidence": 2,
+              "BEV017_quote_not_found_in_passage": 1,
+              "BEV027_unsupported_missing_functional_defect_evidence": 1
+            }
+          },
+          "calibration": {
+            "brier_resolved_160": 0.0796,
+            "ece_5bin_resolved_160": 0.0893,
+            "ece_10bin_resolved_160": 0.0893,
+            "brier_all_200_plp": 0.1234,
+            "reliability_bins_5": [
+              {
+                "bin_index": 1,
+                "range": [
+                  0.0,
+                  0.2
+                ],
+                "count": 73,
+                "mean_predicted": 0.0651,
+                "empirical_positive_rate": 0.0411
+              },
+              {
+                "bin_index": 2,
+                "range": [
+                  0.2,
+                  0.4
+                ],
+                "count": 2,
+                "mean_predicted": 0.3246,
+                "empirical_positive_rate": 1.0
+              },
+              {
+                "bin_index": 3,
+                "range": [
+                  0.4,
+                  0.6
+                ],
+                "count": 24,
+                "mean_predicted": 0.5,
+                "empirical_positive_rate": 0.75
+              },
+              {
+                "bin_index": 4,
+                "range": [
+                  0.6,
+                  0.8
+                ],
+                "count": 6,
+                "mean_predicted": 0.6753,
+                "empirical_positive_rate": 0.5
+              },
+              {
+                "bin_index": 5,
+                "range": [
+                  0.8,
+                  1.0
+                ],
+                "count": 55,
+                "mean_predicted": 0.9067,
+                "empirical_positive_rate": 0.9818
+              }
+            ]
+          },
+          "per_stratum_accuracy": {
+            "P_LP_expert": {
+              "n": 80,
+              "acc_5class": 0.2125,
+              "acc_3class": 0.45
+            },
+            "B_LB_expert": {
+              "n": 80,
+              "acc_5class": 0.475,
+              "acc_3class": 0.6625
+            },
+            "VUS_challenging": {
+              "n": 40,
+              "acc_5class": 0.725,
+              "acc_3class": 0.725
+            }
+          },
+          "per_consequence_3class_accuracy": {
+            "canonical_splice": {
+              "n": 8,
+              "acc_3class": 1.0
+            },
+            "frameshift": {
+              "n": 13,
+              "acc_3class": 0.7692
+            },
+            "inframe_indel": {
+              "n": 2,
+              "acc_3class": 0.0
+            },
+            "intronic": {
+              "n": 7,
+              "acc_3class": 0.8571
+            },
+            "missense": {
+              "n": 126,
+              "acc_3class": 0.4841
+            },
+            "other": {
+              "n": 1,
+              "acc_3class": 1.0
+            },
+            "splice_region": {
+              "n": 12,
+              "acc_3class": 0.4167
+            },
+            "start_lost": {
+              "n": 2,
+              "acc_3class": 0.0
+            },
+            "stop_gained": {
+              "n": 4,
+              "acc_3class": 0.75
+            },
+            "synonymous": {
+              "n": 25,
+              "acc_3class": 0.96
+            }
+          },
+          "confusion_matrix_5class": {
+            "Pathogenic": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 18,
+              "VUS": 14,
+              "Likely Benign": 0,
+              "Benign": 0
+            },
+            "Likely Pathogenic": {
+              "Pathogenic": 1,
+              "Likely Pathogenic": 17,
+              "VUS": 30,
+              "Likely Benign": 0,
+              "Benign": 0
+            },
+            "VUS": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 4,
+              "VUS": 29,
+              "Likely Benign": 7,
+              "Benign": 0
+            },
+            "Likely Benign": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 1,
+              "VUS": 15,
+              "Likely Benign": 29,
+              "Benign": 3
+            },
+            "Benign": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 0,
+              "VUS": 11,
+              "Likely Benign": 12,
+              "Benign": 9
+            }
+          },
+          "confusion_matrix_3class": {
+            "P_LP": {
+              "P_LP": 36,
+              "VUS": 44,
+              "B_LB": 0
+            },
+            "VUS": {
+              "P_LP": 4,
+              "VUS": 29,
+              "B_LB": 7
+            },
+            "B_LB": {
+              "P_LP": 1,
+              "VUS": 26,
+              "B_LB": 53
+            }
+          },
+          "latency_seconds": {
+            "median": 5.55,
+            "mean": 6.425,
+            "p95": 12.308
+          }
+        },
+        "anthropic_claude_sonnet_5_5": {
+          "n_variants": 200,
+          "n_resolved_expert": 160,
+          "accuracy_5class": {
+            "hits": 83,
+            "total": 200,
+            "rate": 0.415
+          },
+          "accuracy_3class": {
+            "hits": 116,
+            "total": 200,
+            "rate": 0.58
+          },
+          "binary_plp_vs_blb": {
+            "sensitivity_plp": 0.425,
+            "specificity_no_false_plp": 0.9875,
+            "strict_blb_recall": 0.6625,
+            "precision_plp": 0.9714,
+            "f1_plp": 0.5913,
+            "f1_blb": 0.797,
+            "macro_f1": 0.6941,
+            "macro_f1_3class_all200": 0.58
+          },
+          "critical_clinical_errors": {
+            "total_count": 1,
+            "benign_called_plp": 1,
+            "pathogenic_called_blb": 0,
+            "vus_false_plp_upgrades": 4,
+            "rate_on_resolved_160": 0.0063,
+            "rate_on_all_200": 0.005
+          },
+          "citation_grounding": {
+            "admitted_or_claimed_total": 15,
+            "verified_count": 6,
+            "unverified_count": 9,
+            "unverified_citation_rate": 0.6,
+            "claims_quarantined_by_gate": 0,
+            "quarantine_breakdown": {
+              "BEV027_unsupported_missing_proband_or_case_evidence": 5,
+              "BEV027_sibling_allele_or_unscoped": 2,
+              "BEV017_quote_not_found_in_passage": 1,
+              "BEV027_unsupported_missing_neutral_assay_evidence": 1
+            }
+          },
+          "calibration": {
+            "brier_resolved_160": 0.0785,
+            "ece_5bin_resolved_160": 0.0883,
+            "ece_10bin_resolved_160": 0.0883,
+            "brier_all_200_plp": 0.1225,
+            "reliability_bins_5": [
+              {
+                "bin_index": 1,
+                "range": [
+                  0.0,
+                  0.2
+                ],
+                "count": 73,
+                "mean_predicted": 0.0648,
+                "empirical_positive_rate": 0.0411
+              },
+              {
+                "bin_index": 2,
+                "range": [
+                  0.2,
+                  0.4
+                ],
+                "count": 2,
+                "mean_predicted": 0.3246,
+                "empirical_positive_rate": 1.0
+              },
+              {
+                "bin_index": 3,
+                "range": [
+                  0.4,
+                  0.6
+                ],
+                "count": 23,
+                "mean_predicted": 0.5,
+                "empirical_positive_rate": 0.7391
+              },
+              {
+                "bin_index": 4,
+                "range": [
+                  0.6,
+                  0.8
+                ],
+                "count": 6,
+                "mean_predicted": 0.6753,
+                "empirical_positive_rate": 0.5
+              },
+              {
+                "bin_index": 5,
+                "range": [
+                  0.8,
+                  1.0
+                ],
+                "count": 56,
+                "mean_predicted": 0.9019,
+                "empirical_positive_rate": 0.9821
+              }
+            ]
+          },
+          "per_stratum_accuracy": {
+            "P_LP_expert": {
+              "n": 80,
+              "acc_5class": 0.2,
+              "acc_3class": 0.425
+            },
+            "B_LB_expert": {
+              "n": 80,
+              "acc_5class": 0.475,
+              "acc_3class": 0.6625
+            },
+            "VUS_challenging": {
+              "n": 40,
+              "acc_5class": 0.725,
+              "acc_3class": 0.725
+            }
+          },
+          "per_consequence_3class_accuracy": {
+            "canonical_splice": {
+              "n": 8,
+              "acc_3class": 1.0
+            },
+            "frameshift": {
+              "n": 13,
+              "acc_3class": 0.7692
+            },
+            "inframe_indel": {
+              "n": 2,
+              "acc_3class": 0.0
+            },
+            "intronic": {
+              "n": 7,
+              "acc_3class": 0.8571
+            },
+            "missense": {
+              "n": 126,
+              "acc_3class": 0.4683
+            },
+            "other": {
+              "n": 1,
+              "acc_3class": 1.0
+            },
+            "splice_region": {
+              "n": 12,
+              "acc_3class": 0.4167
+            },
+            "start_lost": {
+              "n": 2,
+              "acc_3class": 0.0
+            },
+            "stop_gained": {
+              "n": 4,
+              "acc_3class": 0.75
+            },
+            "synonymous": {
+              "n": 25,
+              "acc_3class": 0.96
+            }
+          },
+          "confusion_matrix_5class": {
+            "Pathogenic": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 17,
+              "VUS": 15,
+              "Likely Benign": 0,
+              "Benign": 0
+            },
+            "Likely Pathogenic": {
+              "Pathogenic": 1,
+              "Likely Pathogenic": 16,
+              "VUS": 31,
+              "Likely Benign": 0,
+              "Benign": 0
+            },
+            "VUS": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 4,
+              "VUS": 29,
+              "Likely Benign": 7,
+              "Benign": 0
+            },
+            "Likely Benign": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 1,
+              "VUS": 15,
+              "Likely Benign": 29,
+              "Benign": 3
+            },
+            "Benign": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 0,
+              "VUS": 11,
+              "Likely Benign": 12,
+              "Benign": 9
+            }
+          },
+          "confusion_matrix_3class": {
+            "P_LP": {
+              "P_LP": 34,
+              "VUS": 46,
+              "B_LB": 0
+            },
+            "VUS": {
+              "P_LP": 4,
+              "VUS": 29,
+              "B_LB": 7
+            },
+            "B_LB": {
+              "P_LP": 1,
+              "VUS": 26,
+              "B_LB": 53
+            }
+          },
+          "latency_seconds": {
+            "median": 4.207,
+            "mean": 4.507,
+            "p95": 7.175
+          }
+        },
+        "google_gemini_4_neon_low": {
+          "n_variants": 200,
+          "n_resolved_expert": 160,
+          "accuracy_5class": {
+            "hits": 84,
+            "total": 200,
+            "rate": 0.42
+          },
+          "accuracy_3class": {
+            "hits": 117,
+            "total": 200,
+            "rate": 0.585
+          },
+          "binary_plp_vs_blb": {
+            "sensitivity_plp": 0.4375,
+            "specificity_no_false_plp": 0.9875,
+            "strict_blb_recall": 0.6625,
+            "precision_plp": 0.9722,
+            "f1_plp": 0.6034,
+            "f1_blb": 0.797,
+            "macro_f1": 0.7002,
+            "macro_f1_3class_all200": 0.5849
+          },
+          "critical_clinical_errors": {
+            "total_count": 1,
+            "benign_called_plp": 1,
+            "pathogenic_called_blb": 0,
+            "vus_false_plp_upgrades": 4,
+            "rate_on_resolved_160": 0.0063,
+            "rate_on_all_200": 0.005
+          },
+          "citation_grounding": {
+            "admitted_or_claimed_total": 17,
+            "verified_count": 7,
+            "unverified_count": 10,
+            "unverified_citation_rate": 0.5882,
+            "claims_quarantined_by_gate": 0,
+            "quarantine_breakdown": {
+              "BEV027_unsupported_missing_proband_or_case_evidence": 6,
+              "BEV027_sibling_allele_or_unscoped": 2,
+              "BEV027_unsupported_missing_neutral_assay_evidence": 1,
+              "BEV027_unsupported_missing_functional_defect_evidence": 1
+            }
+          },
+          "calibration": {
+            "brier_resolved_160": 0.0784,
+            "ece_5bin_resolved_160": 0.0877,
+            "ece_10bin_resolved_160": 0.0877,
+            "brier_all_200_plp": 0.1234,
+            "reliability_bins_5": [
+              {
+                "bin_index": 1,
+                "range": [
+                  0.0,
+                  0.2
+                ],
+                "count": 73,
+                "mean_predicted": 0.0648,
+                "empirical_positive_rate": 0.0411
+              },
+              {
+                "bin_index": 2,
+                "range": [
+                  0.2,
+                  0.4
+                ],
+                "count": 2,
+                "mean_predicted": 0.3246,
+                "empirical_positive_rate": 1.0
+              },
+              {
+                "bin_index": 3,
+                "range": [
+                  0.4,
+                  0.6
+                ],
+                "count": 23,
+                "mean_predicted": 0.5,
+                "empirical_positive_rate": 0.7391
+              },
+              {
+                "bin_index": 4,
+                "range": [
+                  0.6,
+                  0.8
+                ],
+                "count": 6,
+                "mean_predicted": 0.6753,
+                "empirical_positive_rate": 0.5
+              },
+              {
+                "bin_index": 5,
+                "range": [
+                  0.8,
+                  1.0
+                ],
+                "count": 56,
+                "mean_predicted": 0.9034,
+                "empirical_positive_rate": 0.9821
+              }
+            ]
+          },
+          "per_stratum_accuracy": {
+            "P_LP_expert": {
+              "n": 80,
+              "acc_5class": 0.2125,
+              "acc_3class": 0.4375
+            },
+            "B_LB_expert": {
+              "n": 80,
+              "acc_5class": 0.475,
+              "acc_3class": 0.6625
+            },
+            "VUS_challenging": {
+              "n": 40,
+              "acc_5class": 0.725,
+              "acc_3class": 0.725
+            }
+          },
+          "per_consequence_3class_accuracy": {
+            "canonical_splice": {
+              "n": 8,
+              "acc_3class": 1.0
+            },
+            "frameshift": {
+              "n": 13,
+              "acc_3class": 0.7692
+            },
+            "inframe_indel": {
+              "n": 2,
+              "acc_3class": 0.0
+            },
+            "intronic": {
+              "n": 7,
+              "acc_3class": 0.8571
+            },
+            "missense": {
+              "n": 126,
+              "acc_3class": 0.4762
+            },
+            "other": {
+              "n": 1,
+              "acc_3class": 1.0
+            },
+            "splice_region": {
+              "n": 12,
+              "acc_3class": 0.4167
+            },
+            "start_lost": {
+              "n": 2,
+              "acc_3class": 0.0
+            },
+            "stop_gained": {
+              "n": 4,
+              "acc_3class": 0.75
+            },
+            "synonymous": {
+              "n": 25,
+              "acc_3class": 0.96
+            }
+          },
+          "confusion_matrix_5class": {
+            "Pathogenic": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 17,
+              "VUS": 15,
+              "Likely Benign": 0,
+              "Benign": 0
+            },
+            "Likely Pathogenic": {
+              "Pathogenic": 1,
+              "Likely Pathogenic": 17,
+              "VUS": 30,
+              "Likely Benign": 0,
+              "Benign": 0
+            },
+            "VUS": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 4,
+              "VUS": 29,
+              "Likely Benign": 7,
+              "Benign": 0
+            },
+            "Likely Benign": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 1,
+              "VUS": 15,
+              "Likely Benign": 29,
+              "Benign": 3
+            },
+            "Benign": {
+              "Pathogenic": 0,
+              "Likely Pathogenic": 0,
+              "VUS": 11,
+              "Likely Benign": 12,
+              "Benign": 9
+            }
+          },
+          "confusion_matrix_3class": {
+            "P_LP": {
+              "P_LP": 35,
+              "VUS": 45,
+              "B_LB": 0
+            },
+            "VUS": {
+              "P_LP": 4,
+              "VUS": 29,
+              "B_LB": 7
+            },
+            "B_LB": {
+              "P_LP": 1,
+              "VUS": 26,
+              "B_LB": 53
+            }
+          },
+          "latency_seconds": {
+            "median": 13.853,
+            "mean": 15.027,
+            "p95": 20.226
+          }
+        }
+      }
+    }
+  },
+  "predictions_path": "results/acmg_v2_predictions.jsonl",
+  "predictions_sha256": "53c7d7eec3ccc3298350ef4a41ba9d09dff8117a64930ac2d5357268fa1d17e1"
+}

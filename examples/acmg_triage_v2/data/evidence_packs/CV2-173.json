@@ -1,0 +1,208 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-173",
+  "variant": {
+    "gene": "SCN1A",
+    "transcript": "NM_001165963.4",
+    "ensembl_transcript_id": "ENST00000674923",
+    "mane_select": "NM_001165963.4",
+    "locus_grch38": "chr2:166044034:G>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1678C>T",
+    "hgvs_p": "p.Arg560Cys",
+    "protein_aliases": [
+      "p.Arg560Cys",
+      "Arg560Cys",
+      "R560C",
+      "p.R560C"
+    ],
+    "legacy_aliases": [
+      "NM_001165963.4(SCN1A):c.1678C>T",
+      "p.Arg560Cys",
+      "R560C",
+      "R559C"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 14,
+    "total_exons": 29,
+    "cds_start": 1678,
+    "cds_end": 1678,
+    "protein_start": 560,
+    "protein_end": 560,
+    "domains": [
+      "7dtd",
+      "AF",
+      "CYTOPLASMIC_DOMAIN",
+      "PF11933",
+      "PTHR10037"
+    ]
+  },
+  "disease": {
+    "name": "SCN1A-related seizure disorder",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "2-166044034-G-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 33,
+    "overall_an": 1613962,
+    "overall_af": 2.045e-05,
+    "popmax_population": "eas",
+    "popmax_ac": 3,
+    "popmax_an": 44902,
+    "popmax_af": 6.681e-05,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 74886,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60006,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 3,
+        "an": 44902,
+        "af": 6.681e-05
+      },
+      "nfe": {
+        "ac": 23,
+        "an": 1180018,
+        "af": 1.949e-05
+      },
+      "sas": {
+        "ac": 5,
+        "an": 91072,
+        "af": 5.49e-05
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": 0.2451,
+    "alphamissense_class": null,
+    "cadd_phred": 32.0,
+    "sift_score": 0.0,
+    "polyphen_score": 0.953,
+    "spliceai_max_ds": 0.11
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:41751517",
+      "pmid": "41751517",
+      "pmcid": "PMC12940239",
+      "title": "Molecular Profiling of Polish Pediatric Patients with Epilepsy: A Single-Center Diagnostic Experience Using Next-Generation Sequencing.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12940239/",
+      "sha256": "e2ffa35d09ef3727884cf12f04347ad01541a08d229f870fe4bade06927eef71",
+      "retrieval_tier": "allele_specific",
+      "text": "Five variants were recurrent: ALDH7A1: c.328C>T, KCNQ2: c.1678C>T, PRRT2: c.649dup, STXBP1: c.1162C>T, UBA5: c.796G>C; each identified in two unrelated probands. Given this limited number of observations, it is not possible to reliably assess a potential founder effect. These variants should therefore be regarded as rare within our population, and the available data do not support a hypothesis of shared ancestry.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 161,
+          "sha256": "a77a258f8e09b353d8ddc8cff5db549c5869c6fa7de3c30f9b088a5f01ec3284",
+          "hazards": [],
+          "text": "Five variants were recurrent: ALDH7A1: c.328C>T, KCNQ2: c.1678C>T, PRRT2: c.649dup, STXBP1: c.1162C>T, UBA5: c.796G>C; each identified in two unrelated probands."
+        },
+        {
+          "index": 2,
+          "start": 162,
+          "end": 270,
+          "sha256": "77d3dbda32bb7dd0fb11ffcb325b440a4c2f765100f0d87b401ac272685d0874",
+          "hazards": [],
+          "text": "Given this limited number of observations, it is not possible to reliably assess a potential founder effect."
+        },
+        {
+          "index": 3,
+          "start": 271,
+          "end": 416,
+          "sha256": "bcfcdd2b1e04e0c0f7e3ff0599a8f39341d031c97536fb1be52ed02494b46ad0",
+          "hazards": [],
+          "text": "These variants should therefore be regarded as rare within our population, and the available data do not support a hypothesis of shared ancestry."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42490276",
+      "pmid": "42490276",
+      "pmcid": "PMC13395061",
+      "title": "Computational protein stability analysis of SCN1A missense variants reveals domain-dependent stability patterns.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13395061/",
+      "sha256": "35acfb145b3af95f97fb2531d58b571cc5ebdcbeac74ff286bb11b751b8e0a62",
+      "retrieval_tier": "gene_context",
+      "text": "Objective To determine whether computational protein-stability predictions discriminate pathogenic from benign SCN1A missense variants, and to characterize the structural distribution of predicted destabilization among pathogenic variants. Pathogenic variants were stratified by functional domain. Results Pathogenic variants were more destabilizing than benign (FoldX 2.61 vs. 0.31 kcal/mol, p = 1.27 × 10 -11 ; ROC-AUC = 0.760), concordant with Rosetta (ROC-AUC = 0.697; ρ = 0.660). Destabilization was domain-dependent: pore (P-loop/selectivity-filter) pathogenic variants were depleted of stability-neutral variants (0.40-fold; Bonferroni-adjusted p = 4.3 × 10 -7 ), whereas S4 voltage-sensor variants were enriched for them (2.32-fold; p = 0.013). Among 64 patch-clamp variants, stability did not separate gain- from loss-of-function, though gain-of-function variants clustered in voltage-sensing domains and were absent from the pore. Significance Computational stability analysis thus adds a mechanistic layer complementary to the conventional gating-dysfunction view, distinguishing a destabilized pore-region subset-for which proteostasis impairment is a candidate, though unproven, mechanism-from a structurally tolerated S4 subset whose pathogenicity is stability-independent. PLAIN LANGUAGE SUMMARY: We used computational modeling to predict how thousands of SCN1A genetic variants influence the stability of the Nav1.1 sodium channel protein.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 239,
+          "sha256": "143397bef8b2067ec7f2cccfc23d562ccae3f335831e17f9f4867f5bd5f4365a",
+          "hazards": [],
+          "text": "Objective To determine whether computational protein-stability predictions discriminate pathogenic from benign SCN1A missense variants, and to characterize the structural distribution of predicted destabilization among pathogenic variants."
+        },
+        {
+          "index": 2,
+          "start": 240,
+          "end": 297,
+          "sha256": "c457a054c52689545350974b5ea416fe2a6c762a88cd674c316321c7ba84cd52",
+          "hazards": [],
+          "text": "Pathogenic variants were stratified by functional domain."
+        },
+        {
+          "index": 3,
+          "start": 298,
+          "end": 484,
+          "sha256": "657ce7932c7e75bbeea854c24187eb4a8aae6748360d3c423ca7513753df490c",
+          "hazards": [],
+          "text": "Results Pathogenic variants were more destabilizing than benign (FoldX 2.61 vs. 0.31 kcal/mol, p = 1.27 × 10 -11 ; ROC-AUC = 0.760), concordant with Rosetta (ROC-AUC = 0.697; ρ = 0.660)."
+        },
+        {
+          "index": 4,
+          "start": 485,
+          "end": 752,
+          "sha256": "bc2945fa1a225dd430691c7dbb740264a5a9163be3dd88935977ce49138ab7ba",
+          "hazards": [],
+          "text": "Destabilization was domain-dependent: pore (P-loop/selectivity-filter) pathogenic variants were depleted of stability-neutral variants (0.40-fold; Bonferroni-adjusted p = 4.3 × 10 -7 ), whereas S4 voltage-sensor variants were enriched for them (2.32-fold; p = 0.013)."
+        },
+        {
+          "index": 5,
+          "start": 753,
+          "end": 940,
+          "sha256": "28bff7b6d55c4fbb5cc144fbe60bd98a971ba18de94dec9204e7e06b907c6834",
+          "hazards": [
+            "line_end_hyphenation"
+          ],
+          "text": "Among 64 patch-clamp variants, stability did not separate gain- from loss-of-function, though gain-of-function variants clustered in voltage-sensing domains and were absent from the pore."
+        },
+        {
+          "index": 6,
+          "start": 941,
+          "end": 1287,
+          "sha256": "6bc04b5d0534831856bdb0eba09b814b61a0dca0c7360addab997b7cb96dbe38",
+          "hazards": [],
+          "text": "Significance Computational stability analysis thus adds a mechanistic layer complementary to the conventional gating-dysfunction view, distinguishing a destabilized pore-region subset-for which proteostasis impairment is a candidate, though unproven, mechanism-from a structurally tolerated S4 subset whose pathogenicity is stability-independent."
+        },
+        {
+          "index": 7,
+          "start": 1288,
+          "end": 1455,
+          "sha256": "152b4aa2ab9a9e79886558009af567245a9f0e508144122d30e1d534f4bda84f",
+          "hazards": [],
+          "text": "PLAIN LANGUAGE SUMMARY: We used computational modeling to predict how thousands of SCN1A genetic variants influence the stability of the Nav1.1 sodium channel protein."
+        }
+      ]
+    }
+  ]
+}

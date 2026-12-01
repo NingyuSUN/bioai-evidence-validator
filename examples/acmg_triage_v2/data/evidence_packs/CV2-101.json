@@ -1,0 +1,232 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-101",
+  "variant": {
+    "gene": "MLH1",
+    "transcript": "NM_000249.4",
+    "ensembl_transcript_id": "ENST00000231790",
+    "mane_select": "NM_000249.4",
+    "locus_grch38": "chr3:37040239:T>G",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1612T>G",
+    "hgvs_p": "p.Trp538Gly",
+    "protein_aliases": [
+      "p.Trp538Gly",
+      "Trp538Gly",
+      "W538G",
+      "p.W538G"
+    ],
+    "legacy_aliases": [
+      "W538G",
+      "W180G",
+      "W197G",
+      "W440G",
+      "W297G",
+      "W505G"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 14,
+    "total_exons": 19,
+    "cds_start": 1612,
+    "cds_end": 1612,
+    "protein_start": 538,
+    "protein_end": 538,
+    "domains": [
+      "3rbn",
+      "AF",
+      "PF16413",
+      "PTHR10073",
+      "TIGR00585"
+    ]
+  },
+  "disease": {
+    "name": "Lynch syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "3-37040239-T-G",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.813,
+    "alphamissense_score": 0.5765,
+    "alphamissense_class": null,
+    "cadd_phred": 28.2,
+    "sift_score": 0.04,
+    "polyphen_score": 0.847,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:37919876",
+      "pmid": "37919876",
+      "pmcid": "PMC10809271",
+      "title": "Rare single-nucleotide variants of MLH1 and MSH2 genes in patients with Lynch syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2024,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10809271/",
+      "sha256": "e08441b4a13b4e641a7301ea89db629dea645818608f004f0481fa21cad3249b",
+      "retrieval_tier": "allele_specific",
+      "text": "MLH1: c.1612 T > G (p.W538G) and c.1592 T > G (p.V531G) were found in pairs in 13 different cases (MLH1 c.1592 T > G (p.V531G) was also found in two patients alone) and with lower frequency MLH1: c.2002G > A (p.E668K) and c.2005G > A (p.E669K) were found in 5 different cases (Table 2). All these four variants occur in the C‐terminal domain of the MLH1 gene, and this region interacts with PMS1/MLH3/PMS2 elements, which play a critical role in the MMR system (Table 3). As mentioned above, these variants affect most patients. To avoid repetition, we showed limited sequencing results in Figures 1A–C and 2A, B (other results are also available but not shown). Also, patients harboring these four variants did not show specific features to verify the exact demographic and pathobiological effects that result from such SNV. However, the interesting finding was that tumors in stage IV were not a common phenomenon among these patients. The repetition of these variants among our population deprived us of the exact genotype/phenotype conclusion that can be resulted from the occurrence of mentioned variants.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 286,
+          "sha256": "5b40b6aca45e9c4659afe748bddd893b6cbf6e7c8c0d756ebd7664f6e4ad95c5",
+          "hazards": [],
+          "text": "MLH1: c.1612 T > G (p.W538G) and c.1592 T > G (p.V531G) were found in pairs in 13 different cases (MLH1 c.1592 T > G (p.V531G) was also found in two patients alone) and with lower frequency MLH1: c.2002G > A (p.E668K) and c.2005G > A (p.E669K) were found in 5 different cases (Table 2)."
+        },
+        {
+          "index": 2,
+          "start": 287,
+          "end": 471,
+          "sha256": "e0b167d64cacba39f964cb5f5db0781ff68940946d01bfc3e9e4a75739646d24",
+          "hazards": [],
+          "text": "All these four variants occur in the C‐terminal domain of the MLH1 gene, and this region interacts with PMS1/MLH3/PMS2 elements, which play a critical role in the MMR system (Table 3)."
+        },
+        {
+          "index": 3,
+          "start": 472,
+          "end": 528,
+          "sha256": "96dd0d0aedc69147f419467cb1fbc7e681badc681f5246a74cee6f927bd39c2d",
+          "hazards": [],
+          "text": "As mentioned above, these variants affect most patients."
+        },
+        {
+          "index": 4,
+          "start": 529,
+          "end": 662,
+          "sha256": "6aac980708ab7a7f7b0726ccd43abbde8aaffab73f2db5931dcf74b0065665bc",
+          "hazards": [],
+          "text": "To avoid repetition, we showed limited sequencing results in Figures 1A–C and 2A, B (other results are also available but not shown)."
+        },
+        {
+          "index": 5,
+          "start": 663,
+          "end": 825,
+          "sha256": "7343ad01ce73ecdce8c1aba1893f0ccd4e90af3276842a6fd0d7a0efd9bdd55e",
+          "hazards": [],
+          "text": "Also, patients harboring these four variants did not show specific features to verify the exact demographic and pathobiological effects that result from such SNV."
+        },
+        {
+          "index": 6,
+          "start": 826,
+          "end": 937,
+          "sha256": "cce55e0dcbd4988efd398794f919dab57c85c36d0f087175cbdbcef3cd20285c",
+          "hazards": [],
+          "text": "However, the interesting finding was that tumors in stage IV were not a common phenomenon among these patients."
+        },
+        {
+          "index": 7,
+          "start": 938,
+          "end": 1110,
+          "sha256": "b2499696b894987c8bab5ce0be1f943bd1b5774079124b4513716ac6ece05116",
+          "hazards": [],
+          "text": "The repetition of these variants among our population deprived us of the exact genotype/phenotype conclusion that can be resulted from the occurrence of mentioned variants."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42650866",
+      "pmid": "42650866",
+      "pmcid": "PMC13510572",
+      "title": "The Tyrolean Founder &lt;i&gt;MLH1&lt;/i&gt; Variant c.836T&gt;G Causes Lynch Syndrome Due to a Leaky Splice Effect.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13510572/",
+      "sha256": "399fe3902865e16c01bdc0730e6b8d46d2e60e1aeacd8c54adb702911bf4de5e",
+      "retrieval_tier": "gene_context",
+      "text": "In 7/200 unrelated Tyrolean-suspected LS patients, we identified the rare variant MLH1 :c.836T>G. Clinical and tumor data strongly indicate that this founder variant is associated with an increased risk for early-onset LS-associated tumors. We also demonstrate that the variant leads to aberrant mRNA splicing. However, the splice effect's leakiness together with the small effect of the amino acid change p.(Val297Gly) encoded by the residual full-length transcripts in a functional assay preclude its formal classification as (likely) PV according to internationally accepted variant interpretation guidelines. The family histories of the carriers suggest that the obstacles to classify the variant as (likely) PV may be related with a reduced penetrance. This variant illustrates the need for an improved classification framework for appropriate categorization of lower-penetrance alleles.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 97,
+          "sha256": "705de05a1e7263facd0f2d82be1c87c95d5120537b5a2741e10ecbc8a961d616",
+          "hazards": [],
+          "text": "In 7/200 unrelated Tyrolean-suspected LS patients, we identified the rare variant MLH1 :c.836T>G."
+        },
+        {
+          "index": 2,
+          "start": 98,
+          "end": 240,
+          "sha256": "476ed62d0b5f15a30098a0b7151af9e25c5da5144163cc7e090840fa7b5dd5a6",
+          "hazards": [],
+          "text": "Clinical and tumor data strongly indicate that this founder variant is associated with an increased risk for early-onset LS-associated tumors."
+        },
+        {
+          "index": 3,
+          "start": 241,
+          "end": 310,
+          "sha256": "0f548990a088fa09879420a7c48df591c59c92dbd30e12ab618d208e7db04ced",
+          "hazards": [],
+          "text": "We also demonstrate that the variant leads to aberrant mRNA splicing."
+        },
+        {
+          "index": 4,
+          "start": 311,
+          "end": 612,
+          "sha256": "3f9700cd097c59ab4e9e263a4eb7267e4bcf6aa63f4ef454c5839567893d9dc1",
+          "hazards": [],
+          "text": "However, the splice effect's leakiness together with the small effect of the amino acid change p.(Val297Gly) encoded by the residual full-length transcripts in a functional assay preclude its formal classification as (likely) PV according to internationally accepted variant interpretation guidelines."
+        },
+        {
+          "index": 5,
+          "start": 613,
+          "end": 757,
+          "sha256": "9bf5d007749aa99e4954790cf281db3828ccf084e4e96717edc089b38809b0d5",
+          "hazards": [],
+          "text": "The family histories of the carriers suggest that the obstacles to classify the variant as (likely) PV may be related with a reduced penetrance."
+        },
+        {
+          "index": 6,
+          "start": 758,
+          "end": 892,
+          "sha256": "d56c7d0cd47cd021e4f7592412735551f838a6236ae62c1c7d2ddb31b2e4b33a",
+          "hazards": [],
+          "text": "This variant illustrates the need for an improved classification framework for appropriate categorization of lower-penetrance alleles."
+        }
+      ]
+    }
+  ]
+}

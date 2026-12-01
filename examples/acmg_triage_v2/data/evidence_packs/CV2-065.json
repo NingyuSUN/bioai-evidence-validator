@@ -1,0 +1,204 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-065",
+  "variant": {
+    "gene": "GJB2",
+    "transcript": "NM_004004.6",
+    "ensembl_transcript_id": "ENST00000382848",
+    "mane_select": "NM_004004.6",
+    "locus_grch38": "chr13:20188929:C>T",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.653G>A",
+    "hgvs_p": "p.Cys218Tyr",
+    "protein_aliases": [
+      "p.Cys218Tyr",
+      "Cys218Tyr",
+      "C218Y",
+      "p.C218Y"
+    ],
+    "legacy_aliases": [
+      "C218Y"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 2,
+    "total_exons": 2,
+    "cds_start": 653,
+    "cds_end": 653,
+    "protein_start": 218,
+    "protein_end": 218,
+    "domains": [
+      "1",
+      "2zw3",
+      "3iz1",
+      "3iz2",
+      "5er7",
+      "5era"
+    ]
+  },
+  "disease": {
+    "name": "Nonsyndromic genetic hearing loss",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "13-20188929-C-T",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 13,
+    "overall_an": 1613386,
+    "overall_af": 8.06e-06,
+    "popmax_population": "amr",
+    "popmax_ac": 1,
+    "popmax_an": 60000,
+    "popmax_af": 1.667e-05,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 74934,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 1,
+        "an": 60000,
+        "af": 1.667e-05
+      },
+      "eas": {
+        "ac": 0,
+        "an": 44886,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 12,
+        "an": 1179998,
+        "af": 1.017e-05
+      },
+      "sas": {
+        "ac": 0,
+        "an": 91084,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.817,
+    "alphamissense_score": 0.1375,
+    "alphamissense_class": null,
+    "cadd_phred": 23.1,
+    "sift_score": 0.01,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:37846342",
+      "pmid": "37846342",
+      "pmcid": "PMC10576918",
+      "title": "Palmoplantar keratoderma, pseudo-ainhum and knuckle pads in an African patient: A case report.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2023,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10576918/",
+      "sha256": "3d7e75001d767ac19d67f0940480fc03bd1b87886fd503ff7c67864bb3de495b",
+      "retrieval_tier": "allele_specific",
+      "text": "A heterozygous mutation in the gap junction beta 4 (GJB4) gene was detected c.653G>A (p.Gly218Asp). This missense mutation replaced glycine with aspartic acid at codon 218 of GJB4. This variant was found to be absent in the database of single nucleotide polymorphism (dbSNP, http://ncbi.nlm.nih.gov/SNP). An in silico analysis of the variant was found not to disrupt protein function. However, pathogenicity alone cannot be based on in silico models without functional studies, which in the context of connexin skin disorders is limited. 11 The absence of parental genetic analysis and out-of-family controls limited further bioinformatic analysis.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 99,
+          "sha256": "31becc89d15630f20f71d7813869cf7f4a425bf8b591d86e4b7c08ef7c2e090d",
+          "hazards": [],
+          "text": "A heterozygous mutation in the gap junction beta 4 (GJB4) gene was detected c.653G>A (p.Gly218Asp)."
+        },
+        {
+          "index": 2,
+          "start": 100,
+          "end": 180,
+          "sha256": "6463a4192869f1db185295b99f31f6aaefdf1bce3a94ad49e3b8c6b9bfca3705",
+          "hazards": [],
+          "text": "This missense mutation replaced glycine with aspartic acid at codon 218 of GJB4."
+        },
+        {
+          "index": 3,
+          "start": 181,
+          "end": 304,
+          "sha256": "174566440fadf973f8bd6f18ef979a13f90614124a829619f496b0aa6473557a",
+          "hazards": [],
+          "text": "This variant was found to be absent in the database of single nucleotide polymorphism (dbSNP, http://ncbi.nlm.nih.gov/SNP)."
+        },
+        {
+          "index": 4,
+          "start": 305,
+          "end": 384,
+          "sha256": "64416b767d0b295f6c99c8355174faa740a8e202f90e8a61468c792e54105dfa",
+          "hazards": [],
+          "text": "An in silico analysis of the variant was found not to disrupt protein function."
+        },
+        {
+          "index": 5,
+          "start": 385,
+          "end": 648,
+          "sha256": "ff1d319210f1d5757ab5836ac95585a278baf62a6b7a734f0a31f9530d94a094",
+          "hazards": [],
+          "text": "However, pathogenicity alone cannot be based on in silico models without functional studies, which in the context of connexin skin disorders is limited. 11 The absence of parental genetic analysis and out-of-family controls limited further bioinformatic analysis."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41889596",
+      "pmid": "41889596",
+      "pmcid": "PMC13016102",
+      "title": "E114G de Novo Mutation in GJB2 Gene in a Chinese Patient with Classical Vohwinkel Syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13016102/",
+      "sha256": "2928aa7fb1594a2ac5226c7b46a2a8a60bb796f40688725991d80de22652cf3e",
+      "retrieval_tier": "gene_context",
+      "text": "Vohwinkel syndrome (VS) is a rare autosomal dominant form of palmoplantar keratoderma (PPK), characterized by diffuse hyperkeratosis of the palms and soles, starfish-shaped keratotic lesions, and pseudo-ainhum. Mutations in GJB2 have been implicated in VS pathogenesis. In this study, Sanger sequencing of the GJB2 coding exons and exon-intron boundaries was performed in a Chinese patient with VS. A missense mutation c.341A>G (E114G) was also identified. This finding expands the mutational spectrum of VS and provides further insight into its genetic basis, which may facilitate improved genetic screening and counseling of affected families.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 210,
+          "sha256": "c291764a6e11904c333e622e50313df69be5c15dbc21504d695fa8f832f26647",
+          "hazards": [],
+          "text": "Vohwinkel syndrome (VS) is a rare autosomal dominant form of palmoplantar keratoderma (PPK), characterized by diffuse hyperkeratosis of the palms and soles, starfish-shaped keratotic lesions, and pseudo-ainhum."
+        },
+        {
+          "index": 2,
+          "start": 211,
+          "end": 269,
+          "sha256": "8ac2aabfa646aa0041b1ee59cb3354f42b175ef52639989449840a309402f912",
+          "hazards": [],
+          "text": "Mutations in GJB2 have been implicated in VS pathogenesis."
+        },
+        {
+          "index": 3,
+          "start": 270,
+          "end": 398,
+          "sha256": "e96e35154bcf983cd85b931ee4050bf3e988691318211249b01e8da5d9a6a03a",
+          "hazards": [],
+          "text": "In this study, Sanger sequencing of the GJB2 coding exons and exon-intron boundaries was performed in a Chinese patient with VS."
+        },
+        {
+          "index": 4,
+          "start": 399,
+          "end": 456,
+          "sha256": "36241d40f042c581999cf927bdd50ea08f09539cb0309e8f147875eb50d23ab0",
+          "hazards": [],
+          "text": "A missense mutation c.341A>G (E114G) was also identified."
+        },
+        {
+          "index": 5,
+          "start": 457,
+          "end": 645,
+          "sha256": "7f8938ebeedb4ceaac60b4f208b005cd24db1503566499a66cbb8e165ca700b8",
+          "hazards": [],
+          "text": "This finding expands the mutational spectrum of VS and provides further insight into its genetic basis, which may facilitate improved genetic screening and counseling of affected families."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-025",
+  "variant": {
+    "gene": "BRCA1",
+    "transcript": "NM_007294.4",
+    "ensembl_transcript_id": "ENST00000357654",
+    "mane_select": "NM_007294.4",
+    "locus_grch38": "chr17:43067702:T>C",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.4987-7A>G",
+    "hgvs_p": null,
+    "protein_aliases": [],
+    "legacy_aliases": [],
+    "consequence": "splice_region",
+    "vep_consequence_terms": [
+      "splice_region_variant",
+      "splice_polypyrimidine_tract_variant",
+      "intron_variant"
+    ],
+    "exon_number": null,
+    "total_exons": null,
+    "cds_start": null,
+    "cds_end": null,
+    "protein_start": null,
+    "protein_end": null,
+    "domains": []
+  },
+  "disease": {
+    "name": "Hereditary breast and ovarian cancer syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "17-43067702-T-C",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": null,
+    "alphamissense_class": null,
+    "cadd_phred": 20.6,
+    "sift_score": null,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.65
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:42199731",
+      "pmid": "42199731",
+      "pmcid": "PMC13199758",
+      "title": "Deep Learning and Experimental Validation of BRCA1-Associated Protein-1 Missense Variant Pathogenicity in Uveal Melanoma.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13199758/",
+      "sha256": "de970fa777dc8170c38eff0b8128c6f4d3ed77041bf8f35d187db87c33107c5d",
+      "retrieval_tier": "gene_context",
+      "text": "Objective To benchmark the pathogenicity predictions of AlphaMissense, a deep learning model, against high-throughput functional scores from saturation genome editing (SGE) for all experimentally tested BRCA1-associated protein-1 ( BAP1 ) missense variants in uveal melanoma (UM). Design Cross-sectional analytical study comparing computational predictions with experimentally derived functional classifications and clinical annotations. Subjects participants and/or controls ClusteredAll 4619 BAP1 single amino acid substitutions profiled in a published Regularly Interspaced Short Palindromic Repeats-Cas9 SGE viability assay. No separate control cohort was required. Methods Saturation genome editing log 2 -fitness scores were dichotomized at a validated depletion threshold. Prediction tools AlphaMissense, Rare Exome Variant Ensemble Learner (REVEL), Meta-predictor based on a Recurrent Neural Network (MetaRNN), and Combined Annotation Dependent Depletion (CADD) scores were aligned to SGE classifications. Diagnostic performance was assessed using receiver operating characteristic (ROC) and precision-recall (PR) analyses.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 280,
+          "sha256": "4b3f253812019df7f7c5ed83d0ede98694e89358105da0b9ac1f95eff313886e",
+          "hazards": [],
+          "text": "Objective To benchmark the pathogenicity predictions of AlphaMissense, a deep learning model, against high-throughput functional scores from saturation genome editing (SGE) for all experimentally tested BRCA1-associated protein-1 ( BAP1 ) missense variants in uveal melanoma (UM)."
+        },
+        {
+          "index": 2,
+          "start": 281,
+          "end": 437,
+          "sha256": "205ab4335fa0e57cc1597dc276927d43568b49e7b29d444b9b0e97a576d95dad",
+          "hazards": [],
+          "text": "Design Cross-sectional analytical study comparing computational predictions with experimentally derived functional classifications and clinical annotations."
+        },
+        {
+          "index": 3,
+          "start": 438,
+          "end": 628,
+          "sha256": "79bb13df967a1484b5c01f189f843a7d2f9e2f89dbfce0e78cdfaadbbd6eb255",
+          "hazards": [],
+          "text": "Subjects participants and/or controls ClusteredAll 4619 BAP1 single amino acid substitutions profiled in a published Regularly Interspaced Short Palindromic Repeats-Cas9 SGE viability assay."
+        },
+        {
+          "index": 4,
+          "start": 629,
+          "end": 669,
+          "sha256": "b23a1c0ed754dec9cc38b7232b43182ec811194767183d7c7dde150a7eac20e7",
+          "hazards": [],
+          "text": "No separate control cohort was required."
+        },
+        {
+          "index": 5,
+          "start": 670,
+          "end": 779,
+          "sha256": "62e9f5f4c4f7ec5e0ae691eb0cc41ebbf3450bd041bc556eb5cf6862342b5f24",
+          "hazards": [],
+          "text": "Methods Saturation genome editing log 2 -fitness scores were dichotomized at a validated depletion threshold."
+        },
+        {
+          "index": 6,
+          "start": 780,
+          "end": 1013,
+          "sha256": "5d51c338f7ee2527049a7bfe77a0c753b50ac2141267f3c4ff381a1a3df6d8a2",
+          "hazards": [],
+          "text": "Prediction tools AlphaMissense, Rare Exome Variant Ensemble Learner (REVEL), Meta-predictor based on a Recurrent Neural Network (MetaRNN), and Combined Annotation Dependent Depletion (CADD) scores were aligned to SGE classifications."
+        },
+        {
+          "index": 7,
+          "start": 1014,
+          "end": 1131,
+          "sha256": "a9849a45d0397b3349e79e52ece2bb8fa2028c6a510e3db33683f4fc1dac7eab",
+          "hazards": [],
+          "text": "Diagnostic performance was assessed using receiver operating characteristic (ROC) and precision-recall (PR) analyses."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42646584",
+      "pmid": "42646584",
+      "pmcid": "PMC13515063",
+      "title": "Identification and Computational Analysis of &lt;i&gt;BRCA1&lt;/i&gt; Variants in Mexican Women from Jalisco, Mexico, with Breast and Ovarian Cancer.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13515063/",
+      "sha256": "50d7b31a3266f00262064f6eeed0242fb6f01f2b8dd7230f7d5d380c82f8bd9b",
+      "retrieval_tier": "gene_context",
+      "text": "Background Breast and ovarian cancer are among the most common neoplasms in women, and germline variants in the BRCA1 gene markedly increase the risk of developing them. Despite existing studies, the frequency and spectrum of BRCA1 variants in women from Jalisco, Mexico, remain underexplored. Objective To identify and characterize BRCA1 variants in a cohort of Mexican women with breast and ovarian cancer, and to assess their functional and splicing consequences through computational analysis. Methodology Genomic DNA from 228 women with breast and/or ovarian cancer, selected by clinical criteria suggestive of hereditary cancer, was analyzed by next-generation sequencing. The functional impact of point variants was predicted with Ensembl VEP, SIFT, PolyPhen-2, REVEL, CADD, and AlphaMissense, and their effect on splicing was evaluated with SpliceAI, using the MANE Select canonical transcript (NM_007294.4). Results BRCA1 variants were identified in 14.0% of this screening-enriched cohort, with carrier proportions of 16.2% in ovarian and 13.6% in breast cancer; these figures reflect a selected series and do not represent population prevalence. Breast cancer carriers showed a younger age at diagnosis, a higher proportion of the triple-negative phenotype, and a stronger family history.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 169,
+          "sha256": "0188952b993aecf56e65c6c6e4b4f23a2e099bda52d3ac5c3512c45c86395223",
+          "hazards": [],
+          "text": "Background Breast and ovarian cancer are among the most common neoplasms in women, and germline variants in the BRCA1 gene markedly increase the risk of developing them."
+        },
+        {
+          "index": 2,
+          "start": 170,
+          "end": 293,
+          "sha256": "2a1e567e47368d0a5652595bc02bc10d6056f75a3ae91b77cf5d0b27c4336d70",
+          "hazards": [],
+          "text": "Despite existing studies, the frequency and spectrum of BRCA1 variants in women from Jalisco, Mexico, remain underexplored."
+        },
+        {
+          "index": 3,
+          "start": 294,
+          "end": 497,
+          "sha256": "6f85ae02c170d1144bc0967c447f3648eed279d3c2c5c900966f682016a1549b",
+          "hazards": [],
+          "text": "Objective To identify and characterize BRCA1 variants in a cohort of Mexican women with breast and ovarian cancer, and to assess their functional and splicing consequences through computational analysis."
+        },
+        {
+          "index": 4,
+          "start": 498,
+          "end": 678,
+          "sha256": "d9cb9169fef99a1de2ffbffe6c9fa613a6f000b56a597c7f6e64ed966931fff6",
+          "hazards": [],
+          "text": "Methodology Genomic DNA from 228 women with breast and/or ovarian cancer, selected by clinical criteria suggestive of hereditary cancer, was analyzed by next-generation sequencing."
+        },
+        {
+          "index": 5,
+          "start": 679,
+          "end": 916,
+          "sha256": "d921d4c00c766fc1740651147641f25a03d9498d32d5ae1f73a9b5ae590d5b3e",
+          "hazards": [],
+          "text": "The functional impact of point variants was predicted with Ensembl VEP, SIFT, PolyPhen-2, REVEL, CADD, and AlphaMissense, and their effect on splicing was evaluated with SpliceAI, using the MANE Select canonical transcript (NM_007294.4)."
+        },
+        {
+          "index": 6,
+          "start": 917,
+          "end": 1156,
+          "sha256": "725100c600fe899fda88c5fe3c0ede335e2f7a2bbdfa70110c66b79ce6ae796d",
+          "hazards": [],
+          "text": "Results BRCA1 variants were identified in 14.0% of this screening-enriched cohort, with carrier proportions of 16.2% in ovarian and 13.6% in breast cancer; these figures reflect a selected series and do not represent population prevalence."
+        },
+        {
+          "index": 7,
+          "start": 1157,
+          "end": 1299,
+          "sha256": "621374ebb4ad74d9e1c994701b37ef66553ad938317f5dcc9135efd4b79d186f",
+          "hazards": [],
+          "text": "Breast cancer carriers showed a younger age at diagnosis, a higher proportion of the triple-negative phenotype, and a stronger family history."
+        }
+      ]
+    }
+  ]
+}

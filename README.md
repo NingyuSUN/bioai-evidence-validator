@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="https://ningyusun.github.io/bioai-evidence-validator/leaderboard/"><b>Leaderboard v1</b></a> ·
-  <a href="https://ningyusun.github.io/bioai-evidence-validator/leaderboard_v2/"><b>Leaderboard v2 (300 Real Papers)</b></a> ·
-  <a href="https://ningyusun.github.io/bioai-evidence-validator/"><b>Documentation</b></a> ·
-  <a href="examples/acmg_triage/README.md"><b>ACMG Triage</b></a> ·
+  <a href="https://ningyusun.github.io/bioai-evidence-validator/leaderboard_v2/"><b>Leaderboard v2 (300 Papers)</b></a> ·
+  <a href="https://ningyusun.github.io/bioai-evidence-validator/hallucination_atlas/"><b>Hallucination Atlas (100 PMC)</b></a> ·
+  <a href="examples/acmg_triage_v2/README.md"><b>ACMG Triage v2 (200 ClinVar)</b></a> ·
+  <a href="https://ningyusun.github.io/bioai-evidence-validator/"><b>Docs</b></a> ·
   <a href="https://ningyusun.github.io/evidport/"><b>EvidPort Workbench</b></a>
 </p>
 
@@ -96,6 +96,8 @@ The first two showcases compare deterministic `$0` local-CPU gates against reali
 | --- | --- |
 | [BioCuration-Bench v2 (Real Papers)](https://ningyusun.github.io/bioai-evidence-validator/leaderboard_v2/) | 300 sealed real-paper items (105 PMC XMLs, 1,800 blind long-context calls across 6 LLM arms): naked LLMs spread `J = 0.500–0.907` (1.9% recall on retracted citations); `full_trust_stack + gemini_4_neon_low` reaches **`J = 0.987` (100% recall, 0.0% leakage, `$1.29/1k`)** while short-circuiting 36.3% of LLM calls. [Details](evaluation/biocuration_bench_v2/README.md) |
 | [BioCuration-Bench v1 Leaderboard](https://ningyusun.github.io/bioai-evidence-validator/leaderboard/) | Compare 8 baselines on 90 sealed items: naked text-only blind LLMs (`J = 0.822–0.844`, `16.7%–18.9%` leakage at `3.3–10.4 s/item`) vs `$0` local-CPU `full_trust_stack` (`J = 0.933`, `4.8%` leakage in `0.48 ms/item`) and `full_trust_stack_plus_3vendor` hybrid (`J = 0.956`, `100.0%` specificity, `116 ms/item`). [Reproduce](evaluation/biocuration_bench/README.md#reproduce-locally) |
+| [Biomedical LLM Hallucination Atlas](https://ningyusun.github.io/bioai-evidence-validator/hallucination_atlas/) | Interactive searchable web atlas auditing **1,800 wild claims** across **100 real Open Access PMC papers** and 3 frontier labs: **9.8% (`177/1,800`)** flagged (`4.4%` causal inflation, `3.3%` scope omission, `1.4%` quote alteration, `1.0%` numeric drift); `$0` `EvidPort + BEV027` catches `100%` of quote defects and `26.6%` of all defects locally. [Details](evaluation/hallucination_atlas/README.md) |
+| [ACMG-Triage v2 (200 Real ClinVar Variants)](examples/acmg_triage_v2/README.md) | 200 real GRCh38 ClinVar germline alleles across 19 genes (1,200 blind 3-vendor calls): `EvidPort + BEV027 + Tavtigian` lifts P/LP vs B/LB macro-F1 from **51.4% to 69.1%**, cuts critical clinical reversals by **84.6%** (**2.7% to 0.4%**; **0.0%** at `2/3` consensus), halves Brier (**0.170 to 0.082**), and cuts unverified citations from **40.9% to 0.0%**. |
 | [ACMG/AMP Triage](examples/acmg_triage/README.md) | Compare unguarded replay (`22/28`, `6/6` false P/LP) and naked 3-vendor LLMs (`21/28`–`27/28`, boundary drift without deterministic scoring) against `EvidPort + BEV027` grounded triage (**28/28, 100.0%**, **0/6** false P/LP, `Brier = 0.0013`). |
 | [ClinGen Gene–Disease Profile](community/profiles/gene-disease-validity/README.md) | Compare the research-summary and human-reviewed catalog decisions for the same assigned classification. |
 | [ClinVar germline](examples/clinvar_germline/README.md) | Follow 5,026 variants across pinned ClinVar snapshots and examine how dissenting submissions predict later reclassification. |

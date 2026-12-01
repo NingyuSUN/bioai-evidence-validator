@@ -1,0 +1,216 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-153",
+  "variant": {
+    "gene": "PALB2",
+    "transcript": "NM_024675.4",
+    "ensembl_transcript_id": "ENST00000261584",
+    "mane_select": "NM_024675.4",
+    "locus_grch38": "chr16:23636013:TC>T",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.532del",
+    "hgvs_p": "p.Glu178AsnfsTer15",
+    "protein_aliases": [
+      "p.Glu178AsnfsTer15",
+      "Glu178AsnfsTer15"
+    ],
+    "legacy_aliases": [
+      "NM_024675.3(PALB2):c.532del",
+      "p.Glu178fs",
+      "E178fs"
+    ],
+    "consequence": "frameshift",
+    "vep_consequence_terms": [
+      "frameshift_variant"
+    ],
+    "exon_number": 4,
+    "total_exons": 13,
+    "cds_start": 532,
+    "cds_end": 532,
+    "protein_start": 178,
+    "protein_end": 178,
+    "domains": [
+      "AF",
+      "PTHR14662"
+    ]
+  },
+  "disease": {
+    "name": "PALB2-related hereditary breast and pancreatic cancer",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "16-23636013-TC-T",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": null,
+    "alphamissense_class": null,
+    "cadd_phred": null,
+    "sift_score": null,
+    "polyphen_score": null,
+    "spliceai_max_ds": null
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:39519042",
+      "pmid": "39519042",
+      "pmcid": "PMC11545958",
+      "title": "Double Heterozygous Pathogenic Variants in TP53 and CHEK2 in Boy with Undifferentiated Embryonal Sarcoma of the Liver.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2024,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11545958/",
+      "sha256": "c3c4dbe11825bc0882e51f368711780dd05a11311f3823f3e7fb428bc41fa878",
+      "retrieval_tier": "allele_specific",
+      "text": "Undifferentiated embryonal sarcoma of the liver is a rare mesenchymal malignancy that predominantly occurs in children. The relationship between this tumor entity and germline pathogenic variants (PVs) remains undefined. Here, we present the clinical case of a male patient diagnosed with undifferentiated embryonal sarcoma of the liver. Both germline and tumor samples were analyzed using next-generation sequencing. In the tumor tissue, PVs in TP53 (NM_000546.5):c.532del p.(His178Thrfs*69) and CHEK2 (NM_007194.4):c.85C>T p.(Gln29*) were identified, with both confirmed to be of germline origin. Copy number analyses indicated a loss of the wildtype TP53 allele in the tumor, consistent with a second hit, while it was the variant CHEK2 allele that was lost in the tumor. Our data indicate that the germline TP53 PV acts as a driver of tumorigenesis in the reported case and support a complex interaction between the germline TP53 and CHEK2 PVs.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 119,
+          "sha256": "75c619c97bd77b4d85803a7dfc95fd4106f961b986b1e6187c5b03fc22c20f76",
+          "hazards": [],
+          "text": "Undifferentiated embryonal sarcoma of the liver is a rare mesenchymal malignancy that predominantly occurs in children."
+        },
+        {
+          "index": 2,
+          "start": 120,
+          "end": 220,
+          "sha256": "72ccd72168f6d9cf2752a2b7016bbe030c9a90d1e930c31c9d978ab271bf1941",
+          "hazards": [],
+          "text": "The relationship between this tumor entity and germline pathogenic variants (PVs) remains undefined."
+        },
+        {
+          "index": 3,
+          "start": 221,
+          "end": 337,
+          "sha256": "437fc0dcf6c34bf24acd8e6eabc24c81adc4172adbdce6c4c470752f226c8322",
+          "hazards": [],
+          "text": "Here, we present the clinical case of a male patient diagnosed with undifferentiated embryonal sarcoma of the liver."
+        },
+        {
+          "index": 4,
+          "start": 338,
+          "end": 417,
+          "sha256": "8a68e77f833f1015099014f8c2206508162cf1b1f1cf2cc9255bd5ad113458dd",
+          "hazards": [],
+          "text": "Both germline and tumor samples were analyzed using next-generation sequencing."
+        },
+        {
+          "index": 5,
+          "start": 418,
+          "end": 598,
+          "sha256": "2f74f7691167fe4f194e0b88a2465385575abb04de4fca4ef6c0a33f82e6dad0",
+          "hazards": [],
+          "text": "In the tumor tissue, PVs in TP53 (NM_000546.5):c.532del p.(His178Thrfs*69) and CHEK2 (NM_007194.4):c.85C>T p.(Gln29*) were identified, with both confirmed to be of germline origin."
+        },
+        {
+          "index": 6,
+          "start": 599,
+          "end": 774,
+          "sha256": "4c3b7692ac5d6ce2e8354861cb9d752a84715973a1941fd80dbebdc417f6f585",
+          "hazards": [],
+          "text": "Copy number analyses indicated a loss of the wildtype TP53 allele in the tumor, consistent with a second hit, while it was the variant CHEK2 allele that was lost in the tumor."
+        },
+        {
+          "index": 7,
+          "start": 775,
+          "end": 948,
+          "sha256": "e68c0c39d43e56736dc1d566d948c88217d706fc29976845b573d771ea0de658",
+          "hazards": [],
+          "text": "Our data indicate that the germline TP53 PV acts as a driver of tumorigenesis in the reported case and support a complex interaction between the germline TP53 and CHEK2 PVs."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41554690",
+      "pmid": "41554690",
+      "pmcid": "PMC12824253",
+      "title": "Site-saturation functional screens identify PALB2 missense variants associated with increased breast cancer risk.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824253/",
+      "sha256": "daaace6cda6959f0e1ddb9c80aef4cadaf34828a8dfaafdd0b74d54d13c7da3c",
+      "retrieval_tier": "gene_context",
+      "text": "Loss-of-function variants in PALB2 give rise to defects in DNA damage repair by homologous recombination (HR), increasing the risk of breast cancer in female carriers. Here we assay 84% of all possible missense variants in 11 out of 13 PALB2 exons using site-saturation functional screens with PARP inhibitor sensitivity as a readout for HR. These exons encode the coiled-coil and WD40 domains, which we identify as the minimal regions required for HR. Furthermore, we reveal the functional impact of 6718 missense variants, classifying 3904 variants as functional (58%), 2422 as intermediate (36%), and 392 as damaging (6%). A burden-type analysis shows that damaging missense variants in PALB2 are associated with a significantly increased risk of breast cancer, similar to that observed for truncating variants.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 167,
+          "sha256": "954e7f3c494fd58fe9e5fe6e94a4c97883d457385a653533b57842cc49748e18",
+          "hazards": [],
+          "text": "Loss-of-function variants in PALB2 give rise to defects in DNA damage repair by homologous recombination (HR), increasing the risk of breast cancer in female carriers."
+        },
+        {
+          "index": 2,
+          "start": 168,
+          "end": 341,
+          "sha256": "3c6baf2a4bfebbe76fc7a669c812bfca8d6e63eaabc98f40af1f37971868cbd7",
+          "hazards": [],
+          "text": "Here we assay 84% of all possible missense variants in 11 out of 13 PALB2 exons using site-saturation functional screens with PARP inhibitor sensitivity as a readout for HR."
+        },
+        {
+          "index": 3,
+          "start": 342,
+          "end": 452,
+          "sha256": "00246b88ad191628d3fe7787638baa535a7c29328947fb1cc020e3f28072d434",
+          "hazards": [],
+          "text": "These exons encode the coiled-coil and WD40 domains, which we identify as the minimal regions required for HR."
+        },
+        {
+          "index": 4,
+          "start": 453,
+          "end": 625,
+          "sha256": "ee9596c238e0430b5a6330a0e31dd5ff2797aaf41819e6fe515747b71e291d89",
+          "hazards": [],
+          "text": "Furthermore, we reveal the functional impact of 6718 missense variants, classifying 3904 variants as functional (58%), 2422 as intermediate (36%), and 392 as damaging (6%)."
+        },
+        {
+          "index": 5,
+          "start": 626,
+          "end": 814,
+          "sha256": "e8ed40d012c65a7e561c441cf650bdd6f0989f0ec6af560f53ed3b5461b549b1",
+          "hazards": [],
+          "text": "A burden-type analysis shows that damaging missense variants in PALB2 are associated with a significantly increased risk of breast cancer, similar to that observed for truncating variants."
+        }
+      ]
+    }
+  ]
+}

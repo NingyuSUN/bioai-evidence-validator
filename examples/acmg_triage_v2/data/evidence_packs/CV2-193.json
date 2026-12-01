@@ -1,0 +1,241 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-193",
+  "variant": {
+    "gene": "TP53",
+    "transcript": "NM_000546.6",
+    "ensembl_transcript_id": "ENST00000269305",
+    "mane_select": "NM_000546.6",
+    "locus_grch38": "chr17:7674891:G>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.640C>T",
+    "hgvs_p": "p.His214Tyr",
+    "protein_aliases": [
+      "p.His214Tyr",
+      "His214Tyr",
+      "H214Y",
+      "p.H214Y"
+    ],
+    "legacy_aliases": [
+      "NM_000546.6(TP53):c.640C>T",
+      "p.His214Tyr",
+      "H175Y",
+      "H214Y",
+      "H55Y",
+      "H82Y"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 6,
+    "total_exons": 11,
+    "cds_start": 640,
+    "cds_end": 640,
+    "protein_start": 214,
+    "protein_end": 214,
+    "domains": [
+      "1gzh",
+      "1kzy",
+      "1tsr",
+      "1tup",
+      "1uol",
+      "1ycs"
+    ]
+  },
+  "disease": {
+    "name": "Li-Fraumeni syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "17-7674891-G-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.736,
+    "alphamissense_score": 0.8018,
+    "alphamissense_class": null,
+    "cadd_phred": 26.8,
+    "sift_score": 0.0,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:42774970",
+      "pmid": "42774970",
+      "pmcid": "PMC13596127",
+      "title": "Isocitrate Dehydrogenase (IDH)-Wildtype Glioblastoma With an Unusual EWSR1::RAD51B Gene Fusion: A Case Report and Review of the Literature.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13596127/",
+      "sha256": "bfc7ede4ac817e1695cc2755a2b2ba8483ac601bfaf372cbf0e7749effb675ee",
+      "retrieval_tier": "allele_specific",
+      "text": "Glioblastoma (GBM) is the most common primary malignant neoplasm of the central nervous system in adults. GBM is defined as an isocitrate dehydrogenase (IDH)-wildtype diffuse astrocytic glioma with characteristic histologic and/or molecular features. The expanding use of integrated histologic, molecular, and epigenetic diagnostics has revealed increasing biological heterogeneity within this category. We report a case of a 73-year-old man with GBM, IDH-wildtype, harboring a novel EWSR1::RAD51B gene fusion identified by next-generation sequencing (NGS). Magnetic resonance imaging revealed a heterogeneous, predominantly peripherally enhancing mass involving the left temporal, parietal, and occipital lobes. Histologic examination demonstrated a diffusely infiltrative high-grade glioma with marked nuclear pleomorphism, brisk mitotic activity, microvascular proliferation, and geographic and pseudopalisading necrosis. Immunohistochemistry was supportive of GBM.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 105,
+          "sha256": "d40914e009b5e89b6275234c8a63587764067ae0958f3086c54f2d64e130e0e7",
+          "hazards": [],
+          "text": "Glioblastoma (GBM) is the most common primary malignant neoplasm of the central nervous system in adults."
+        },
+        {
+          "index": 2,
+          "start": 106,
+          "end": 250,
+          "sha256": "0800068ee3a08cfe3cec377aa34cd93657143d9a082d41738a8911991d3f7123",
+          "hazards": [],
+          "text": "GBM is defined as an isocitrate dehydrogenase (IDH)-wildtype diffuse astrocytic glioma with characteristic histologic and/or molecular features."
+        },
+        {
+          "index": 3,
+          "start": 251,
+          "end": 403,
+          "sha256": "4019211e3b347d61fb8d14a7fcec056f415b0c046e80b1baaa9f12723e5ec04f",
+          "hazards": [],
+          "text": "The expanding use of integrated histologic, molecular, and epigenetic diagnostics has revealed increasing biological heterogeneity within this category."
+        },
+        {
+          "index": 4,
+          "start": 404,
+          "end": 557,
+          "sha256": "b2876bd43b2cf01a64c1d963496e0bd137524ca419dd10e264d9823decbeba85",
+          "hazards": [],
+          "text": "We report a case of a 73-year-old man with GBM, IDH-wildtype, harboring a novel EWSR1::RAD51B gene fusion identified by next-generation sequencing (NGS)."
+        },
+        {
+          "index": 5,
+          "start": 558,
+          "end": 712,
+          "sha256": "35f5e9d2eab56fb5ec3f36c2b550bbbe14fc6d2e22817bc543ff13bad23dca76",
+          "hazards": [],
+          "text": "Magnetic resonance imaging revealed a heterogeneous, predominantly peripherally enhancing mass involving the left temporal, parietal, and occipital lobes."
+        },
+        {
+          "index": 6,
+          "start": 713,
+          "end": 924,
+          "sha256": "2772af7f1f2fe8253521f034d4c31505fa6b056211cced19791cd65fd464a98c",
+          "hazards": [],
+          "text": "Histologic examination demonstrated a diffusely infiltrative high-grade glioma with marked nuclear pleomorphism, brisk mitotic activity, microvascular proliferation, and geographic and pseudopalisading necrosis."
+        },
+        {
+          "index": 7,
+          "start": 925,
+          "end": 968,
+          "sha256": "60f38080b9199a43b34c279e42026befea6bcda3d4e984f25a9aa8dd6bc3d847",
+          "hazards": [],
+          "text": "Immunohistochemistry was supportive of GBM."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:43046672",
+      "pmid": "43046672",
+      "pmcid": "PMC13778632",
+      "title": "Conflicting Sequencing Results in Breast Cancer: Unraveling the TP53 Mutation Mystery.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13778632/",
+      "sha256": "cbb59ecfa35e4701b668ab0bc91883c7a099637092185887c237832fed328ba9",
+      "retrieval_tier": "gene_context",
+      "text": "Background In early-onset or familial breast cancer, NGS is routinely used for germline mutation screening. However, detection of pathogenic variants at low allele frequencies may complicate clinical diagnosis. Case presentation We report a case of advanced breast cancer in which a TP53 mutation identified in whole blood likely reflects tumor-derived circulating tumor DNA (ctDNA) rather than a true germline event. A 45-year-old Chinese female with invasive lobular carcinoma underwent germline mutation analysis using NGS on peripheral blood, targeting 23 cancer-related genes including TP53. NGS identified a TP53 missense mutation (NM_000546.6:c.818G>A; p.R273H) at a variant allele frequency of 26.28%. Validation was attempted via sanger sequencing, and NGS was subsequently repeated on isolated peripheral blood leukocytes after plasma removal to ascertain the mutation's origin. Although the initial NGS assay detected the TP53 p.R273H mutation at 26.28%, sanger sequencing did not confirm its presence.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 107,
+          "sha256": "fd73fea529b8c3dca3ef4debc6ae73c18fb968fb9447793094f821a9ecdb72ae",
+          "hazards": [],
+          "text": "Background In early-onset or familial breast cancer, NGS is routinely used for germline mutation screening."
+        },
+        {
+          "index": 2,
+          "start": 108,
+          "end": 210,
+          "sha256": "5c8972f6c03e1f1e3bf56dec096b48db09854086d3bc728785dbb75c6b601779",
+          "hazards": [],
+          "text": "However, detection of pathogenic variants at low allele frequencies may complicate clinical diagnosis."
+        },
+        {
+          "index": 3,
+          "start": 211,
+          "end": 417,
+          "sha256": "cf681c24acf471b844c256f79d8b1e4b0de1420cd035a73707e5a99e671f4300",
+          "hazards": [],
+          "text": "Case presentation We report a case of advanced breast cancer in which a TP53 mutation identified in whole blood likely reflects tumor-derived circulating tumor DNA (ctDNA) rather than a true germline event."
+        },
+        {
+          "index": 4,
+          "start": 418,
+          "end": 596,
+          "sha256": "a360f15d289e04de3b38259446a6031ccc31125004936e2e7e39644e76eed8d6",
+          "hazards": [],
+          "text": "A 45-year-old Chinese female with invasive lobular carcinoma underwent germline mutation analysis using NGS on peripheral blood, targeting 23 cancer-related genes including TP53."
+        },
+        {
+          "index": 5,
+          "start": 597,
+          "end": 709,
+          "sha256": "b860e8b35c3887ed955058562d6776556359bd5f065e92a96944f1393ee1a656",
+          "hazards": [],
+          "text": "NGS identified a TP53 missense mutation (NM_000546.6:c.818G>A; p.R273H) at a variant allele frequency of 26.28%."
+        },
+        {
+          "index": 6,
+          "start": 710,
+          "end": 888,
+          "sha256": "ef9bee569e80adad4af99ced7648df4d226cd3fbdf89582cb83b972cb5688102",
+          "hazards": [],
+          "text": "Validation was attempted via sanger sequencing, and NGS was subsequently repeated on isolated peripheral blood leukocytes after plasma removal to ascertain the mutation's origin."
+        },
+        {
+          "index": 7,
+          "start": 889,
+          "end": 1013,
+          "sha256": "fc38b7a0834d46fcdf6a91ccf7d52833cc4de359f571b4bde315c7b05389a8c1",
+          "hazards": [],
+          "text": "Although the initial NGS assay detected the TP53 p.R273H mutation at 26.28%, sanger sequencing did not confirm its presence."
+        }
+      ]
+    }
+  ]
+}

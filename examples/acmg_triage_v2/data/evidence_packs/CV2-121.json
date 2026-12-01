@@ -1,0 +1,237 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-121",
+  "variant": {
+    "gene": "MYBPC3",
+    "transcript": "NM_000256.3",
+    "ensembl_transcript_id": "ENST00000545968",
+    "mane_select": "NM_000256.3",
+    "locus_grch38": "chr11:47342719:G>C",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1483C>G",
+    "hgvs_p": "p.Arg495Gly",
+    "protein_aliases": [
+      "p.Arg495Gly",
+      "Arg495Gly",
+      "R495G",
+      "p.R495G"
+    ],
+    "legacy_aliases": [
+      "p.R495G:CGG>GGG",
+      "R495G"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 17,
+    "total_exons": 35,
+    "cds_start": 1483,
+    "cds_end": 1483,
+    "protein_start": 495,
+    "protein_end": 495,
+    "domains": [
+      "2",
+      "2mq0",
+      "2mq3",
+      "8g4l",
+      "AF",
+      "PF07679"
+    ]
+  },
+  "disease": {
+    "name": "Hypertrophic cardiomyopathy",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "11-47342719-G-C",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": false,
+    "overall_ac": 0,
+    "overall_an": 1460000,
+    "overall_af": 0.0,
+    "popmax_population": null,
+    "popmax_ac": 0,
+    "popmax_an": 0,
+    "popmax_af": 0.0,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      },
+      "sas": {
+        "ac": 0,
+        "an": 60000,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.504,
+    "alphamissense_score": 0.1428,
+    "alphamissense_class": null,
+    "cadd_phred": 23.1,
+    "sift_score": 0.0,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:43083089",
+      "pmid": "43083089",
+      "pmcid": "PMC13802902",
+      "title": "Functional Characterization of a Novel &lt;i&gt;MYBPC3&lt;/i&gt; Splice-Altering Variant Identified in a Chinese Patient with Hypertrophic Cardiomyopathy.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13802902/",
+      "sha256": "5402dc34bf8203461ed144a1148f94366bd5bc851421d9b9a509ae878f5e9994",
+      "retrieval_tier": "gene_context",
+      "text": "Background Hypertrophic cardiomyopathy (HCM) is a genetically heterogeneous myocardial disorder in which variants in MYBPC3 represent a major genetic cause, although the functional significance of newly identified splice-region variants often remains uncertain. Methods We investigated a previously unreported heterozygous MYBPC3 variant, NM_000256.3: c.2414-6_2421del, identified by whole-exome sequencing in a Chinese male patient with HCM and cardiac dysfunction. Adenoviral vectors expressing wild-type (Ad-WT) or mutant (Ad-MUT) MYBPC3 were used to establish cardiomyocyte models. Results Compared with Ad-WT cells, Ad-MUT cells showed increased ANP and BNP expression, enhanced ERK phosphorylation, and cytoskeletal alterations assessed by phalloidin staining, indicating a hypertrophic cellular response. Three region-specific RT-qPCR assays demonstrated reduced MYBPC3 transcript abundance in Ad-MUT cells, with a greater reduction in the exon 25-26-spanning amplicon, suggesting altered RNA processing involving the variant-adjacent region. Cycloheximide treatment increased the abundance of mutant-associated transcripts, supporting their degradation through nonsense-mediated mRNA decay. Conclusions MYBPC3 c.2414-6_2421del disrupts transcript processing and promotes nonsense-mediated mRNA decay (NMD)-associated transcript depletion, accompanied by cardiomyocyte hypertrophic remodeling.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 261,
+          "sha256": "b2c6e7686d2a55d23d6d3b54ce2fb17c6b4a645aeb855eac7ddcaa3b53680de8",
+          "hazards": [],
+          "text": "Background Hypertrophic cardiomyopathy (HCM) is a genetically heterogeneous myocardial disorder in which variants in MYBPC3 represent a major genetic cause, although the functional significance of newly identified splice-region variants often remains uncertain."
+        },
+        {
+          "index": 2,
+          "start": 262,
+          "end": 466,
+          "sha256": "c3e0769438a2f908db655af092f989e9053643e7de65349dc4cb92d7d723a0f7",
+          "hazards": [],
+          "text": "Methods We investigated a previously unreported heterozygous MYBPC3 variant, NM_000256.3: c.2414-6_2421del, identified by whole-exome sequencing in a Chinese male patient with HCM and cardiac dysfunction."
+        },
+        {
+          "index": 3,
+          "start": 467,
+          "end": 585,
+          "sha256": "cf75b1e963ecff950b9650d6c30a8ae0aa8503f4e133bf617544a944c7aeb4d3",
+          "hazards": [],
+          "text": "Adenoviral vectors expressing wild-type (Ad-WT) or mutant (Ad-MUT) MYBPC3 were used to establish cardiomyocyte models."
+        },
+        {
+          "index": 4,
+          "start": 586,
+          "end": 811,
+          "sha256": "732294ef072aa7a05989eddfcc7dae30f560eb34f69a85eb3e280435dcba8fca",
+          "hazards": [],
+          "text": "Results Compared with Ad-WT cells, Ad-MUT cells showed increased ANP and BNP expression, enhanced ERK phosphorylation, and cytoskeletal alterations assessed by phalloidin staining, indicating a hypertrophic cellular response."
+        },
+        {
+          "index": 5,
+          "start": 812,
+          "end": 1049,
+          "sha256": "c30e3803b3ab5a4ca68b4916b23db649af8b3933bd6f1037f151e6e3ec7d2526",
+          "hazards": [],
+          "text": "Three region-specific RT-qPCR assays demonstrated reduced MYBPC3 transcript abundance in Ad-MUT cells, with a greater reduction in the exon 25-26-spanning amplicon, suggesting altered RNA processing involving the variant-adjacent region."
+        },
+        {
+          "index": 6,
+          "start": 1050,
+          "end": 1198,
+          "sha256": "8447b8cbcaed2962746c1ccdea8e08dc9acbcca936d720091fb27dc89c2172cd",
+          "hazards": [],
+          "text": "Cycloheximide treatment increased the abundance of mutant-associated transcripts, supporting their degradation through nonsense-mediated mRNA decay."
+        },
+        {
+          "index": 7,
+          "start": 1199,
+          "end": 1400,
+          "sha256": "bb20dd6413b853795aaaec49ac8784c2687cd6a2f4f43d2adcec496b1f4ac238",
+          "hazards": [],
+          "text": "Conclusions MYBPC3 c.2414-6_2421del disrupts transcript processing and promotes nonsense-mediated mRNA decay (NMD)-associated transcript depletion, accompanied by cardiomyocyte hypertrophic remodeling."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41135679",
+      "pmid": "41135679",
+      "pmcid": "PMC12666836",
+      "title": "MYBPC3 N-terminal missense mutations linked to hypertrophic cardiomyopathy strengthen actin binding and enhance residue mobility.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12666836/",
+      "sha256": "8f077ed5b99fe564668284b5d20fa93e41c8080304791120f1ac76bdad74e1d5",
+      "retrieval_tier": "gene_context",
+      "text": "Mutations in cardiac myosin-binding protein C (cMyBP-C) are a leading cause of hypertrophic cardiomyopathy (HCM). Although most cMyBP-C mutations produce truncated proteins and cause HCM via haploinsufficiency, the mechanisms by which missense mutations result in disease remain poorly understood. Here, we have evaluated three mutations in immunoglobulin-like domains C1 (P161S, Y237S) and C2 (P371R), predicted to be pathogenic for HCM, assessing their effects on cMyBP-C actin-binding function, protein thermal stability, and residue mobility. Using a fluorescence lifetime-based actin-binding assay, we found that N-terminal mutants P161S, Y237S, and P371R enhanced C0-C2 interactions with actin in both unphosphorylated and phosphorylated states, suggesting that the mutations strengthen actin binding and make the binding resistant to phosphorylation-mediated regulation. Differential scanning calorimetry revealed that mutants exhibit destabilized thermal melting profiles with reduced unfolding temperature, energy, and cooperativity. Molecular dynamics simulations indicated that these mutations induce allosteric effects, increasing fluctuations of unstructured loops in C1 or C2 that contain key actin-binding residues. These alterations in protein stability and residue mobility may promote domains to visit binding-competent conformations more frequently, reduce the energetic cost of complex formation, and/or expose actin-interacting interfaces, thereby enhancing C0-C2 binding and contributing to HCM pathogenesis.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 113,
+          "sha256": "fe8e43f89635ad89453c0effb4d0086c8bca7c0252f6cec32aeccf8b6a384c1a",
+          "hazards": [],
+          "text": "Mutations in cardiac myosin-binding protein C (cMyBP-C) are a leading cause of hypertrophic cardiomyopathy (HCM)."
+        },
+        {
+          "index": 2,
+          "start": 114,
+          "end": 297,
+          "sha256": "00bd264ba108830d6e5f506ace6872cf230458e206bfd89fbffe2c7c8fbecfd2",
+          "hazards": [],
+          "text": "Although most cMyBP-C mutations produce truncated proteins and cause HCM via haploinsufficiency, the mechanisms by which missense mutations result in disease remain poorly understood."
+        },
+        {
+          "index": 3,
+          "start": 298,
+          "end": 546,
+          "sha256": "f8bc40107219a77bd6180ffb32b91a74c73d5a2635d901364689be0419aedacc",
+          "hazards": [],
+          "text": "Here, we have evaluated three mutations in immunoglobulin-like domains C1 (P161S, Y237S) and C2 (P371R), predicted to be pathogenic for HCM, assessing their effects on cMyBP-C actin-binding function, protein thermal stability, and residue mobility."
+        },
+        {
+          "index": 4,
+          "start": 547,
+          "end": 877,
+          "sha256": "ce64b3c51c5974c7e8889b314a6632ede418dee752d381ac4a043e767f924bce",
+          "hazards": [],
+          "text": "Using a fluorescence lifetime-based actin-binding assay, we found that N-terminal mutants P161S, Y237S, and P371R enhanced C0-C2 interactions with actin in both unphosphorylated and phosphorylated states, suggesting that the mutations strengthen actin binding and make the binding resistant to phosphorylation-mediated regulation."
+        },
+        {
+          "index": 5,
+          "start": 878,
+          "end": 1042,
+          "sha256": "edcb36249ff6c658df6fbb76cf56e3ac702555c5e1502b3a0e3c1ad65326934c",
+          "hazards": [],
+          "text": "Differential scanning calorimetry revealed that mutants exhibit destabilized thermal melting profiles with reduced unfolding temperature, energy, and cooperativity."
+        },
+        {
+          "index": 6,
+          "start": 1043,
+          "end": 1230,
+          "sha256": "417638c8f7567f89f9912a3ed34ac35edc4dba714a6a18a4bdf5d8970290541b",
+          "hazards": [],
+          "text": "Molecular dynamics simulations indicated that these mutations induce allosteric effects, increasing fluctuations of unstructured loops in C1 or C2 that contain key actin-binding residues."
+        },
+        {
+          "index": 7,
+          "start": 1231,
+          "end": 1530,
+          "sha256": "69d3a78d0f4b2dbaaa4c0a3481ed71d4dea584751603e182b12f32299f1b6b48",
+          "hazards": [],
+          "text": "These alterations in protein stability and residue mobility may promote domains to visit binding-competent conformations more frequently, reduce the energetic cost of complex formation, and/or expose actin-interacting interfaces, thereby enhancing C0-C2 binding and contributing to HCM pathogenesis."
+        }
+      ]
+    }
+  ]
+}

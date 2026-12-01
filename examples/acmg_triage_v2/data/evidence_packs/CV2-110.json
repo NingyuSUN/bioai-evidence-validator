@@ -1,0 +1,241 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-110",
+  "variant": {
+    "gene": "MSH2",
+    "transcript": "NM_000251.3",
+    "ensembl_transcript_id": "ENST00000233146",
+    "mane_select": "NM_000251.3",
+    "locus_grch38": "chr2:47475228:G>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.1963G>A",
+    "hgvs_p": "p.Val655Ile",
+    "protein_aliases": [
+      "p.Val655Ile",
+      "Val655Ile",
+      "V655I",
+      "p.V655I"
+    ],
+    "legacy_aliases": [
+      "p.V655I:GTA>ATA",
+      "V655I",
+      "V589I",
+      "V203I",
+      "V356I",
+      "V515I"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 12,
+    "total_exons": 16,
+    "cds_start": 1963,
+    "cds_end": 1963,
+    "protein_start": 655,
+    "protein_end": 655,
+    "domains": [
+      "2o8b",
+      "2o8c",
+      "2o8d",
+      "2o8e",
+      "2o8f",
+      "3"
+    ]
+  },
+  "disease": {
+    "name": "Lynch syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "2-47475228-G-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 61,
+    "overall_an": 1611410,
+    "overall_af": 3.786e-05,
+    "popmax_population": "amr",
+    "popmax_ac": 35,
+    "popmax_an": 59842,
+    "popmax_af": 0.00058487,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 1,
+        "an": 74704,
+        "af": 1.339e-05
+      },
+      "amr": {
+        "ac": 35,
+        "an": 59842,
+        "af": 0.00058487
+      },
+      "eas": {
+        "ac": 4,
+        "an": 44716,
+        "af": 8.945e-05
+      },
+      "nfe": {
+        "ac": 8,
+        "an": 1178804,
+        "af": 6.79e-06
+      },
+      "sas": {
+        "ac": 11,
+        "an": 91024,
+        "af": 0.00012085
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": 0.364,
+    "alphamissense_score": 0.0836,
+    "alphamissense_class": null,
+    "cadd_phred": 17.1,
+    "sift_score": 0.4,
+    "polyphen_score": 0.078,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:40800129",
+      "pmid": "40800129",
+      "pmcid": "PMC12339466",
+      "title": "Molecular analysis of three DNA mismatch repair protein variants in Chinese families with suspected Lynch syndrome.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12339466/",
+      "sha256": "9dd1cf24aff85a7a32d8d3437dbc3fa8e345c4bc5da15dd89a30ff05c7f3c893",
+      "retrieval_tier": "allele_specific",
+      "text": "Purpose This study aimed to examine pathogenic variations in three families clinically diagnosed with suspected Lynch syndrome (LS). Methods Three probands clinically diagnosed suspected LS were subjected to immunohistochemical analysis of DNA mismatch repair (MMR) protein. Whole-exome sequencing and Sanger sequencing were performed to screen pathogenic variations. I-TASSER and PyMOL were used to analyze changes in the functional domains of mutant proteins. Results A known missense variation (GRCh37 chr2:g.47702367G>A, MSH2:NM_000251:c.1963G>A:p.V655I), a known stop-gain variant (GRCh37 chr2:g.47709984G>T, MSH2:NM_000251:c.2701G>T:p.E901X), and a known frameshift insertion variation (GRCh37 chr2:g.48032124 dupA, MSH6:NM_000179:c.3514dupA:p.R1172Kfs*5) in Family 1, Family 2, and Family 3, respectively, were observed. The c.1963G>A variation caused the 655th amino acid of MSH2 to change from valine to isoleucine, and there were no significant changes in both the overall and local protein models in MSH2. Further, the c.2701G>T variation caused the 901st amino acid of MSH2 to change from glutamic acid to a premature stop codon in exon 16, and the deletion of amino-acids 901-934 caused changes in the Domain 5 of MSH2 protein.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 132,
+          "sha256": "2e2a72ffeb1ce65ad8fdb5c1d45986a00b1c35f2b11d65c82701ca6af806f43b",
+          "hazards": [],
+          "text": "Purpose This study aimed to examine pathogenic variations in three families clinically diagnosed with suspected Lynch syndrome (LS)."
+        },
+        {
+          "index": 2,
+          "start": 133,
+          "end": 274,
+          "sha256": "5993556d8c8637ca83ebc17b4c0555f8510d4e9ec14be7bc86c596aa47a13341",
+          "hazards": [],
+          "text": "Methods Three probands clinically diagnosed suspected LS were subjected to immunohistochemical analysis of DNA mismatch repair (MMR) protein."
+        },
+        {
+          "index": 3,
+          "start": 275,
+          "end": 367,
+          "sha256": "dcf51b15c84adb0ea9d94e49ced91256fdcc6b67b340168857822872b5c8fb3b",
+          "hazards": [],
+          "text": "Whole-exome sequencing and Sanger sequencing were performed to screen pathogenic variations."
+        },
+        {
+          "index": 4,
+          "start": 368,
+          "end": 461,
+          "sha256": "2cdbd64ca5804aefca19a80427c339e7964cf5b31a64429c97a730697248396d",
+          "hazards": [],
+          "text": "I-TASSER and PyMOL were used to analyze changes in the functional domains of mutant proteins."
+        },
+        {
+          "index": 5,
+          "start": 462,
+          "end": 827,
+          "sha256": "70e7b90aeef145025ec09f199a1dcb38a93a43452c32904d503b87da2c038eed",
+          "hazards": [],
+          "text": "Results A known missense variation (GRCh37 chr2:g.47702367G>A, MSH2:NM_000251:c.1963G>A:p.V655I), a known stop-gain variant (GRCh37 chr2:g.47709984G>T, MSH2:NM_000251:c.2701G>T:p.E901X), and a known frameshift insertion variation (GRCh37 chr2:g.48032124 dupA, MSH6:NM_000179:c.3514dupA:p.R1172Kfs*5) in Family 1, Family 2, and Family 3, respectively, were observed."
+        },
+        {
+          "index": 6,
+          "start": 828,
+          "end": 1016,
+          "sha256": "4415899095d6db18a887ee23c5696f7fd43cb0e74d51ebd1467b29eb83e412d0",
+          "hazards": [],
+          "text": "The c.1963G>A variation caused the 655th amino acid of MSH2 to change from valine to isoleucine, and there were no significant changes in both the overall and local protein models in MSH2."
+        },
+        {
+          "index": 7,
+          "start": 1017,
+          "end": 1240,
+          "sha256": "62b31769c329cadafbf3d6475e8007428bd0c38fb7f79b7d27f5155041958edb",
+          "hazards": [],
+          "text": "Further, the c.2701G>T variation caused the 901st amino acid of MSH2 to change from glutamic acid to a premature stop codon in exon 16, and the deletion of amino-acids 901-934 caused changes in the Domain 5 of MSH2 protein."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:41987791",
+      "pmid": "41987791",
+      "pmcid": "PMC13076477",
+      "title": "A novel frameshift variant in &lt;i&gt;MSH2&lt;/i&gt; (p.Q170Rfs4) associated with suspected Lynch syndrome in a Chinese family.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13076477/",
+      "sha256": "ec906378966c05cdac085df4ba1f1cc078e8b09a9dfa7e33050423b20bd038b3",
+      "retrieval_tier": "gene_context",
+      "text": "Objective This study aimed to characterize the pathogenic variants in three colon cancer families suspected of Lynch syndrome (LS), providing experimental evidence for precision screening and genetic counseling of the disease. Methods Three suspected LS families were first identified, and subsequently, immunohistochemical analysis was performed on colon tissue samples from probands to assess the expression of four DNA mismatch repair proteins. Whole-exome sequencing was conducted to screen for potential pathogenic variants within the families. The SWISS-MODEL online platform was used to predict the three-dimensional structures of the mutant and wild-type proteins based on bioinformatics analysis. The predicted structures were then visualized using PyMOL software. Results Two known MSH2 missense variants were identified: NM_000251.3:c.2633A>T:p.E878V in Family 1 and NM_000251.3:c.998G>A:p.C333Y in Family 2. A novel variant, designated as NM_000251.3:c.507del:p.Q170Rfs*4, was identified in the MSH2 gene of Family 3.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 226,
+          "sha256": "e687a5fd7c876b57aac8bd2dcbbd3f687b20594fa5e13f1ecfec67e8bfa3269a",
+          "hazards": [],
+          "text": "Objective This study aimed to characterize the pathogenic variants in three colon cancer families suspected of Lynch syndrome (LS), providing experimental evidence for precision screening and genetic counseling of the disease."
+        },
+        {
+          "index": 2,
+          "start": 227,
+          "end": 447,
+          "sha256": "d9995315d39d817c7deeb715a65dd474e11bd9426950a5b25923f329dd1ef911",
+          "hazards": [],
+          "text": "Methods Three suspected LS families were first identified, and subsequently, immunohistochemical analysis was performed on colon tissue samples from probands to assess the expression of four DNA mismatch repair proteins."
+        },
+        {
+          "index": 3,
+          "start": 448,
+          "end": 549,
+          "sha256": "a9c1a6b7f1e1c9cc3d12ea7f43c3b5aceadb6c340ca977f1c8747857bca26107",
+          "hazards": [],
+          "text": "Whole-exome sequencing was conducted to screen for potential pathogenic variants within the families."
+        },
+        {
+          "index": 4,
+          "start": 550,
+          "end": 705,
+          "sha256": "ac18f988bbfe52bf1b12011c0708884c27f49e45004f45270c596059da6a9e95",
+          "hazards": [],
+          "text": "The SWISS-MODEL online platform was used to predict the three-dimensional structures of the mutant and wild-type proteins based on bioinformatics analysis."
+        },
+        {
+          "index": 5,
+          "start": 706,
+          "end": 773,
+          "sha256": "60304818bf7fc33cb9791fe4199ca5905feca00ddb798af8c0ae09b25b37d8be",
+          "hazards": [],
+          "text": "The predicted structures were then visualized using PyMOL software."
+        },
+        {
+          "index": 6,
+          "start": 774,
+          "end": 919,
+          "sha256": "9193405f9d34a0b8e16ac4aaf8397473343a8062679f2039df0b1205eb83177d",
+          "hazards": [],
+          "text": "Results Two known MSH2 missense variants were identified: NM_000251.3:c.2633A>T:p.E878V in Family 1 and NM_000251.3:c.998G>A:p.C333Y in Family 2."
+        },
+        {
+          "index": 7,
+          "start": 920,
+          "end": 1029,
+          "sha256": "e19c831261c7273bd1f860b367e77a6080b9651e8f42bd28361bb591ae740591",
+          "hazards": [],
+          "text": "A novel variant, designated as NM_000251.3:c.507del:p.Q170Rfs*4, was identified in the MSH2 gene of Family 3."
+        }
+      ]
+    }
+  ]
+}

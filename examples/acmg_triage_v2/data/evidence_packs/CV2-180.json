@@ -1,0 +1,230 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-180",
+  "variant": {
+    "gene": "SLC26A4",
+    "transcript": "NM_000441.2",
+    "ensembl_transcript_id": "ENST00000644269",
+    "mane_select": "NM_000441.2",
+    "locus_grch38": "chr7:107672182:C>T",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.349C>T",
+    "hgvs_p": "p.Leu117Phe",
+    "protein_aliases": [
+      "p.Leu117Phe",
+      "Leu117Phe",
+      "L117F",
+      "p.L117F"
+    ],
+    "legacy_aliases": [
+      "NM_000441.1(SLC26A4):c.349C>T(p.Leu117Phe)",
+      "NM_000441.1(SLC26A4):c.349C>T",
+      "L117F"
+    ],
+    "consequence": "missense",
+    "vep_consequence_terms": [
+      "missense_variant"
+    ],
+    "exon_number": 4,
+    "total_exons": 21,
+    "cds_start": 349,
+    "cds_end": 349,
+    "protein_start": 117,
+    "protein_end": 117,
+    "domains": [
+      "AF",
+      "PF00916",
+      "PS01130",
+      "PTHR11814",
+      "TIGR00815",
+      "TMhelix"
+    ]
+  },
+  "disease": {
+    "name": "Pendred syndrome",
+    "inheritance": "AR"
+  },
+  "gnomad_v4": {
+    "variant_id": "7-107672182-C-T",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 514,
+    "overall_an": 1613118,
+    "overall_af": 0.00031864,
+    "popmax_population": "nfe",
+    "popmax_ac": 329,
+    "popmax_an": 1179226,
+    "popmax_af": 0.000279,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 1,
+        "an": 74978,
+        "af": 1.334e-05
+      },
+      "amr": {
+        "ac": 12,
+        "an": 60006,
+        "af": 0.00019998
+      },
+      "eas": {
+        "ac": 0,
+        "an": 44830,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 329,
+        "an": 1179226,
+        "af": 0.000279
+      },
+      "sas": {
+        "ac": 0,
+        "an": 91054,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": 0.804,
+    "alphamissense_class": null,
+    "cadd_phred": 26.6,
+    "sift_score": 0.0,
+    "polyphen_score": 0.998,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:36233414",
+      "pmid": "36233414",
+      "pmcid": "PMC9570580",
+      "title": "Molecular Features of SLC26A4 Common Variant p.L117F.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2022,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9570580/",
+      "sha256": "2cd49a352a8eb1e818e347aa2f3d5b3d7ee3887717d2482025b965eb30b273d5",
+      "retrieval_tier": "allele_specific",
+      "text": "The SLC26A4 gene, which encodes the anion exchanger pendrin, is involved in determining syndromic (Pendred syndrome) and non-syndromic (DFNB4) autosomal recessive hearing loss. SLC26A4 c.349C>T, p.L117F is a relatively common allele in the Ashkenazi Jewish community, where its minor allele frequency is increased compared to other populations. Although segregation and allelic data support the pathogenicity of this variant, former functional tests showed characteristics that were indistinguishable from those of the wild-type protein. Here, we applied a triad of cell-based assays, i.e., measurement of the ion transport activity by a fluorometric method, determination of the subcellular localization by confocal microscopy, and assessment of protein expression levels, to conclusively assign or exclude the pathogenicity of SLC26A4 p.L117F. This protein variant showed a moderate, but significant, reduction in ion transport function, a partial retention in the endoplasmic reticulum, and a strong reduction in expression levels as a consequence of an accelerated degradation by the Ubiquitin Proteasome System, all supporting pathogenicity. The functional and molecular features of human pendrin p.L117F were recapitulated by the mouse ortholog, thus indicating that a mouse carrying this variant might represent a good model of Pendred syndrome/DFNB4.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 176,
+          "sha256": "40809c5cc4818595a57848585b9bf39e276a14b4b3c58380564f0c9a70433ad7",
+          "hazards": [],
+          "text": "The SLC26A4 gene, which encodes the anion exchanger pendrin, is involved in determining syndromic (Pendred syndrome) and non-syndromic (DFNB4) autosomal recessive hearing loss."
+        },
+        {
+          "index": 2,
+          "start": 177,
+          "end": 344,
+          "sha256": "1a45c067eec95eec568d4a72e249da74a77e18208a8c4e593a313585987d2e2a",
+          "hazards": [],
+          "text": "SLC26A4 c.349C>T, p.L117F is a relatively common allele in the Ashkenazi Jewish community, where its minor allele frequency is increased compared to other populations."
+        },
+        {
+          "index": 3,
+          "start": 345,
+          "end": 537,
+          "sha256": "0792ad969c45197959efe217375d25b284b0c777fc55696f32834d254ac689de",
+          "hazards": [],
+          "text": "Although segregation and allelic data support the pathogenicity of this variant, former functional tests showed characteristics that were indistinguishable from those of the wild-type protein."
+        },
+        {
+          "index": 4,
+          "start": 538,
+          "end": 845,
+          "sha256": "75cd07d842ce8e9197a41448c373a3acfb2c5c29c88aac9bd33ef741faf0c22b",
+          "hazards": [],
+          "text": "Here, we applied a triad of cell-based assays, i.e., measurement of the ion transport activity by a fluorometric method, determination of the subcellular localization by confocal microscopy, and assessment of protein expression levels, to conclusively assign or exclude the pathogenicity of SLC26A4 p.L117F."
+        },
+        {
+          "index": 5,
+          "start": 846,
+          "end": 1146,
+          "sha256": "d4c64463447bccd9d8e522d3e70e5d184d4096d849b25cbb796fa74ad3f41c96",
+          "hazards": [],
+          "text": "This protein variant showed a moderate, but significant, reduction in ion transport function, a partial retention in the endoplasmic reticulum, and a strong reduction in expression levels as a consequence of an accelerated degradation by the Ubiquitin Proteasome System, all supporting pathogenicity."
+        },
+        {
+          "index": 6,
+          "start": 1147,
+          "end": 1358,
+          "sha256": "20f2c2553b6b67f6704ffa2e174be7ffcb243b6ee18e2adc2761c238d8948f11",
+          "hazards": [],
+          "text": "The functional and molecular features of human pendrin p.L117F were recapitulated by the mouse ortholog, thus indicating that a mouse carrying this variant might represent a good model of Pendred syndrome/DFNB4."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:37108562",
+      "pmid": "37108562",
+      "pmcid": "PMC10138659",
+      "title": "Genetic Etiology of Nonsyndromic Hearing Loss in Hungarian Patients.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2023,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10138659/",
+      "sha256": "18ecf9ddc2d59ddb204d3acaf9d1852a0ffd788d18d520df9aa243b7a985f057",
+      "retrieval_tier": "allele_specific",
+      "text": "Three different variants were identified in SLC26A4 gene and also three different variants in TMC1 gene. Two patients carried the SLC26A4 variants (one homozygous and one compound heterozygous) and two patients the TMC1 variants (also one homozygous and one compound heterozygous) (Table 2). SLC26A4 and TMC1 genes both comprised 1.4% and 1.4% of our patient cohort. Variants in these two genes were detected in Europe with a frequency of 3.8% and 5.1%, respectively [4]. The SLC26A4 gene encodes a transmembrane protein known as pendrin; which, transports Cl−, I−, and HCO3− anions. Most pendrin expression is found in the inner ear, thyroid gland, and kidney. SLC26A4 mutations are either responsible for autosomal recessive NSHL with enlarged vestibular aqueduct (OMIM #600791) or Pendred syndrome (OMIM #274600) [16] accompanied by hypothyroid goiter and increased risk for thyroid cancer.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 104,
+          "sha256": "896449e58b078efc31f8e830ca1b018fce083df5ac9677f1502d50b80f5a6a58",
+          "hazards": [],
+          "text": "Three different variants were identified in SLC26A4 gene and also three different variants in TMC1 gene."
+        },
+        {
+          "index": 2,
+          "start": 105,
+          "end": 291,
+          "sha256": "4a4a1be6f458113a1aaae46377a2866efdd9dc2d6d3bba2f56dc119674dc87bd",
+          "hazards": [],
+          "text": "Two patients carried the SLC26A4 variants (one homozygous and one compound heterozygous) and two patients the TMC1 variants (also one homozygous and one compound heterozygous) (Table 2)."
+        },
+        {
+          "index": 3,
+          "start": 292,
+          "end": 366,
+          "sha256": "3821c67c32a75010cd3c61f71813fe049271046d7e1c6e2031fb43efcfa29dcc",
+          "hazards": [],
+          "text": "SLC26A4 and TMC1 genes both comprised 1.4% and 1.4% of our patient cohort."
+        },
+        {
+          "index": 4,
+          "start": 367,
+          "end": 471,
+          "sha256": "44c84b275bd31ad10b3fa8ea125c8fd142b8950fac8e5ae9e61a381c9acf8103",
+          "hazards": [],
+          "text": "Variants in these two genes were detected in Europe with a frequency of 3.8% and 5.1%, respectively [4]."
+        },
+        {
+          "index": 5,
+          "start": 472,
+          "end": 583,
+          "sha256": "0033f49bc3701d38528ba47c067573ce01bb6450e970e18db10bad8849ff0009",
+          "hazards": [],
+          "text": "The SLC26A4 gene encodes a transmembrane protein known as pendrin; which, transports Cl−, I−, and HCO3− anions."
+        },
+        {
+          "index": 6,
+          "start": 584,
+          "end": 661,
+          "sha256": "07afb0c18cf24b07f16ed81f22777d596c62dcbbc4c407bd944774a25939b0f8",
+          "hazards": [],
+          "text": "Most pendrin expression is found in the inner ear, thyroid gland, and kidney."
+        },
+        {
+          "index": 7,
+          "start": 662,
+          "end": 893,
+          "sha256": "eaef29fa6b4e98df335d5e19ce671542cff9d7c7a35b97cf16680ef449884905",
+          "hazards": [],
+          "text": "SLC26A4 mutations are either responsible for autosomal recessive NSHL with enlarged vestibular aqueduct (OMIM #600791) or Pendred syndrome (OMIM #274600) [16] accompanied by hypothyroid goiter and increased risk for thyroid cancer."
+        }
+      ]
+    }
+  ]
+}

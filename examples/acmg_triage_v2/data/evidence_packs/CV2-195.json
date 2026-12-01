@@ -1,0 +1,237 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "CV2-195",
+  "variant": {
+    "gene": "TP53",
+    "transcript": "NM_000546.6",
+    "ensembl_transcript_id": "ENST00000269305",
+    "mane_select": "NM_000546.6",
+    "locus_grch38": "chr17:7675198:G>A",
+    "assembly": "GRCh38",
+    "hgvs_c": "c.414C>T",
+    "hgvs_p": "p.Ala138=",
+    "protein_aliases": [
+      "p.Ala138=",
+      "Ala138=",
+      "A138=",
+      "A138A"
+    ],
+    "legacy_aliases": [
+      "NM_000546.6(TP53):c.414C>T",
+      "p.Ala138="
+    ],
+    "consequence": "synonymous",
+    "vep_consequence_terms": [
+      "synonymous_variant"
+    ],
+    "exon_number": 5,
+    "total_exons": 11,
+    "cds_start": 414,
+    "cds_end": 414,
+    "protein_start": 138,
+    "protein_end": 138,
+    "domains": [
+      "1gzh",
+      "1kzy",
+      "1tsr",
+      "1tup",
+      "1uol",
+      "1ycs"
+    ]
+  },
+  "disease": {
+    "name": "Li-Fraumeni syndrome",
+    "inheritance": "AD"
+  },
+  "gnomad_v4": {
+    "variant_id": "17-7675198-G-A",
+    "release": "gnomAD_r4.1",
+    "present_in_gnomad": true,
+    "overall_ac": 1,
+    "overall_an": 1461852,
+    "overall_af": 6.8e-07,
+    "popmax_population": "nfe",
+    "popmax_ac": 1,
+    "popmax_an": 1111982,
+    "popmax_af": 9e-07,
+    "adequate_coverage": true,
+    "populations": {
+      "afr": {
+        "ac": 0,
+        "an": 33480,
+        "af": 0.0
+      },
+      "amr": {
+        "ac": 0,
+        "an": 44724,
+        "af": 0.0
+      },
+      "eas": {
+        "ac": 0,
+        "an": 39698,
+        "af": 0.0
+      },
+      "nfe": {
+        "ac": 1,
+        "an": 1111982,
+        "af": 9e-07
+      },
+      "sas": {
+        "ac": 0,
+        "an": 86258,
+        "af": 0.0
+      }
+    }
+  },
+  "ensembl_vep_scores": {
+    "revel": null,
+    "alphamissense_score": null,
+    "alphamissense_class": null,
+    "cadd_phred": 3.553,
+    "sift_score": null,
+    "polyphen_score": null,
+    "spliceai_max_ds": 0.0
+  },
+  "literature_passages": [
+    {
+      "source_id": "PMID:43046672",
+      "pmid": "43046672",
+      "pmcid": "PMC13778632",
+      "title": "Conflicting Sequencing Results in Breast Cancer: Unraveling the TP53 Mutation Mystery.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13778632/",
+      "sha256": "cbb59ecfa35e4701b668ab0bc91883c7a099637092185887c237832fed328ba9",
+      "retrieval_tier": "gene_context",
+      "text": "Background In early-onset or familial breast cancer, NGS is routinely used for germline mutation screening. However, detection of pathogenic variants at low allele frequencies may complicate clinical diagnosis. Case presentation We report a case of advanced breast cancer in which a TP53 mutation identified in whole blood likely reflects tumor-derived circulating tumor DNA (ctDNA) rather than a true germline event. A 45-year-old Chinese female with invasive lobular carcinoma underwent germline mutation analysis using NGS on peripheral blood, targeting 23 cancer-related genes including TP53. NGS identified a TP53 missense mutation (NM_000546.6:c.818G>A; p.R273H) at a variant allele frequency of 26.28%. Validation was attempted via sanger sequencing, and NGS was subsequently repeated on isolated peripheral blood leukocytes after plasma removal to ascertain the mutation's origin. Although the initial NGS assay detected the TP53 p.R273H mutation at 26.28%, sanger sequencing did not confirm its presence.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 107,
+          "sha256": "fd73fea529b8c3dca3ef4debc6ae73c18fb968fb9447793094f821a9ecdb72ae",
+          "hazards": [],
+          "text": "Background In early-onset or familial breast cancer, NGS is routinely used for germline mutation screening."
+        },
+        {
+          "index": 2,
+          "start": 108,
+          "end": 210,
+          "sha256": "5c8972f6c03e1f1e3bf56dec096b48db09854086d3bc728785dbb75c6b601779",
+          "hazards": [],
+          "text": "However, detection of pathogenic variants at low allele frequencies may complicate clinical diagnosis."
+        },
+        {
+          "index": 3,
+          "start": 211,
+          "end": 417,
+          "sha256": "cf681c24acf471b844c256f79d8b1e4b0de1420cd035a73707e5a99e671f4300",
+          "hazards": [],
+          "text": "Case presentation We report a case of advanced breast cancer in which a TP53 mutation identified in whole blood likely reflects tumor-derived circulating tumor DNA (ctDNA) rather than a true germline event."
+        },
+        {
+          "index": 4,
+          "start": 418,
+          "end": 596,
+          "sha256": "a360f15d289e04de3b38259446a6031ccc31125004936e2e7e39644e76eed8d6",
+          "hazards": [],
+          "text": "A 45-year-old Chinese female with invasive lobular carcinoma underwent germline mutation analysis using NGS on peripheral blood, targeting 23 cancer-related genes including TP53."
+        },
+        {
+          "index": 5,
+          "start": 597,
+          "end": 709,
+          "sha256": "b860e8b35c3887ed955058562d6776556359bd5f065e92a96944f1393ee1a656",
+          "hazards": [],
+          "text": "NGS identified a TP53 missense mutation (NM_000546.6:c.818G>A; p.R273H) at a variant allele frequency of 26.28%."
+        },
+        {
+          "index": 6,
+          "start": 710,
+          "end": 888,
+          "sha256": "ef9bee569e80adad4af99ced7648df4d226cd3fbdf89582cb83b972cb5688102",
+          "hazards": [],
+          "text": "Validation was attempted via sanger sequencing, and NGS was subsequently repeated on isolated peripheral blood leukocytes after plasma removal to ascertain the mutation's origin."
+        },
+        {
+          "index": 7,
+          "start": 889,
+          "end": 1013,
+          "sha256": "fc38b7a0834d46fcdf6a91ccf7d52833cc4de359f571b4bde315c7b05389a8c1",
+          "hazards": [],
+          "text": "Although the initial NGS assay detected the TP53 p.R273H mutation at 26.28%, sanger sequencing did not confirm its presence."
+        }
+      ]
+    },
+    {
+      "source_id": "PMID:42437945",
+      "pmid": "42437945",
+      "pmcid": "PMC13644261",
+      "title": "Splice-altering TP53 missense mutations as drivers of dysfunction and targets for RNA-based therapy.",
+      "journal": "PubMed Indexed Journal",
+      "year": 2026,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644261/",
+      "sha256": "c0e3383e93676ea84722e52bb00e6d83e177eeceda901d83caa0faa487d96b5d",
+      "retrieval_tier": "gene_context",
+      "text": "TP53 missense mutations introduce single amino acid substitutions in the p53 protein, which can lead to diverse functional consequences. However, their post-transcriptional impact, particularly on RNA splicing, remains underexplored. Herein, we analyzed cancer genome databases and identified 34 TP53 missense and synonymous mutations capable of generating de novo-splice sites. Using minigene assays, we confirmed the splicing-altering potential of several mutations, including c.178 C > A, c.182 A > G, c.318 C > G, c.356 C > G, c.362 C > A, c.551 A > G, and c.922 C > G. To assess the physiological relevance of these splicing changes, we developed mutant TP53 knock-in cell models using bacterial artificial chromosome DNA-mediated homologous recombination. These missense mutations can function as frameshift or hypomorphic mutations due to aberrant splicing, significantly compromising TP53 mRNA integrity. Meanwhile, severe impairment of constitutive splicing suggests that it correlates with an increased likelihood of nonsense-mediated mRNA decay for mutation-driven alternative transcripts carrying a frameshifted premature stop codon.",
+      "evidport_sentences": [
+        {
+          "index": 1,
+          "start": 0,
+          "end": 136,
+          "sha256": "ff668d23594eb17771f74b5deddc8bb3cb2f3034d095e731d6e2a5b28b3764c0",
+          "hazards": [],
+          "text": "TP53 missense mutations introduce single amino acid substitutions in the p53 protein, which can lead to diverse functional consequences."
+        },
+        {
+          "index": 2,
+          "start": 137,
+          "end": 233,
+          "sha256": "f410d77a7d56b1e85ea9769697c0a4b40f5ce4ebc570d5b52db77cd481144035",
+          "hazards": [],
+          "text": "However, their post-transcriptional impact, particularly on RNA splicing, remains underexplored."
+        },
+        {
+          "index": 3,
+          "start": 234,
+          "end": 378,
+          "sha256": "1f603cbe2d3e3df9ba31524fbc18e332b7ef6ee136a6cbc7c88eaa787a0cda51",
+          "hazards": [],
+          "text": "Herein, we analyzed cancer genome databases and identified 34 TP53 missense and synonymous mutations capable of generating de novo-splice sites."
+        },
+        {
+          "index": 4,
+          "start": 379,
+          "end": 573,
+          "sha256": "b04be0f702125dfa9c7c8858c6d9e17f0043a0b0dd8862c979774479899575c8",
+          "hazards": [],
+          "text": "Using minigene assays, we confirmed the splicing-altering potential of several mutations, including c.178 C > A, c.182 A > G, c.318 C > G, c.356 C > G, c.362 C > A, c.551 A > G, and c.922 C > G."
+        },
+        {
+          "index": 5,
+          "start": 574,
+          "end": 761,
+          "sha256": "0b11423f6dbbc31eb8e39c36555993a038dadc6d863ce695072460d3f66daefd",
+          "hazards": [],
+          "text": "To assess the physiological relevance of these splicing changes, we developed mutant TP53 knock-in cell models using bacterial artificial chromosome DNA-mediated homologous recombination."
+        },
+        {
+          "index": 6,
+          "start": 762,
+          "end": 912,
+          "sha256": "5e3d0a3a34775eeceaf1e10e203dc54a79ea6e69551c2100e89efa51b38c8ce4",
+          "hazards": [],
+          "text": "These missense mutations can function as frameshift or hypomorphic mutations due to aberrant splicing, significantly compromising TP53 mRNA integrity."
+        },
+        {
+          "index": 7,
+          "start": 913,
+          "end": 1145,
+          "sha256": "d8818e812be1b4915f8843ce5d7804196b7f1ae160cddd0cae3a90ce9bdea0b9",
+          "hazards": [],
+          "text": "Meanwhile, severe impairment of constitutive splicing suggests that it correlates with an increased likelihood of nonsense-mediated mRNA decay for mutation-driven alternative transcripts carrying a frameshifted premature stop codon."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "ACMG-Triage v2: 200-Variant ClinVar Evidence-Grounded Benchmark"
+message: "If you use ACMG-Triage v2, please cite this benchmark."
+type: software
+authors:
+  - family-names: Sun
+    given-names: Ningyu
+license: MIT
+version: 2.0.0
+keywords:
+  - ACMG/AMP
+  - ClinVar
+  - gnomAD
+  - Ensembl VEP
+  - EvidPort
+  - variant interpretation
+  - provenance verification

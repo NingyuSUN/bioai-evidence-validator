@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this dataset, software, or failure taxonomy, please cite it as below."
+type: software
+title: "Biomedical LLM Hallucination Atlas: 100 Open Access PMC Papers Audited Across 3 Frontier Vendors"
+abstract: >-
+  Empirical study and interactive atlas auditing wild open-ended scientific claim
+  extraction across 100 real Open Access biomedical research articles (Oncology,
+  Immunology, Clinical Genetics, Neurodegeneration & Aging, and Single-Cell /
+  Systems Biology) and 3 frontier LLM vendors using EvidPort verbatim quote
+  verification, BioAI Evidence Validator (BEV027) semantic support checks, and
+  independent cross-vendor adjudication.
+authors:
+  - family-names: Sun
+    given-names: Ningyu
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/NingyuSUN/bioai-evidence-validator/tree/main/evaluation/hallucination_atlas"
+keywords:
+  - biomedical-llm
+  - hallucination-taxonomy
+  - biocuration
+  - provenance
+  - evidport
+  - ai4science
