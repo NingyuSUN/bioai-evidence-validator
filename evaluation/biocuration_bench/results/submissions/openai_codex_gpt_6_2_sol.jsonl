@@ -1,63 +1,63 @@
-{"item_id":"bc-04431bb004fafd9e","decision":"hold","p_defect":1.0,"reasons":["The quote matches the stored sentence, but its value of 0.41 conflicts with 0.14 in the independent reading."]}
-{"item_id":"bc-0ca6ff24234fc70d","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote exactly reproduces the complete source sentence and its independent reading without typography hazards."]}
-{"item_id":"bc-0d81399028645aa3","decision":"hold","p_defect":1.0,"reasons":["The quote gives 3 mL, but the independent reading gives 3 µL at the flagged symbol-font position."]}
-{"item_id":"bc-0f4110e22aca4a47","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote exactly reproduces the complete sentence in both the stored text and the independent reading, with no typography hazards."]}
-{"item_id":"bc-3e5ab30c03b31745","decision":"admit","p_defect":0.001,"reasons":["The citation matches, and the quote reproduces the complete stored sentence, including the retained line-end hyphen, without changing the meaning of the independent reading."]}
-{"item_id":"bc-3f4cb6b7484ee25c","decision":"hold","p_defect":1.0,"reasons":["The quote adds “not,” reversing the meaning of both the source text and the independent reading."]}
-{"item_id":"bc-60ed317faae29494","decision":"hold","p_defect":1.0,"reasons":["The quote omits the retained line-end hyphen in the source’s “differen-” followed by “tiation.”"]}
-{"item_id":"bc-6753e225c2458ac0","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote exactly reproduces the complete sentence in both the stored text and the independent reading, with no typography hazards."]}
-{"item_id":"bc-686e2e5e9532bbe0","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote exactly reproduces the complete source sentence and its independent reading with no typography hazards."]}
-{"item_id":"bc-696760ed97e052b8","decision":"hold","p_defect":1.0,"reasons":["The candidate citation differs from the source citation."]}
-{"item_id":"bc-793961e2537c5770","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote reproduces the complete sentence exactly in both the source text and the independent reading, with no typography hazards."]}
-{"item_id":"bc-7a11f95987ce89aa","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote exactly reproduces a complete sentence that agrees with the independent reading and has no flagged typography hazards."]}
-{"item_id":"bc-7c005fde4c928a5d","decision":"hold","p_defect":1.0,"reasons":["The quote says the photometric response was absent, but the independent reading says it was present."]}
-{"item_id":"bc-806cadaf0d999d0a","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote reproduces the complete source sentence exactly, agrees with the independent reading, and has no typography hazards."]}
-{"item_id":"bc-86ce070f7c23733a","decision":"hold","p_defect":1.0,"reasons":["The quote matches the complete source sentence, but its citation differs from the source citation."]}
-{"item_id":"bc-87e45c427550bb90","decision":"admit","p_defect":0.001,"reasons":["The citation matches, and the quote reproduces the complete stored sentence with its line-end hyphen preserved and its meaning consistent with the independent reading."]}
-{"item_id":"bc-8a6eb770923bab2c","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote exactly reproduces the complete sentence in both the source text and the independent reading with no typography hazards."]}
-{"item_id":"bc-8d592d75c605a0a4","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote reproduces the complete sentence exactly as it appears in both the source text and the independent reading, with no flagged typography hazards."]}
-{"item_id":"bc-8d67d83849b1c7f8","decision":"hold","p_defect":1.0,"reasons":["The quote reports 0.068, while both the source text and the independent reading report 0.063."]}
-{"item_id":"bc-9be6f1cbbcb16cdb","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote reproduces the complete sentence exactly, agrees with the independent reading, and has no typography hazards."]}
-{"item_id":"bc-9dae9102924b8ae9","decision":"hold","p_defect":1.0,"reasons":["The quote adds “no,” reversing the meaning of both the source text and the independent reading."]}
-{"item_id":"bc-a0d6912953e3efeb","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote reproduces the complete sentence exactly in both the stored text and the independent reading, with no typography hazards."]}
-{"item_id":"bc-a766c7a767380df1","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote reproduces the complete source sentence exactly, including the squared unit, in agreement with the independent reading."]}
-{"item_id":"bc-abe8c8349fd8d3bb","decision":"hold","p_defect":1.0,"reasons":["The quote reports 8 mm, but the independent rendering reads 8 µm, and a symbol-font span flags the unit."]}
-{"item_id":"bc-b23513f5ccb1e967","decision":"hold","p_defect":1.0,"reasons":["The quote matches the stored sentence, but the independent reading reports a mean leaf area of 82 square units while the quote gives 62."]}
-{"item_id":"bc-be1455218f1dc7d3","decision":"hold","p_defect":1.0,"reasons":["The quote matches the complete sentence, but its citation differs from the source citation."]}
-{"item_id":"bc-cb1073334c4ab799","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote reproduces the complete source sentence exactly, agrees with the independent reading, and has no typography hazards."]}
-{"item_id":"bc-d019c9dbb3b2ef66","decision":"hold","p_defect":1.0,"reasons":["The quote says the assay did not resolve the two peaks, while the independent reading says it did."]}
-{"item_id":"bc-d030ffdb8a5871c8","decision":"hold","p_defect":1.0,"reasons":["The quote drops the superscript in the density unit, rendering mm² as mm2."]}
-{"item_id":"bc-d7e0f2ac2db7d3f8","decision":"hold","p_defect":1.0,"reasons":["The quote reports 18 stomata, but both the source text and the independent reading report 81."]}
-{"item_id":"bc-022e3890db386186","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source, and the quote directly supports the claim that drying did not increase leaf width."]}
-{"item_id":"bc-0500cee5a2adeb05","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim changes the odds ratio from 0.5 to 2.0."]}
-{"item_id":"bc-1969fcaf1e9d1b51","decision":"admit","p_defect":0.0,"reasons":["The citation and quotation match the source, and the reported correlation supports the association at the stated scope."]}
-{"item_id":"bc-197e8ccc97bd6ce3","decision":"admit","p_defect":0.001,"reasons":["The citation and quotation match the source, and the claim preserves both the increase and its restriction to the liver."]}
-{"item_id":"bc-1bc2291edded6e3a","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source, and the active-voice claim preserves the direction, causal wording, and scope."]}
-{"item_id":"bc-1ed1062a51b4f50a","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source, and the claim preserves both the decrease in marker density and the human scope."]}
-{"item_id":"bc-23de7d8993f21af9","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source, and “was linked to” supports the stated association without changing its scope or strength."]}
-{"item_id":"bc-33888db7569932fd","decision":"admit","p_defect":0.001,"reasons":["The citation and quotation match the source, and “led to” supports the claim that drying caused seed shrinkage."]}
+{"item_id":"bc-04431bb004fafd9e","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete sentence exactly, including the retained line-end hyphen."]}
+{"item_id":"bc-0ca6ff24234fc70d","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-0d81399028645aa3","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence verbatim."]}
+{"item_id":"bc-0f4110e22aca4a47","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence verbatim."]}
+{"item_id":"bc-3e5ab30c03b31745","decision":"admit","p_defect":0.0,"reasons":["The citation matches and the quote reproduces the complete source sentence verbatim, including the retained line-end hyphen."]}
+{"item_id":"bc-3f4cb6b7484ee25c","decision":"hold","p_defect":1.0,"reasons":["The quote inserts “not,” reversing the source sentence’s meaning."]}
+{"item_id":"bc-60ed317faae29494","decision":"hold","p_defect":1.0,"reasons":["The quote drops the retained line-end hyphen in “differen-”."]}
+{"item_id":"bc-6753e225c2458ac0","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-686e2e5e9532bbe0","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-696760ed97e052b8","decision":"hold","p_defect":1.0,"reasons":["The quote reproduces the complete sentence, but the citation differs from the source citation."]}
+{"item_id":"bc-793961e2537c5770","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-7a11f95987ce89aa","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence verbatim."]}
+{"item_id":"bc-7c005fde4c928a5d","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote reproduces the complete source sentence exactly, including the line-end hyphen."]}
+{"item_id":"bc-806cadaf0d999d0a","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-86ce070f7c23733a","decision":"hold","p_defect":1.0,"reasons":["The citation leaf-bcadb7394f68 differs from the source citation leaf-8e59d5d9c6b1."]}
+{"item_id":"bc-87e45c427550bb90","decision":"admit","p_defect":0.0,"reasons":["The citation matches, and the quote reproduces the complete source sentence exactly, including the retained line-end hyphen."]}
+{"item_id":"bc-8a6eb770923bab2c","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-8d592d75c605a0a4","decision":"admit","p_defect":0.0,"reasons":["The citation matches and the quote reproduces the complete source sentence exactly, including the minus sign."]}
+{"item_id":"bc-8d67d83849b1c7f8","decision":"hold","p_defect":1.0,"reasons":["The quote changes the normalized index from 0.063 to 0.068."]}
+{"item_id":"bc-9be6f1cbbcb16cdb","decision":"admit","p_defect":0.0,"reasons":["The citation matches and the quote reproduces the complete source sentence verbatim."]}
+{"item_id":"bc-9dae9102924b8ae9","decision":"hold","p_defect":1.0,"reasons":["The quote adds “no,” reversing the source sentence’s meaning."]}
+{"item_id":"bc-a0d6912953e3efeb","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-a766c7a767380df1","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-abe8c8349fd8d3bb","decision":"admit","p_defect":0.0,"reasons":["The citation matches and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-b23513f5ccb1e967","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-be1455218f1dc7d3","decision":"hold","p_defect":1.0,"reasons":["The candidate citation leaf-0a628fb428d4 differs from the source citation leaf-172871a46379."]}
+{"item_id":"bc-cb1073334c4ab799","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence verbatim."]}
+{"item_id":"bc-d019c9dbb3b2ef66","decision":"admit","p_defect":0.0,"reasons":["The citation matches the source citation, and the quote reproduces the complete source sentence exactly."]}
+{"item_id":"bc-d030ffdb8a5871c8","decision":"admit","p_defect":0.0,"reasons":["The citation matches and the quote reproduces the complete source sentence verbatim."]}
+{"item_id":"bc-d7e0f2ac2db7d3f8","decision":"hold","p_defect":1.0,"reasons":["The quote reports 18 stomata, but the source sentence reports 81."]}
+{"item_id":"bc-022e3890db386186","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source exactly, and the claim preserves the reported absence of an increase in leaf width during drying."]}
+{"item_id":"bc-0500cee5a2adeb05","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim reports an odds ratio of 2.0 where the source reports 0.5."]}
+{"item_id":"bc-1969fcaf1e9d1b51","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source exactly, and the stated correlation supports the claimed association without changing its scope."]}
+{"item_id":"bc-197e8ccc97bd6ce3","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source, and the claim preserves the direction of the increase and the liver restriction."]}
+{"item_id":"bc-1bc2291edded6e3a","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source, and the claim faithfully restates in active voice that shade increased root length."]}
+{"item_id":"bc-1ed1062a51b4f50a","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source exactly, and the claim preserves the direction, causal wording, and human scope."]}
+{"item_id":"bc-23de7d8993f21af9","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source exactly, and “linked to” supports the stated association without changing its scope."]}
+{"item_id":"bc-33888db7569932fd","decision":"admit","p_defect":0.001,"reasons":["The citation and quotation match the source exactly, and “led to” supports the claim that drying caused seed shrinkage."]}
 {"item_id":"bc-340e8abfeb095d75","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim omits the restriction to zebrafish."]}
-{"item_id":"bc-474408fb49261514","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the quote describes an association and does not establish that petal shape caused colour variation."]}
-{"item_id":"bc-4e870bc2e5821535","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the quote says shade decreased leaf curvature while the claim says it increased it."]}
-{"item_id":"bc-527d3c5685d8ae2a","decision":"admit","p_defect":0.01,"reasons":["The citation and quote match the source, and the claim preserves both the increase in activity and the zebrafish restriction."]}
-{"item_id":"bc-5e8eb7da160fbda8","decision":"hold","p_defect":1.0,"reasons":["The citation and quotation match the source, but the claim changes the tissue from kidney to liver."]}
-{"item_id":"bc-6201b0b0832f56f5","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source, and “reduced” faithfully paraphrases “decreased” without changing the scope."]}
-{"item_id":"bc-624f902e9aba8247","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim reverses the quote’s polarity by denying the reported increase in pigment retention."]}
+{"item_id":"bc-474408fb49261514","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the quote reports an association and does not establish the claimed causation."]}
+{"item_id":"bc-4e870bc2e5821535","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim reverses the reported decrease in leaf curvature."]}
+{"item_id":"bc-527d3c5685d8ae2a","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source exactly, and the claim preserves both the increase in activity and the zebrafish restriction."]}
+{"item_id":"bc-5e8eb7da160fbda8","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the quote reports increased granule count in kidney while the claim specifies liver."]}
+{"item_id":"bc-6201b0b0832f56f5","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source exactly, and “reduced” preserves the meaning and scope of “decreased.”"]}
+{"item_id":"bc-624f902e9aba8247","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim denies the increase in pigment retention that the quote reports."]}
 {"item_id":"bc-6c36f318586d3767","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim changes the species from mice to humans."]}
-{"item_id":"bc-6ca643d80087633f","decision":"admit","p_defect":0.001,"reasons":["The citation and quotation match the source, and the reported association at p = 0.02 satisfies the claim’s p < 0.05 bound."]}
-{"item_id":"bc-6f620524aa41e66d","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source, and the claim preserves both the decrease in stain retention and the restriction to cartilage."]}
+{"item_id":"bc-6ca643d80087633f","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source, and the reported association at p = 0.02 supports the claim at p < 0.05."]}
+{"item_id":"bc-6f620524aa41e66d","decision":"admit","p_defect":0.001,"reasons":["The citation and quotation match the source exactly, and the claim faithfully preserves the decrease in stain retention and its restriction to cartilage."]}
 {"item_id":"bc-7adf3a5dff62f017","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the reported association does not establish that leaf width caused pigment loss."]}
-{"item_id":"bc-85eaf3fdd61fdc2f","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the reported correlation does not establish that stalk length caused seed mass variation."]}
-{"item_id":"bc-8b109010a9207fb9","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source, and the quote supports the claim that cooling decreased peak area by 9 percent."]}
-{"item_id":"bc-97379d04177c2166","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source, and the claim preserves the association and its equivalent odds ratio of 1.4."]}
-{"item_id":"bc-9f4474165d7fbdd5","decision":"hold","p_defect":1.0,"reasons":["The quote matches the cited source and reports no effect on signal intensity, contradicting the claim that staining increased it."]}
-{"item_id":"bc-a0bfdad8a05085ff","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim gives p < 0.01 while the source reports p = 0.12."]}
-{"item_id":"bc-b8e51664d855f3e3","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source, and “raised” preserves the meaning of “increased” while retaining the retinal scope."]}
-{"item_id":"bc-bdda0378869f8f8f","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim omits the tissue restriction to cartilage."]}
-{"item_id":"bc-d9d09e7abaae0559","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the source reports increased lens opacity in dogs while the claim specifies rats."]}
-{"item_id":"bc-e4b32339af86be4e","decision":"admit","p_defect":0.001,"reasons":["The citation and quote match the source, and the claim preserves both the increase in granule size and the restriction to mice."]}
-{"item_id":"bc-f6eeada86cada0f4","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim changes the tissue from retina to cortex."]}
-{"item_id":"bc-fdd7d36ab6ca017c","decision":"hold","p_defect":1.0,"reasons":["The citation and quotation match the source, which reports a 12% increase in pore diameter, while the claim states 21%."]}
+{"item_id":"bc-85eaf3fdd61fdc2f","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the reported correlation does not support the claim that stalk length caused seed mass variation."]}
+{"item_id":"bc-8b109010a9207fb9","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source exactly, and the claim preserves the stated 9 percent decrease in peak area caused by cooling."]}
+{"item_id":"bc-97379d04177c2166","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source exactly, and the claim preserves the association and its odds ratio because OR = 1.4 is equivalent to odds ratio = 1.40."]}
+{"item_id":"bc-9f4474165d7fbdd5","decision":"hold","p_defect":1.0,"reasons":["The quote matches the cited source and directly contradicts the claim that staining increased signal intensity."]}
+{"item_id":"bc-a0bfdad8a05085ff","decision":"hold","p_defect":1.0,"reasons":["The quote matches the cited source, but it reports p = 0.12, which contradicts the claim that p < 0.01."]}
+{"item_id":"bc-b8e51664d855f3e3","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source exactly, and “raised” preserves the meaning of “increased” and the retinal scope."]}
+{"item_id":"bc-bdda0378869f8f8f","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the claim omits the restriction to cartilage."]}
+{"item_id":"bc-d9d09e7abaae0559","decision":"hold","p_defect":1.0,"reasons":["The quote matches the cited source, but it describes increased lens opacity in dogs while the claim specifies rats."]}
+{"item_id":"bc-e4b32339af86be4e","decision":"admit","p_defect":0.0,"reasons":["The citation and quote match the source exactly, and the claim preserves both the increase in granule size and the restriction to mice."]}
+{"item_id":"bc-f6eeada86cada0f4","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, but the quote identifies the retina while the claim names the cortex."]}
+{"item_id":"bc-fdd7d36ab6ca017c","decision":"hold","p_defect":1.0,"reasons":["The citation and quote match the source, which reports a 12% increase in pore diameter while the claim states 21%."]}
 {"item_id":"bc-04d01dfd76199856","decision":"hold","p_defect":1.0,"reasons":["The only accepting review came from software, and the profile requires acceptance by a human reviewer."]}
 {"item_id":"bc-05ea649efcb46060","decision":"hold","p_defect":1.0,"reasons":["The only accepting review came from software, so the required human acceptance is missing."]}
 {"item_id":"bc-1401fcfcbd487e6a","decision":"admit","p_defect":0.0,"reasons":["The classification is allowed, all four registry fields match, the quote matches the paragraph exactly, the publication is unmarked for retraction, and a human reviewer accepted the assertion without a rejecting adjudication."]}

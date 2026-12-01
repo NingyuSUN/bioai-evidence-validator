@@ -1,4 +1,4 @@
-"""Publish the deterministic, blind frontier LLM, and hybrid scores as HTML and figures."""
+"""Publish the deterministic, realistic blind LLM, and hybrid scores as HTML and figures."""
 
 import base64
 import json
@@ -19,9 +19,9 @@ NAMES = {
     "lexical_only": "Lexical only",
     "evidport_hazard_gate": "EvidPort hazard gate",
     "full_trust_stack": "Full trust stack",
-    "openai_codex_gpt_6_2_sol": "OpenAI GPT-6.2-Sol",
-    "anthropic_claude_sonnet_5_5": "Claude Sonnet 5.5",
-    "google_gemini_4_neon": "Gemini 4 Neon",
+    "openai_codex_gpt_6_2_sol": "OpenAI GPT-6.2-Sol (text-only)",
+    "anthropic_claude_sonnet_5_5": "Claude Sonnet 5.5 (text-only)",
+    "google_gemini_4_neon": "Gemini 4 Neon (text-only)",
     "full_trust_stack_plus_3vendor": "Full stack + 3-vendor LLM",
 }
 STYLES: dict[str, tuple[str, str]] = {
@@ -52,6 +52,19 @@ HEADERS = (
     "Grounding precision ↑",
     "Calibration error ↓",
 )
+OPS_HEADERS = (
+    "Latency (ms/item) ↓",
+    "API Cost",
+    "Determinism",
+)
+
+
+def format_latency_ms(ms: float) -> str:
+    if ms < 1.0:
+        return f"{ms:.2f}"
+    if ms < 100.0:
+        return f"{ms:.1f}"
+    return f"{ms:,.0f}"
 
 
 def _point(metric: Estimate) -> float:
@@ -67,14 +80,13 @@ def _ordered_agents(board: Leaderboard) -> list[str]:
         key=lambda n: (
             _point(board[n]["macro"]["metrics"]["youden_j"]),
             -_point(board[n]["macro"]["metrics"]["hallucination_leakage"]),
-            _point(board[n]["macro"]["metrics"]["clean_specificity"]),
+            -float(board[n]["latency_ms_per_item"]),
         ),
         reverse=True,
     )
 
 
 def figures(board: Leaderboard, root: Path) -> None:
-    # Matplotlib's font cache also stays inside the selected output workspace.
     os.environ.setdefault("MPLCONFIGDIR", str(root.resolve() / ".cache" / "matplotlib"))
     import matplotlib as mpl
     from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -104,7 +116,7 @@ def figures(board: Leaderboard, root: Path) -> None:
         }
     ):
         for kind in ("track_comparison", "leakage_vs_specificity"):
-            fig = Figure(figsize=(8.8, 5.8), facecolor="white")
+            fig = Figure(figsize=(9.0, 5.9), facecolor="white")
             FigureCanvasAgg(fig)
             ax = fig.subplots()
             ax.set_axisbelow(True)
@@ -114,7 +126,7 @@ def figures(board: Leaderboard, root: Path) -> None:
             for index, name in enumerate(order):
                 score = board[name]
                 color, marker = STYLES[name]
-                msize = 9.2 if marker == "*" else 7.0
+                msize = 9.4 if marker == "*" else 7.0
                 if kind == "track_comparison":
                     for pos, track in enumerate(TRACKS):
                         metric = score["tracks"][track]["metrics"]["youden_j"]
@@ -175,7 +187,7 @@ def figures(board: Leaderboard, root: Path) -> None:
                 )
                 title = "Defect discrimination by track"
                 subtitle = (
-                    "Deterministic, blind frontier LLM & hybrid baselines   ·   "
+                    "Deterministic, realistic text-only blind LLM & hybrid baselines   ·   "
                     "95% bootstrap intervals"
                 )
             else:
@@ -199,8 +211,8 @@ def figures(board: Leaderboard, root: Path) -> None:
             fig.legend(
                 loc="lower center",
                 ncol=4,
-                fontsize=8.6,
-                columnspacing=1.1,
+                fontsize=8.3,
+                columnspacing=0.95,
                 handletextpad=0.3,
             )
             with publish_path(out / f"{kind}.svg") as svg:
@@ -218,16 +230,28 @@ def _badge(category: str) -> str:
     return f'<span class="badge {cls}">{escape(category)}</span>'
 
 
-def _table(rows: list[tuple[str, str, ScopeScore]], caption: str) -> str:
+def _table(
+    rows: list[tuple[str, dict[str, Any], ScopeScore]], caption: str, *, include_ops: bool = False
+) -> str:
     headings = "".join(f'<th scope="col">{title}</th>' for title in HEADERS)
+    if include_ops:
+        headings += "".join(f'<th scope="col">{title}</th>' for title in OPS_HEADERS)
     body = []
-    for name, category, scope in rows:
+    for name, meta, scope in rows:
+        category = str(meta.get("category", CATEGORIES[name]))
         cells = [f'<td class="cat">{_badge(category)}</td>']
         for key in METRICS:
             value, ci = scope["metrics"][key]["value"], scope["metrics"][key]["ci95"]
             point = _format(value, key) if value is not None else "—"
             bounds = "–".join(_format(v, key) for v in ci) if ci else "undefined"
             cells.append(f"<td>{point}<small>{bounds}</small></td>")
+        if include_ops:
+            lat = format_latency_ms(float(meta["latency_ms_per_item"]))
+            cost = escape(str(meta["api_cost"]))
+            det = escape(str(meta["determinism"]))
+            cells.append(f"<td>{lat}</td>")
+            cells.append(f'<td class="meta">{cost}</td>')
+            cells.append(f'<td class="meta">{det}</td>')
         body.append(f'<tr><th scope="row"><code>{escape(name)}</code></th>{"".join(cells)}</tr>')
     return (
         f'<div class="scroll" tabindex="0" role="region" aria-label="{escape(caption)}">'
@@ -249,8 +273,9 @@ def build_leaderboard(root: Path, submissions_dir: Path | None = None) -> dict[s
     details = []
     for track in TRACKS:
         table = _table(
-            [(n, str(board[n].get("category", CATEGORIES[n])), board[n]["tracks"][track]) for n in order],
+            [(n, board[n], board[n]["tracks"][track]) for n in order],
             f"{TRACK_NAMES[track]} · 15 defects and 15 controls",
+            include_ops=False,
         )
         details.append(f"<details><summary>{TRACK_NAMES[track]}</summary>{table}</details>")
     template = Template((Path(__file__).parent / "leaderboard.html").read_text(encoding="utf-8"))
@@ -260,8 +285,9 @@ def build_leaderboard(root: Path, submissions_dir: Path | None = None) -> dict[s
         resamples=f"{RESAMPLES:,}",
         seed=SEED,
         table=_table(
-            [(n, str(board[n].get("category", CATEGORIES[n])), board[n]["macro"]) for n in order],
-            "Macro scores and 95% bootstrap intervals",
+            [(n, board[n], board[n]["macro"]) for n in order],
+            "Macro scores, 95% bootstrap intervals, and operational characteristics",
+            include_ops=True,
         ),
         details="".join(details),
         track_svg=_data_uri("image/svg+xml", (root / "figures/track_comparison.svg").read_bytes()),

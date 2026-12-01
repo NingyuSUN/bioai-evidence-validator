@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="424" viewBox="0 0 960 424"
      role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
   <title id="title">BioCuration-Bench, ACMG/AMP Clinical Triage and the ClinGen Gene-Disease Profile</title>
-  <desc id="desc">On 90 sealed synthetic items, pairing the deterministic full trust stack (J = 0.933, 4.8% leakage) with a 3-vendor blind frontier LLM gate reaches J = 0.978, 100.0% defect recall and 0.0% hallucination leakage while BEV027 catches Claude Sonnet 5.5's 1 of 33 scope-drop leak. On 28 synthetic ACMG/AMP cases, unguarded replay scores 22/28 with 6/6 false P/LP calls, blind 3-vendor LLMs score 21/28 to 27/28, and EvidPort + BEV027 grounded triage reaches 28/28 (100.0%) with 0/6 false P/LP calls. Seven ClinGen-style validity tiers enforce separate research-summary and human-reviewed catalog policies.</desc>
+  <desc id="desc">On 90 sealed synthetic items, naked text-only blind frontier LLMs score J = 0.822 to 0.844 with 16.7% to 18.9% hallucination leakage at 3.3 to 10.4 seconds per item; the deterministic full trust stack reaches J = 0.933 and 4.8% leakage in 0.48 ms at $0 local CPU, and the selective 3-vendor hybrid reaches J = 0.956 with 100% specificity. On 28 ACMG/AMP cases, unguarded replay scores 22/28 with 6/6 false P/LP calls, naked 3-vendor LLMs score 21/28 to 27/28, and EvidPort + BEV027 grounded triage reaches 28/28 (100.0%) with 0/6 false P/LP calls. Seven ClinGen validity tiers enforce separate research-summary and human-reviewed catalog policies.</desc>
   <rect x="1" y="1" width="958" height="422" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
   <path d="M320 24v376 M640 24v376" stroke="#E2E8F0"/>
 
   <!-- Column eyebrows (>= 13px floor) -->
   <g fill="#575757" font-size="13.5">
-    <text x="26" y="36">3-vendor blind LLM + hybrid</text>
+    <text x="26" y="36">Realistic text-only LLM + hybrid</text>
     <text x="346" y="36">28-case 3-vendor clinical eval</text>
     <text x="666" y="36">Curation policy</text>
   </g>
@@ -28,7 +28,7 @@
 
   <!-- Headline numbers -->
   <g font-weight="700">
-    <text x="26" y="178" font-size="37" fill="#03522D">J = 0.978</text>
+    <text x="26" y="178" font-size="37" fill="#03522D">J = 0.956</text>
     <g font-size="37" aria-label="22/28 to 28/28">
       <text x="346" y="178" fill="#197A56">22/28</text>
       <path d="M460 165h24m-6-6 6 6-6 6" fill="none" stroke="#212427" stroke-width="1.7"/>
@@ -40,8 +40,8 @@
 
   <!-- Sub-captions -->
   <g fill="#575757" font-size="14.5">
-    <text x="26" y="207">Hybrid: stack + 3-vendor gate
-      <tspan x="26" y="227">Deterministic stack: J = 0.933</tspan>
+    <text x="26" y="207">Hybrid gate (95.6% rec, 100% spec)
+      <tspan x="26" y="227">Local stack ($0, 0.48 ms): J = 0.933</tspan>
     </text>
     <text x="346" y="207">Grounded 5-class accuracy
       <tspan x="346" y="227">EvidPort + BEV027 + Bayesian</tspan>
@@ -53,21 +53,21 @@
 
   <!-- Left & middle metric rows -->
   <g fill="#212427" font-size="14.5" font-weight="600">
-    <text x="26" y="269">Hybrid recall / spec</text>
+    <text x="26" y="269">Naked text-only J</text>
     <text x="26" y="315">Hallucination leak</text>
-    <text x="26" y="361">Blind 3-vendor J</text>
+    <text x="26" y="361">Local CPU vs API</text>
     <text x="346" y="269">Naked 3-vendor LLMs</text>
     <text x="346" y="315">False P/LP calls</text>
     <text x="346" y="361">Invalid claims caught</text>
   </g>
   <g fill="#03522D" text-anchor="end" font-size="14.5" font-weight="700">
-    <text x="294" y="269">100% / 97.8%</text>
-    <g aria-label="4.8% to 0.0%">
-      <text x="219" y="315" fill="#575757">4.8%</text>
-      <path d="M227 310h20m-5-4 5 4-5 4" fill="none" stroke="#212427" stroke-width="1.5"/>
-      <text x="294" y="315">0.0%</text>
+    <text x="294" y="269">0.822 - 0.844</text>
+    <g aria-label="16.7% to 4.8%">
+      <text x="218" y="315" fill="#575757">16.7%</text>
+      <path d="M226 310h20m-5-4 5 4-5 4" fill="none" stroke="#212427" stroke-width="1.5"/>
+      <text x="294" y="315">4.8%</text>
     </g>
-    <text x="294" y="361">0.978 - 1.000</text>
+    <text x="294" y="361">0.48 ms vs 3-10 s</text>
 
     <text x="614" y="269">21/28 - 27/28</text>
     <g aria-label="6/6 to 0/6">
@@ -81,7 +81,7 @@
 
   <!-- Footnotes (>= 13px floor) -->
   <g fill="#575757" font-size="13">
-    <text x="26" y="401">BEV027 catches Claude 1/33 scope leak</text>
+    <text x="26" y="401">Catches PDF hazards + Claude scope leak</text>
     <text x="346" y="401">15 ACMG rules · Brier = 0.0013</text>
   </g>
 

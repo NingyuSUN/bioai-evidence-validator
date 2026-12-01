@@ -6,13 +6,15 @@ from xml.etree import ElementTree
 
 import pytest
 
-from biocuration_bench.agents import CATEGORIES
+from biocuration_bench.agents import CATEGORIES, LLM_BASELINES
 from biocuration_bench.cli import main
 from biocuration_bench.data import MANIFEST_SHA256
+from biocuration_bench.leaderboard import format_latency_ms
 from biocuration_bench.runner import leaderboard_scores
 from biocuration_bench.scoring import METRICS
 
 ROOT = Path(__file__).resolve().parents[1]
+EXTRA_KEYS = {"category", "latency_ms_per_item", "api_cost", "determinism"}
 
 
 class Page(HTMLParser):
@@ -43,13 +45,29 @@ def test_published_html_and_figures(tmp_path, scores):
     assert report == expected_board == json.loads((ROOT / "results/baseline_leaderboard.json").read_bytes())
     assert set(report) == set(CATEGORIES)
     for name, expected in scores.items():
-        assert report[name] == {"category": "Deterministic", **expected}
+        assert {k: v for k, v in report[name].items() if k not in EXTRA_KEYS} == expected
+        assert report[name]["category"] == "Deterministic"
+        assert report[name]["api_cost"] == "$0 local CPU"
+        assert report[name]["determinism"] == "Deterministic"
+    # Realistic fairness check: full_trust_stack and hybrid outrank naked text-only LLMs
+    stack_j = report["full_trust_stack"]["macro"]["metrics"]["youden_j"]["value"]
+    hybrid_j = report["full_trust_stack_plus_3vendor"]["macro"]["metrics"]["youden_j"]["value"]
+    assert hybrid_j >= stack_j
+    for llm_name in LLM_BASELINES:
+        llm_j = report[llm_name]["macro"]["metrics"]["youden_j"]["value"]
+        assert stack_j > llm_j
+        assert report[llm_name]["api_cost"] == "Paid API"
+        assert report[llm_name]["determinism"] == "Stochastic"
+
     html = (tmp_path / "docs/leaderboard/index.html").read_text()
     page = Page()
     page.feed(html)
     assert MANIFEST_SHA256 in html and page.tables == 4 and page.download == report
     for badge in ("Deterministic", "Frontier LLM (blind)", "Hybrid"):
         assert f">{badge}</span>" in html
+    for col in ("Latency (ms/item) ↓", "API Cost", "Determinism", "$0 local CPU", "Paid API", "Stochastic"):
+        assert col in html
+    assert "Oracle visual-render upper bound" in html
     assert len(page.images) == 2
     for stem, image in zip(
         ["track_comparison", "leakage_vs_specificity"], page.images, strict=True
@@ -58,6 +76,7 @@ def test_published_html_and_figures(tmp_path, scores):
         svg = ElementTree.fromstring(image)
         assert svg.tag == "{http://www.w3.org/2000/svg}svg" and svg.attrib["viewBox"]
         assert (tmp_path / f"figures/{stem}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    assert html.index("<code>full_trust_stack_plus_3vendor</code>") < html.index("<code>full_trust_stack</code>")
     assert html.index("<code>full_trust_stack</code>") < html.index("<code>naive_accept</code>")
 
 
@@ -68,8 +87,13 @@ def test_readme_table_reproduces_actual_metrics():
     for name, score in board.items():
         metrics = score["macro"]["metrics"]
         cells = [format(metrics[k]["value"], ".3f" if k == "youden_j" else ".1%") for k in METRICS]
-        category = score["category"]
-        assert f"| `{name}` | {category} | " + " | ".join(cells) + " |" in readme
+        lat = format_latency_ms(float(score["latency_ms_per_item"]))
+        row = (
+            f"| `{name}` | {score['category']} | "
+            + " | ".join(cells)
+            + f" | {lat} | {score['api_cost']} | {score['determinism']} |"
+        )
+        assert row in readme
 
 
 def test_cli_submission_round_trip(tmp_path, scores, capsys):

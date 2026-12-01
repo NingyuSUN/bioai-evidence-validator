@@ -8,6 +8,7 @@ import pytest
 
 from biocuration_bench import AgentSubmission, Evaluator
 from biocuration_bench.agents import (
+    CATEGORIES,
     HYBRID_BASELINES,
     LLM_BASELINES,
     combine_hybrid_3vendor,
@@ -31,7 +32,7 @@ def _load_runner_module():
     return module
 
 
-def test_blind_prompt_builder_never_stages_or_leaks_gold(suite, tmp_path):
+def test_text_only_prompt_withholds_gold_and_oracle_visual_fields(suite, tmp_path):
     runner = _load_runner_module()
     staged = runner.stage_public_bundle(suite.directory, tmp_path / "bundle")
     assert not (staged / "gold.jsonl").exists()
@@ -40,10 +41,18 @@ def test_blind_prompt_builder_never_stages_or_leaks_gold(suite, tmp_path):
         for name in ("clinvar", "clingen")
     }
     for case in suite.items:
-        prompt = runner.build_blind_prompt(case, profiles)
+        prompt = runner.build_blind_prompt(case, profiles, mode="text_only")
         assert case.item_id in prompt
-        for leaked in ("gold.jsonl", '"defective"', '"hallucination"', '"family"'):
-            assert leaked not in prompt
+        for forbidden in (
+            "gold.jsonl",
+            '"defective"',
+            '"hallucination"',
+            '"family"',
+            '"reading"',
+            '"superscripts"',
+            '"symbol_font_spans"',
+        ):
+            assert forbidden not in prompt
 
 
 def test_json_extractor_and_sanitizer():
@@ -57,15 +66,22 @@ def test_json_extractor_and_sanitizer():
     assert not PERSONAL_PATH_RE.search(sub.reasons[0])
 
 
-def test_committed_3vendor_submissions_and_summary(suite, predictions):
+def test_committed_3vendor_text_only_and_oracle_archive(suite, predictions):
     summary_path = ROOT / "results" / "llm_3vendor_summary.json"
-    summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    assert not PERSONAL_PATH_RE.search(summary_path.read_text(encoding="utf-8"))
+    summary_text = summary_path.read_text(encoding="utf-8")
+    assert not PERSONAL_PATH_RE.search(summary_text)
+    summary = json.loads(summary_text)
     assert summary["release"] == RELEASE
     assert summary["manifest_sha256"] == MANIFEST_SHA256
+    assert summary["prompt_mode"] == "text_only"
     assert summary["protocol"]["gold_labels_accessed_during_inference"] is False
     assert summary["protocol"]["tools_enabled"] is False
-    assert summary["protocol"]["items_per_vendor"] == 90
+    assert summary["protocol"]["oracle_visual_fields_withheld"] == [
+        "reading",
+        "superscripts",
+        "symbol_font_spans",
+    ]
+    assert set(summary["execution_profiles"]) == set(CATEGORIES)
 
     evaluator = Evaluator(suite)
     expected_ids = {case.item_id for case in suite.items}
@@ -76,7 +92,9 @@ def test_committed_3vendor_submissions_and_summary(suite, predictions):
         vinfo = summary["vendors"][vid]
         assert vinfo["items_total"] == 90
         assert vinfo["items_completed"] == 90
-        assert vinfo["category"] == "Frontier LLM (blind)"
+        assert vinfo["prompt_mode"] == "text_only"
+        assert vinfo["api_cost"] == "Paid API"
+        assert vinfo["determinism"] == "Stochastic"
         sub_path = ROOT / vinfo["submission_path"]
         raw_bytes = sub_path.read_bytes()
         assert not PERSONAL_PATH_RE.search(raw_bytes.decode("utf-8"))
@@ -99,8 +117,18 @@ def test_committed_3vendor_submissions_and_summary(suite, predictions):
             suite.items, predictions["full_trust_stack"], vendor_rows
         )
         assert h_rows == recomputed
-        # Verify deterministic trust-stack veto never admits a deterministic hold
         by_stack = {r.item_id: r for r in predictions["full_trust_stack"]}
         for row in h_rows:
-            if by_stack[row.item_id].decision == "hold":
+            s_row = by_stack[row.item_id]
+            if s_row.decision == "hold" and "assertion_mismatch" not in s_row.reasons:
                 assert row.decision == "hold" and row.p_defect == 1.0
+
+    # Verify archived oracle visual-render upper bound remains intact and hashed
+    oracle = summary["oracle_visual_upper_bound"]
+    assert oracle is not None
+    assert set(oracle["vendors"]) == set(LLM_BASELINES)
+    for oinfo in oracle["vendors"].values():
+        opath = ROOT / oinfo["submission_path"]
+        assert opath.is_file()
+        assert sha256(opath.read_bytes()) == oinfo["submission_sha256"]
+        assert len(read_submission(opath)) == 90

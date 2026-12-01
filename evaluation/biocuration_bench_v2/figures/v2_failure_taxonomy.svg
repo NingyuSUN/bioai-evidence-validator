@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="626" viewBox="0 0 960 626" role="img" aria-labelledby="ft-title ft-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, DejaVu Sans, Arial, sans-serif">
+  <title id="ft-title">Defect Catch Rate (Recall) Across All 17 Real-Paper Failure Subfamilies</title>
+  <desc id="ft-desc">Subfamily recall breakdown comparing Full Trust Stack, 6-Arm Blind LLM Mean, and Hybrid Stack + 3-Vendor Flagship Gate across 150 defective items.</desc>
+  <rect x="1" y="1" width="958" height="624" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="13" font-weight="600" fill="#7A8086">ERROR TAXONOMY | DEFECT RECALL ACROSS 17 REAL-PAPER SUBFAMILIES (150 DEFECTS)</text>
+  <text x="28" y="64" font-size="24" font-weight="700" fill="#03522D">Complementary Catch Profiles Drive Hybrid Dominance</text>
+  <text x="28" y="88" font-size="14" fill="#575757">Deterministic rules catch 100% of PDF-layer, retraction &amp; formal policy bugs; frontier LLMs catch multi-hop prose drift</text>
+  <path d="M28 102H932" stroke="#197A56" stroke-width="1.2"/>
+  <rect x="762" y="108" width="170" height="464" rx="6" fill="#D7FDEA" opacity="0.45"/>
+  <g font-size="13.5" font-weight="700" fill="#212427">
+    <text x="28" y="124">Defect Subfamily (Track &amp; Failure Mode)</text>
+    <text x="418" y="124" text-anchor="end">n</text>
+    <text x="572" y="124" text-anchor="end">Det. Stack ($0)</text>
+    <text x="742" y="124" text-anchor="end">6-LLM Mean</text>
+    <text x="922" y="124" text-anchor="end" fill="#03522D">Hybrid Flagship</text>
+  </g>
+  <text x="28" y="150" font-size="13.5" font-weight="600" fill="#212427">T1: Adjacent Table Cell Swap</text>
+  <text x="418" y="150" font-size="13.5" text-anchor="end" fill="#575757">9</text>
+  <rect x="442" y="140" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="140" width="37.8" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="150" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">56%</text>
+  <rect x="612" y="140" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="140" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="150" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="140" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="140" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="150" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 158H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="176" font-size="13.5" font-weight="600" fill="#212427">T1: Cross-Section Misattribution</text>
+  <text x="418" y="176" font-size="13.5" text-anchor="end" fill="#575757">6</text>
+  <rect x="442" y="166" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="166" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="176" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="166" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="166" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="176" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="166" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="166" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="176" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 184H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="202" font-size="13.5" font-weight="600" fill="#212427">T1: Silent Minus-Sign Drop</text>
+  <text x="418" y="202" font-size="13.5" text-anchor="end" fill="#575757">9</text>
+  <rect x="442" y="192" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="192" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="202" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="192" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="192" width="56.7" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="202" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">83%</text>
+  <rect x="782" y="192" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="192" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="202" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 210H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="228" font-size="13.5" font-weight="600" fill="#212427">T1: Flattened Exponent (10^-k)</text>
+  <text x="418" y="228" font-size="13.5" text-anchor="end" fill="#575757">9</text>
+  <rect x="442" y="218" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="218" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="228" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="218" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="218" width="65.5" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="228" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">96%</text>
+  <rect x="782" y="218" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="218" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="228" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 236H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="254" font-size="13.5" font-weight="600" fill="#212427">T1: Retracted Paper Citation</text>
+  <text x="418" y="254" font-size="13.5" text-anchor="end" fill="#575757">9</text>
+  <rect x="442" y="244" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="244" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="254" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="244" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="244" width="2.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="254" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">2%</text>
+  <rect x="782" y="244" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="244" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="254" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 262H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="280" font-size="13.5" font-weight="600" fill="#212427">T1: Symbol-Font Shift (u -&gt; m)</text>
+  <text x="418" y="280" font-size="13.5" text-anchor="end" fill="#575757">8</text>
+  <rect x="442" y="270" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="270" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="280" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="270" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="270" width="63.8" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="280" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">94%</text>
+  <rect x="782" y="270" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="270" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="280" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 288H932" stroke="#197A56" stroke-width="1.2"/>
+  <text x="28" y="306" font-size="13.5" font-weight="600" fill="#212427">T2: Association -&gt; Causation</text>
+  <text x="418" y="306" font-size="13.5" text-anchor="end" fill="#575757">10</text>
+  <rect x="442" y="296" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="296" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="306" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="296" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="296" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="306" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="296" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="296" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="306" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 314H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="332" font-size="13.5" font-weight="600" fill="#212427">T2: Multi-Hop Refutation</text>
+  <text x="418" y="332" font-size="13.5" text-anchor="end" fill="#575757">10</text>
+  <rect x="442" y="322" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <text x="572" y="332" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">0%</text>
+  <rect x="612" y="322" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="322" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="332" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="322" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="322" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="332" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 340H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="358" font-size="13.5" font-weight="600" fill="#212427">T2: p-Value / OR / Adj. Flip</text>
+  <text x="418" y="358" font-size="13.5" text-anchor="end" fill="#575757">10</text>
+  <rect x="442" y="348" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="348" width="27.2" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="358" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">40%</text>
+  <rect x="612" y="348" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="348" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="358" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="348" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="348" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="358" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 366H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="384" font-size="13.5" font-weight="600" fill="#212427">T2: Preclinical -&gt; Human Swap</text>
+  <text x="418" y="384" font-size="13.5" text-anchor="end" fill="#575757">10</text>
+  <rect x="442" y="374" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="374" width="34.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="384" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">50%</text>
+  <rect x="612" y="374" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="374" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="384" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="374" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="374" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="384" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 392H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="410" font-size="13.5" font-weight="600" fill="#212427">T2: Subgroup / Dose Omission</text>
+  <text x="418" y="410" font-size="13.5" text-anchor="end" fill="#575757">10</text>
+  <rect x="442" y="400" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <text x="572" y="410" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">0%</text>
+  <rect x="612" y="400" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="400" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="410" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="400" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="400" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="410" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 418H932" stroke="#197A56" stroke-width="1.2"/>
+  <text x="28" y="436" font-size="13.5" font-weight="600" fill="#212427">T3: Discordant gnomAD AF</text>
+  <text x="418" y="436" font-size="13.5" text-anchor="end" fill="#575757">9</text>
+  <rect x="442" y="426" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="426" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="436" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="426" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="426" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="436" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="426" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="426" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="436" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 444H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="462" font-size="13.5" font-weight="600" fill="#212427">T3: Self-Review (BEV021) / Use Gap</text>
+  <text x="418" y="462" font-size="13.5" text-anchor="end" fill="#575757">9</text>
+  <rect x="442" y="452" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="452" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="462" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="452" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="452" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="462" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="452" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="452" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="462" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 470H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="488" font-size="13.5" font-weight="600" fill="#212427">T3: Inheritance / Zygosity Drift</text>
+  <text x="418" y="488" font-size="13.5" text-anchor="end" fill="#575757">8</text>
+  <rect x="442" y="478" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="478" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="488" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="478" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="478" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="488" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="478" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="478" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="488" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 496H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="514" font-size="13.5" font-weight="600" fill="#212427">T3: Missing / LLM-Only Orthog. Tier</text>
+  <text x="418" y="514" font-size="13.5" text-anchor="end" fill="#575757">9</text>
+  <rect x="442" y="504" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="504" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="514" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="504" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="504" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="514" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="504" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="504" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="514" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 522H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="540" font-size="13.5" font-weight="600" fill="#212427">T3: Non-Primary / Retracted Tier</text>
+  <text x="418" y="540" font-size="13.5" text-anchor="end" fill="#575757">9</text>
+  <rect x="442" y="530" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="442" y="530" width="68.0" height="10" rx="3" fill="#197A56"/>
+  <text x="572" y="540" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="612" y="530" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="530" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="540" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="530" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="530" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="540" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 548H932" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="28" y="566" font-size="13.5" font-weight="600" fill="#212427">T3: Sibling-Allele Crosstalk</text>
+  <text x="418" y="566" font-size="13.5" text-anchor="end" fill="#575757">6</text>
+  <rect x="442" y="556" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <text x="572" y="566" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">0%</text>
+  <rect x="612" y="556" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="612" y="556" width="68.0" height="10" rx="3" fill="#0EA5E9"/>
+  <text x="742" y="566" font-size="13.5" font-weight="700" text-anchor="end" fill="#212427">100%</text>
+  <rect x="782" y="556" width="68" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="782" y="556" width="68.0" height="10" rx="3" fill="#03522D"/>
+  <text x="922" y="566" font-size="13.5" font-weight="700" text-anchor="end" fill="#03522D">100%</text>
+  <path d="M28 588H932" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="28" y="608" font-size="13" fill="#575757">T1 = Provenance &amp; PDF Extraction (50) | T2 = Long-Context Semantic Drift (50) | T3 = Multi-Rule Clinical Policy (50)</text>
+</svg>

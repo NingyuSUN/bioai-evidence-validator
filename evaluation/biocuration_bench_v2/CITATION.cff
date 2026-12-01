@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the benchmark release used in your evaluation."
+title: "BioCuration-Bench v2: Hard Real-Paper Multi-Hop and Messy-Extraction Benchmark for Trustworthy Biomedical Curation Agents"
+type: software
+authors:
+  - name: biocuration-bench contributors
+version: 2.0.0
+license: MIT
+keywords: [biocuration, provenance, long-context, benchmarking, calibration, AI4Science]

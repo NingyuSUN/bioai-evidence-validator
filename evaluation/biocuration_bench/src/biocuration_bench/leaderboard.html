@@ -1,39 +1,41 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Deterministic validators, blind 3-vendor frontier LLMs, and hybrid gates evaluated on 90 synthetic biological curation decisions.">
+<meta name="description" content="Deterministic validators, realistic text-only blind 3-vendor frontier LLMs, and hybrid gates evaluated on 90 synthetic biological curation decisions.">
 <title>Biocuration Bench · Reference &amp; Frontier LLM Leaderboard</title><style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#1a302a;font-family:Inter,system-ui,sans-serif;line-height:1.55}
-main,header>div,footer>div{max-width:1240px;margin:auto;padding:0 clamp(18px,4vw,52px)}
+main,header>div,footer>div{max-width:1320px;margin:auto;padding:0 clamp(18px,3.5vw,48px)}
 header{background:#143c32;color:#fff;padding:16px 0}header>div{display:flex;justify-content:space-between;align-items:center}
 header strong{letter-spacing:.02em}header a{color:#def1d2}main{padding-top:42px;padding-bottom:45px}
-h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(38px,5.6vw,66px);margin:0}h2{font-size:32px;margin:0 0 14px}
-.intro{font-size:19px;max-width:78ch;margin:14px 0 30px}.scroll{overflow-x:auto;border:1px solid #ced9d2;border-radius:8px;background:white}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(38px,5.4vw,64px);margin:0}h2{font-size:32px;margin:0 0 14px}
+.intro{font-size:19px;max-width:80ch;margin:14px 0 30px}.scroll{overflow-x:auto;border:1px solid #ced9d2;border-radius:8px;background:white}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}caption{text-align:left;background:#edf2ec;color:#334c40;font-size:14px;font-weight:650;padding:11px 16px}
-th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #e1e8e2}thead th{font-size:13px;line-height:1.3}tbody th,thead th:first-child,th.cat,td.cat{text-align:left}
-td{font-size:16.5px;font-weight:650}tbody tr:last-child>*{border:none}tbody tr:first-child{background:#f3f8ef}
-td small{display:block;color:#4b6258;font-size:12px;white-space:nowrap;font-weight:400}code{font-size:.91em}
+th,td{text-align:right;padding:11px 9px;border-bottom:1px solid #e1e8e2}thead th{font-size:12.5px;line-height:1.3}tbody th,thead th:first-child,th.cat,td.cat{text-align:left}
+td{font-size:15.5px;font-weight:650}td.meta{font-size:13.5px;font-weight:500;white-space:nowrap;color:#2c443b}tbody tr:last-child>*{border:none}tbody tr:first-child{background:#f3f8ef}
+td small{display:block;color:#4b6258;font-size:11.5px;white-space:nowrap;font-weight:400}code{font-size:.9em}
 .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;letter-spacing:.01em}
 .b-det{background:#e6efe9;color:#144534;border:1px solid #b8d1c2}
 .b-llm{background:#efeafc;color:#4c1d95;border:1px solid #d4c4f7}
 .b-hyb{background:#fce7f3;color:#831843;border:1px solid #f5bfd8}
+.note{font-size:14.5px;color:#395247;background:#f0f4f0;border-left:3px solid #143c32;padding:12px 16px;border-radius:0 6px 6px 0;margin-top:18px}
 section{margin-top:38px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:16px}
 figure{margin:0;border:1px solid #ced9d2;background:white;border-radius:8px;overflow:hidden}img{width:100%;display:block}
 figcaption{font-size:14px;margin:8px 18px 15px}summary{padding:12px 0;font-weight:650;cursor:pointer}details{border-top:1px solid #ced9d2}
 details[open]{padding-bottom:16px}footer{background:#e9efe9;padding:20px 0;font-size:13px}footer code{overflow-wrap:anywhere}
 a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #cf922d;outline-offset:2px}
-@media(max-width:600px){main{padding-top:25px}td,th{padding:9px}header{font-size:14px}}
+@media(max-width:600px){main{padding-top:25px}td,th{padding:8px}header{font-size:14px}}
 </style></head><body><header><div><strong>Biocuration Bench · v$version</strong>
 <a href="$report" download="baseline_leaderboard.json">Download scores ↓</a></div></header><main>
-<h1>Reference &amp; Frontier LLM Leaderboard</h1><p class="intro">Which curation defects reach the catalog? Four deterministic validators, three blinded zero-tool frontier LLMs (OpenAI, Anthropic and Google), and a deterministic-plus-consensus-LLM hybrid review the same 90 sealed candidates for quotation accuracy, claim support and evidence policy compliance.</p>
+<h1>Reference &amp; Frontier LLM Leaderboard</h1><p class="intro">Which curation defects reach the catalog? Four local-CPU deterministic validators, three realistic text-only blind frontier LLMs (OpenAI, Anthropic and Google), and a selective two-stage hybrid gate review the same 90 sealed candidates across quote provenance, semantic support and curation policy.</p>
 $table
-<p>Ranked by macro Youden’s J. Each track contributes one third of the score. Category badges distinguish offline <strong>Deterministic</strong> rule engines, isolated zero-tool <strong>Frontier LLM (blind)</strong> evaluations, and the two-stage <strong>Hybrid</strong> gate. Smaller numbers show the 95% interval from $resamples stratified bootstrap samples.</p>
+<p>Ranked by macro Youden’s J. Each track contributes one third of the score. Category badges distinguish <strong>Deterministic</strong> local-CPU validators (<code>$$0</code>, reproducible), realistic extracted-text <strong>Frontier LLM (blind)</strong> runs (without EvidPort’s PDF font spans or visual re-rendering), and the <strong>Hybrid</strong> gate (deterministic EvidPort + BEV027 + policy first, escalating only grammar-inconclusive paraphrases to 3-vendor LLM review). Smaller numbers show 95% intervals from $resamples stratified bootstrap samples.</p>
 <section><h2>Track results</h2>$details</section>
 <section><h2>Performance by failure mode</h2><div class="grid">
-<figure><img src="$track_svg" alt="Youden’s J with bootstrap intervals for deterministic, blind frontier LLM, and hybrid baselines across all three tracks.">
-<figcaption>Quote screening alone misses semantic and policy defects; pairing the deterministic trust stack with cross-vendor blind LLM consensus closes residual text-layer blind spots.</figcaption></figure>
+<figure><img src="$track_svg" alt="Youden’s J with bootstrap intervals for deterministic, realistic text-only blind frontier LLM, and hybrid baselines across all three tracks.">
+<figcaption>Naked text-only LLMs miss PDF symbol-font, superscript and line-wrap rendering hazards on Quote Provenance; EvidPort + BEV027 + policy outperforms all three at $$0 local CPU, and selective LLM paraphrase fallback lifts specificity to 100%.</figcaption></figure>
 <figure><img src="$leakage_svg" alt="Macro hallucination leakage versus clean specificity across all eight baselines, with marginal 95% bootstrap intervals.">
-<figcaption>Hallucination leakage versus clean specificity across deterministic rules, standalone blind frontier LLMs, and the hybrid two-stage gate.</figcaption></figure>
-</div></section><section><h2>Reading the scores</h2>
+<figcaption>Deterministic full_trust_stack cuts hallucination leakage by more than 3x relative to naked text-only frontier LLMs; the hybrid gate eliminates the single deterministic paraphrase hold.</figcaption></figure>
+</div></section><section><h2>Reading the scores &amp; fairness boundary</h2>
 <p>Holding a defective candidate is a true positive. Leakage is the fraction of the annotated hallucination subset admitted. Grounding precision is the clean fraction of all admissions. Calibration error compares the stated probability of a defect with the observed frequency in ten probability bins.</p>
-<p>Each track contains 15 defects and 15 clean controls. Standalone LLMs receive only the public input item and public policy YAML in an isolated zero-tool prompt without access to <code>gold.jsonl</code>. In the hybrid gate, deterministic <code>full_trust_stack</code> violations always hold, and candidates admitted by the deterministic stack are held when at least two of the three independent frontier LLMs vote hold.</p>
+<p>In a realistic text-only RAG or agent pipeline, a naked LLM sees only extracted text (<code>source.citation</code> and <code>source.text</code>), not EvidPort’s PDF font-span parser (<code>superscripts</code>, <code>symbol_font_spans</code>) or second-pass visual rendering (<code>source.reading</code>). Primary LLM baselines enforce this exact boundary alongside zero-tool isolation and zero <code>gold.jsonl</code> access.</p>
+<p class="note"><strong>Oracle visual-render upper bound (diagnostic):</strong> When EvidPort’s pre-extracted typography offsets and visual re-rendering (<code>source.reading</code>) are handed directly to the LLMs, standalone models reach <code>J = 0.978–1.000</code> (with Claude Sonnet 5.5 still leaking 1/33 scope-drop hallucinations caught by <code>BEV027</code>); those diagnostic upper-bound files remain archived in <code>results/llm_3vendor_summary.json</code> and <code>results/submissions/oracle_visual/</code>.</p>
 </section></main><footer><div>Release $version · Bootstrap seed $seed<br>Suite manifest SHA-256 <code>$manifest</code></div></footer></body></html>

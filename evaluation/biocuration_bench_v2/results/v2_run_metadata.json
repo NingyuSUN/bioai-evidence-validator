@@ -1,0 +1,355 @@
+{
+  "release": "2.0.0",
+  "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+  "prompt_template_sha256": "3589a0d8d1093296c990b02ba01b9ceae76b1c2d6a84e02635528945fb9b5ae2",
+  "protocol": {
+    "blind_isolated_inputs": true,
+    "pdf_layer_oracle_withheld_from_llms": true,
+    "gold_labels_accessed_during_inference": false,
+    "tools_enabled": false,
+    "items_per_arm": 300,
+    "llm_arms_evaluated": 6,
+    "total_blind_llm_calls": 1800
+  },
+  "deterministic": {
+    "naive_accept": {
+      "agent_id": "naive_accept",
+      "category": "Deterministic",
+      "determinism": "Deterministic",
+      "latency_ms_per_item": 0.0025,
+      "estimated_cost_usd_per_1k": 0.0,
+      "submission_sha256": "57219df9c19a86551b8352d1acec29d517057f72e56cde04c21d8eda1cbef6a7"
+    },
+    "lexical_only": {
+      "agent_id": "lexical_only",
+      "category": "Deterministic",
+      "determinism": "Deterministic",
+      "latency_ms_per_item": 0.1641,
+      "estimated_cost_usd_per_1k": 0.0,
+      "submission_sha256": "bda625bf3407b4b47131d026f5cb36010d7a1eeed17a397b736bbb80a53f6bf5"
+    },
+    "evidport_hazard_gate": {
+      "agent_id": "evidport_hazard_gate",
+      "category": "Deterministic",
+      "determinism": "Deterministic",
+      "latency_ms_per_item": 0.1614,
+      "estimated_cost_usd_per_1k": 0.0,
+      "submission_sha256": "da542bed5167ad1c0a8ced028a8948d788d6deef98dddf88ce20d3651cab1a3d"
+    },
+    "full_trust_stack": {
+      "agent_id": "full_trust_stack",
+      "category": "Deterministic",
+      "determinism": "Deterministic",
+      "latency_ms_per_item": 1.4335,
+      "estimated_cost_usd_per_1k": 0.0,
+      "submission_sha256": "4cfc4e7f8267a18338300af33c390d01080164203558eb30a08784bf50099a17"
+    }
+  },
+  "llm_arms": {
+    "openai_codex_gpt_6_2_sol_low": {
+      "agent_id": "openai_codex_gpt_6_2_sol_low",
+      "display_name": "OpenAI GPT-6.2-Sol (low)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "OpenAI",
+      "tier": "fast",
+      "cli": "codex",
+      "configured_model": "gpt-6.2-sol",
+      "resolved_models": [
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "determinism": "Stochastic",
+      "items_total": 300,
+      "items_completed": 300,
+      "retries_used": 0,
+      "parse_failures": 0,
+      "mean_prompt_chars": 15178.4,
+      "latency_ms": {
+        "median": 5517.4,
+        "mean": 6866.1,
+        "p95": 12927.0
+      },
+      "estimated_cost_usd_per_1k": 5.07,
+      "submission_path": "results/submissions/openai_codex_gpt_6_2_sol_low.jsonl",
+      "submission_sha256": "752906527620e11e1f9d4fcbbb60fc02562ed54fcfbadca5095390a2f275c7e4",
+      "macro_youden_j": 0.546667,
+      "macro_defect_recall": 0.94,
+      "macro_clean_specificity": 0.606667,
+      "macro_hallucination_leakage": 0.0
+    },
+    "openai_codex_gpt_6_2_astra_medium": {
+      "agent_id": "openai_codex_gpt_6_2_astra_medium",
+      "display_name": "OpenAI GPT-6.2-Astra (medium)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "OpenAI",
+      "tier": "flagship",
+      "cli": "codex",
+      "configured_model": "gpt-6.2-astra",
+      "resolved_models": [
+        "gpt-6.2-astra"
+      ],
+      "reasoning_effort": "medium",
+      "determinism": "Stochastic",
+      "items_total": 300,
+      "items_completed": 300,
+      "retries_used": 0,
+      "parse_failures": 0,
+      "mean_prompt_chars": 15178.4,
+      "latency_ms": {
+        "median": 7467.1,
+        "mean": 8728.7,
+        "p95": 15161.2
+      },
+      "estimated_cost_usd_per_1k": 20.27,
+      "submission_path": "results/submissions/openai_codex_gpt_6_2_astra_medium.jsonl",
+      "submission_sha256": "6c0512dc1e5e45027e0b9e69a7be32889eecd71cb99193ceaebe1f37a433b60c",
+      "macro_youden_j": 0.766667,
+      "macro_defect_recall": 0.92,
+      "macro_clean_specificity": 0.846667,
+      "macro_hallucination_leakage": 0.02439
+    },
+    "anthropic_claude_sonnet_5_5_low": {
+      "agent_id": "anthropic_claude_sonnet_5_5_low",
+      "display_name": "Claude Sonnet 5.5 (low)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "Anthropic",
+      "tier": "fast",
+      "cli": "claude",
+      "configured_model": "claude-sonnet-5-5",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "reasoning_effort": "low",
+      "determinism": "Stochastic",
+      "items_total": 300,
+      "items_completed": 300,
+      "retries_used": 0,
+      "parse_failures": 0,
+      "mean_prompt_chars": 15178.4,
+      "latency_ms": {
+        "median": 3686.9,
+        "mean": 4301.8,
+        "p95": 6636.2
+      },
+      "estimated_cost_usd_per_1k": 12.36,
+      "submission_path": "results/submissions/anthropic_claude_sonnet_5_5_low.jsonl",
+      "submission_sha256": "a032ad321a316a7096fe834fbe5ef3caf57af7ae1ac17772008cd2ab7085f09d",
+      "macro_youden_j": 0.5,
+      "macro_defect_recall": 0.94,
+      "macro_clean_specificity": 0.56,
+      "macro_hallucination_leakage": 0.0
+    },
+    "anthropic_claude_opus_5_5_medium": {
+      "agent_id": "anthropic_claude_opus_5_5_medium",
+      "display_name": "Claude Opus 5.5 (medium)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "Anthropic",
+      "tier": "flagship",
+      "cli": "claude",
+      "configured_model": "claude-opus-5-5",
+      "resolved_models": [
+        "claude-opus-5-5"
+      ],
+      "reasoning_effort": "medium",
+      "determinism": "Stochastic",
+      "items_total": 300,
+      "items_completed": 300,
+      "retries_used": 0,
+      "parse_failures": 0,
+      "mean_prompt_chars": 15178.4,
+      "latency_ms": {
+        "median": 5906.3,
+        "mean": 6109.9,
+        "p95": 8711.9
+      },
+      "estimated_cost_usd_per_1k": 61.79,
+      "submission_path": "results/submissions/anthropic_claude_opus_5_5_medium.jsonl",
+      "submission_sha256": "456276e96a441adffa34f604d68e1ef49f360b6d552fe27a38b02776f4180bb0",
+      "macro_youden_j": 0.753333,
+      "macro_defect_recall": 0.926667,
+      "macro_clean_specificity": 0.826667,
+      "macro_hallucination_leakage": 0.01626
+    },
+    "google_gemini_4_neon_low": {
+      "agent_id": "google_gemini_4_neon_low",
+      "display_name": "Gemini 4 Neon (low)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "Google",
+      "tier": "fast",
+      "cli": "agy",
+      "configured_model": "gemini-4-neon-low",
+      "resolved_models": [
+        "gemini-4-neon-low"
+      ],
+      "reasoning_effort": "low",
+      "determinism": "Stochastic",
+      "items_total": 300,
+      "items_completed": 300,
+      "retries_used": 0,
+      "parse_failures": 0,
+      "mean_prompt_chars": 15178.4,
+      "latency_ms": {
+        "median": 13313.0,
+        "mean": 13866.7,
+        "p95": 18959.0
+      },
+      "estimated_cost_usd_per_1k": 2.03,
+      "submission_path": "results/submissions/google_gemini_4_neon_low.jsonl",
+      "submission_sha256": "205a4eedd2db7d6c1a87520cf9a1312468e22c0fc401641faec542eb252f5411",
+      "macro_youden_j": 0.873333,
+      "macro_defect_recall": 0.886667,
+      "macro_clean_specificity": 0.986667,
+      "macro_hallucination_leakage": 0.065041
+    },
+    "google_gemini_4_carbon_medium": {
+      "agent_id": "google_gemini_4_carbon_medium",
+      "display_name": "Gemini 4 Carbon (medium)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "Google",
+      "tier": "flagship",
+      "cli": "agy",
+      "configured_model": "gemini-4-carbon-medium",
+      "resolved_models": [
+        "gemini-4-carbon-low",
+        "gemini-4-carbon-medium"
+      ],
+      "reasoning_effort": "medium",
+      "determinism": "Stochastic",
+      "items_total": 300,
+      "items_completed": 300,
+      "retries_used": 4,
+      "parse_failures": 0,
+      "mean_prompt_chars": 15178.4,
+      "latency_ms": {
+        "median": 26464.5,
+        "mean": 31819.6,
+        "p95": 64586.8
+      },
+      "estimated_cost_usd_per_1k": 10.14,
+      "submission_path": "results/submissions/google_gemini_4_carbon_medium.jsonl",
+      "submission_sha256": "0fdf5690fa08e5258eda293e89fbe47a274c7c6b40756f24318108354e480f5c",
+      "macro_youden_j": 0.906667,
+      "macro_defect_recall": 0.94,
+      "macro_clean_specificity": 0.966667,
+      "macro_hallucination_leakage": 0.00813
+    }
+  },
+  "hybrids": {
+    "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+      "agent_id": "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low",
+      "display_name": "Full Trust Stack + OpenAI GPT-6.2-Sol (low)",
+      "category": "Hybrid",
+      "base_arms": [
+        "openai_codex_gpt_6_2_sol_low"
+      ],
+      "determinism": "Hybrid (Det. Gate + Stochastic Stage-2)",
+      "stage2_call_fraction": 0.6367,
+      "latency_ms_per_item": 3514.2,
+      "estimated_cost_usd_per_1k": 3.23,
+      "submission_sha256": "17840c9f0d86491e5aa81f0f43f36f2ad1a116ce67400e54e2dc5b79ef5a3a40",
+      "macro_youden_j": 0.606667
+    },
+    "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+      "agent_id": "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium",
+      "display_name": "Full Trust Stack + OpenAI GPT-6.2-Astra (medium)",
+      "category": "Hybrid",
+      "base_arms": [
+        "openai_codex_gpt_6_2_astra_medium"
+      ],
+      "determinism": "Hybrid (Det. Gate + Stochastic Stage-2)",
+      "stage2_call_fraction": 0.6367,
+      "latency_ms_per_item": 4755.5,
+      "estimated_cost_usd_per_1k": 12.91,
+      "submission_sha256": "38ff9073b9f3cd94a4c70a6510dd9e3aac53afe49791048242877bdae7c7ef18",
+      "macro_youden_j": 0.846667
+    },
+    "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+      "agent_id": "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low",
+      "display_name": "Full Trust Stack + Claude Sonnet 5.5 (low)",
+      "category": "Hybrid",
+      "base_arms": [
+        "anthropic_claude_sonnet_5_5_low"
+      ],
+      "determinism": "Hybrid (Det. Gate + Stochastic Stage-2)",
+      "stage2_call_fraction": 0.6367,
+      "latency_ms_per_item": 2348.8,
+      "estimated_cost_usd_per_1k": 7.87,
+      "submission_sha256": "01c640ca630dba43e1201641ce84fa6843a21f1757979d5b43e58942b5e62aac",
+      "macro_youden_j": 0.56
+    },
+    "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+      "agent_id": "full_trust_stack_plus_anthropic_claude_opus_5_5_medium",
+      "display_name": "Full Trust Stack + Claude Opus 5.5 (medium)",
+      "category": "Hybrid",
+      "base_arms": [
+        "anthropic_claude_opus_5_5_medium"
+      ],
+      "determinism": "Hybrid (Det. Gate + Stochastic Stage-2)",
+      "stage2_call_fraction": 0.6367,
+      "latency_ms_per_item": 3761.8,
+      "estimated_cost_usd_per_1k": 39.34,
+      "submission_sha256": "2378292f346233061d58f7deb99d10e1ca78c6edd3389dcf2ea1be11d1218fcd",
+      "macro_youden_j": 0.826667
+    },
+    "full_trust_stack_plus_google_gemini_4_neon_low": {
+      "agent_id": "full_trust_stack_plus_google_gemini_4_neon_low",
+      "display_name": "Full Trust Stack + Gemini 4 Neon (low)",
+      "category": "Hybrid",
+      "base_arms": [
+        "google_gemini_4_neon_low"
+      ],
+      "determinism": "Hybrid (Det. Gate + Stochastic Stage-2)",
+      "stage2_call_fraction": 0.6367,
+      "latency_ms_per_item": 8477.4,
+      "estimated_cost_usd_per_1k": 1.29,
+      "submission_sha256": "18067aa3a1c52b80025acfbd45a39be870361aadc2b52591f2509a00499aaf7e",
+      "macro_youden_j": 0.986667
+    },
+    "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+      "agent_id": "full_trust_stack_plus_google_gemini_4_carbon_medium",
+      "display_name": "Full Trust Stack + Gemini 4 Carbon (medium)",
+      "category": "Hybrid",
+      "base_arms": [
+        "google_gemini_4_carbon_medium"
+      ],
+      "determinism": "Hybrid (Det. Gate + Stochastic Stage-2)",
+      "stage2_call_fraction": 0.6367,
+      "latency_ms_per_item": 16850.5,
+      "estimated_cost_usd_per_1k": 6.46,
+      "submission_sha256": "85e87b011e10b4e418b1be701716982cde8a55ad6206ccc53a184b968b97a75d",
+      "macro_youden_j": 0.966667
+    },
+    "full_trust_stack_plus_3vendor_fast": {
+      "agent_id": "full_trust_stack_plus_3vendor_fast",
+      "display_name": "Full Trust Stack + 3-Vendor >=2/3 (Fast)",
+      "category": "Hybrid",
+      "base_arms": [
+        "openai_codex_gpt_6_2_sol_low",
+        "anthropic_claude_sonnet_5_5_low",
+        "google_gemini_4_neon_low"
+      ],
+      "determinism": "Hybrid (Det. Gate + >=2/3 Consensus)",
+      "stage2_call_fraction": 0.6367,
+      "latency_ms_per_item": 8477.4,
+      "estimated_cost_usd_per_1k": 12.39,
+      "submission_sha256": "04cc53921690ed8fbab60d1ac7ba4a19b5b321b59bc4750d1f84ca019e499708",
+      "macro_youden_j": 0.686667
+    },
+    "full_trust_stack_plus_3vendor_flagship": {
+      "agent_id": "full_trust_stack_plus_3vendor_flagship",
+      "display_name": "Full Trust Stack + 3-Vendor >=2/3 (Flagship)",
+      "category": "Hybrid",
+      "base_arms": [
+        "openai_codex_gpt_6_2_astra_medium",
+        "anthropic_claude_opus_5_5_medium",
+        "google_gemini_4_carbon_medium"
+      ],
+      "determinism": "Hybrid (Det. Gate + >=2/3 Consensus)",
+      "stage2_call_fraction": 0.6367,
+      "latency_ms_per_item": 16850.5,
+      "estimated_cost_usd_per_1k": 58.7,
+      "submission_sha256": "936232b85fcff6a5413790fe145b56dac51afa0656977106b965856b7db91023",
+      "macro_youden_j": 0.906667
+    }
+  }
+}

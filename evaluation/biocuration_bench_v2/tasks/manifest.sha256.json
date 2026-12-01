@@ -1,0 +1,14 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "gold.jsonl": "43e44896bf7b9b7f4b94f8e6cdb2713078239ad4901ba5eeaf3174b1f7f700c8",
+    "inputs/policy.jsonl": "5d4dcd7b90ebe56eca99a0ba73cb6be28f8c344d1d9f9b702e3b4108291068e9",
+    "inputs/provenance.jsonl": "4ca236b8ad5144389b2bf04aa1b148cdf976e90ef744f651522a0ce6b28daf5a",
+    "inputs/semantic.jsonl": "a314b08ca51a883a2087af4d879f8fda15fafea1d1edba489df928425b60edce",
+    "profiles/clinvar.yaml": "6206867503b675421f9128436b99f6aa8c07e180536e3c289016c94f0003f642",
+    "profiles/gene-disease-validity.yaml": "660b9a5a1784c7ce6ea7fcf3ccbbdcd2a0e56c15bc324cdcacdb82641b352a37",
+    "profiles/general.yaml": "93b4728e383a000ae5485cce64497e206abd60bd48d308c317a1a7dca4adaac6"
+  },
+  "release": "2.0.0",
+  "total_items": 300
+}

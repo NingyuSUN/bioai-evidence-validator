@@ -1,0 +1,35 @@
+id: clinvar
+version: "2.0"
+description: Germline clinical variant curation profile enforcing primary non-retracted publication grounding, population allele frequency screening, independent automated pre-review, and human sign-off.
+predicates:
+  - pathogenic
+  - likely_pathogenic
+  - uncertain_significance
+  - likely_benign
+  - benign
+subject_types:
+  - sequence_variant
+object_types:
+  - disease
+uses:
+  curated_catalog:
+    required_evidence_types:
+      - classification_record
+      - publication_result
+      - population_frequency
+    verified_evidence_types:
+      - classification_record
+      - publication_result
+    require_human_acceptance: true
+    require_independent_review: true
+    allow_llm_only: false
+    allow_string_match_only: false
+  research_summary:
+    required_evidence_types:
+      - publication_result
+    verified_evidence_types:
+      - publication_result
+    require_human_acceptance: false
+    require_independent_review: false
+    allow_llm_only: false
+    allow_string_match_only: false

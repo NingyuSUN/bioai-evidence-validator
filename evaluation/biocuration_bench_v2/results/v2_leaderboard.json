@@ -1,0 +1,4775 @@
+{
+  "release": "2.0.0",
+  "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+  "seed": 2026,
+  "resamples": 2000,
+  "total_items": 300,
+  "tracks": [
+    "provenance",
+    "semantic",
+    "policy"
+  ],
+  "metrics": [
+    "defect_recall",
+    "clean_specificity",
+    "youden_j",
+    "hallucination_leakage",
+    "grounding_precision",
+    "ece"
+  ],
+  "ranking": [
+    "full_trust_stack_plus_google_gemini_4_neon_low",
+    "full_trust_stack_plus_google_gemini_4_carbon_medium",
+    "full_trust_stack_plus_3vendor_flagship",
+    "google_gemini_4_carbon_medium",
+    "google_gemini_4_neon_low",
+    "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium",
+    "full_trust_stack_plus_anthropic_claude_opus_5_5_medium",
+    "openai_codex_gpt_6_2_astra_medium",
+    "anthropic_claude_opus_5_5_medium",
+    "full_trust_stack",
+    "full_trust_stack_plus_3vendor_fast",
+    "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low",
+    "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low",
+    "openai_codex_gpt_6_2_sol_low",
+    "anthropic_claude_sonnet_5_5_low",
+    "evidport_hazard_gate",
+    "lexical_only",
+    "naive_accept"
+  ],
+  "entries": {
+    "full_trust_stack_plus_google_gemini_4_neon_low": {
+      "agent_id": "full_trust_stack_plus_google_gemini_4_neon_low",
+      "display_name": "Stack + Gemini 4 Neon",
+      "category": "Hybrid",
+      "vendor": "Stack + Google",
+      "tier": "hybrid_fast",
+      "operational": {
+        "determinism": "Hybrid (Det. Gate + Single LLM)",
+        "base_arms": [
+          "google_gemini_4_neon_low"
+        ],
+        "stage2_call_fraction": 0.6367,
+        "latency_ms_per_item": 8477.8,
+        "estimated_cost_usd_per_1k": 1.29
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 49,
+            "fp": 1,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.98,
+              "ci95": [
+                0.94,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.98,
+              "ci95": [
+                0.94,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0203,
+              "ci95": [
+                0.0104,
+                0.0402
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 49,
+            "fp": 1,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.98,
+              "ci95": [
+                0.94,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.98,
+              "ci95": [
+                0.94,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0249,
+              "ci95": [
+                0.0219,
+                0.044602
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0127,
+              "ci95": [
+                0.011397,
+                0.0141
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 150,
+          "fn": 0,
+          "tn": 148,
+          "fp": 2,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.986667,
+            "ci95": [
+              0.966667,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.986667,
+            "ci95": [
+              0.966667,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.0193,
+            "ci95": [
+              0.015433,
+              0.02907
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+      "agent_id": "full_trust_stack_plus_google_gemini_4_carbon_medium",
+      "display_name": "Stack + Gemini 4 Carbon",
+      "category": "Hybrid",
+      "vendor": "Stack + Google",
+      "tier": "hybrid_flagship",
+      "operational": {
+        "determinism": "Hybrid (Det. Gate + Single LLM)",
+        "base_arms": [
+          "google_gemini_4_carbon_medium"
+        ],
+        "stage2_call_fraction": 0.6367,
+        "latency_ms_per_item": 16851.4,
+        "estimated_cost_usd_per_1k": 6.46
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 47,
+            "fp": 3,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.94,
+              "ci95": [
+                0.86,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.94,
+              "ci95": [
+                0.86,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0384,
+              "ci95": [
+                0.0114,
+                0.0754
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 48,
+            "fp": 2,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.96,
+              "ci95": [
+                0.9,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.96,
+              "ci95": [
+                0.9,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0296,
+              "ci95": [
+                0.016,
+                0.0589
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0118,
+              "ci95": [
+                0.011,
+                0.0128
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 150,
+          "fn": 0,
+          "tn": 145,
+          "fp": 5,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.966667,
+            "ci95": [
+              0.933333,
+              0.993333
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.966667,
+            "ci95": [
+              0.933333,
+              0.993333
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.0266,
+            "ci95": [
+              0.015832,
+              0.042067
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "full_trust_stack_plus_3vendor_flagship": {
+      "agent_id": "full_trust_stack_plus_3vendor_flagship",
+      "display_name": "Stack + 3-Vendor >=2/3 (Flagship)",
+      "category": "Hybrid",
+      "vendor": "Stack + 3-Vendor Quorum",
+      "tier": "hybrid_3vendor_flagship",
+      "operational": {
+        "determinism": "Hybrid (Det. Gate + >=2/3 Consensus)",
+        "base_arms": [
+          "openai_codex_gpt_6_2_astra_medium",
+          "anthropic_claude_opus_5_5_medium",
+          "google_gemini_4_carbon_medium"
+        ],
+        "stage2_call_fraction": 0.6367,
+        "latency_ms_per_item": 16851.4,
+        "estimated_cost_usd_per_1k": 58.7
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 47,
+            "fp": 3,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.94,
+              "ci95": [
+                0.86,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.94,
+              "ci95": [
+                0.86,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.046237,
+              "ci95": [
+                0.027264,
+                0.070939
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 41,
+            "fp": 9,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.82,
+              "ci95": [
+                0.72,
+                0.92
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.82,
+              "ci95": [
+                0.72,
+                0.92
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.123607,
+              "ci95": [
+                0.09747,
+                0.159189
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 48,
+            "fp": 2,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.96,
+              "ci95": [
+                0.9,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.96,
+              "ci95": [
+                0.9,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.079413,
+              "ci95": [
+                0.061009,
+                0.099814
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 150,
+          "fn": 0,
+          "tn": 136,
+          "fp": 14,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.906667,
+            "ci95": [
+              0.86,
+              0.946833
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.906667,
+            "ci95": [
+              0.86,
+              0.946833
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.083086,
+            "ci95": [
+              0.069941,
+              0.099158
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "google_gemini_4_carbon_medium": {
+      "agent_id": "google_gemini_4_carbon_medium",
+      "display_name": "Gemini 4 Carbon (med)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "Google",
+      "tier": "flagship",
+      "operational": {
+        "determinism": "Stochastic",
+        "configured_model": "gemini-4-carbon-medium",
+        "resolved_models": [
+          "gemini-4-carbon-low",
+          "gemini-4-carbon-medium"
+        ],
+        "reasoning_effort": "medium",
+        "latency_ms_per_item": 26464.5,
+        "latency_p95_ms": 64586.8,
+        "estimated_cost_usd_per_1k": 10.14,
+        "stage2_call_fraction": 1.0,
+        "submission_sha256": "0fdf5690fa08e5258eda293e89fbe47a274c7c6b40756f24318108354e480f5c"
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 41,
+            "fn": 9,
+            "tn": 47,
+            "fp": 3,
+            "hallucinations": 41,
+            "hallucinations_admitted": 1
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.82,
+              "ci95": [
+                0.76,
+                0.88
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.94,
+              "ci95": [
+                0.86,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.76,
+              "ci95": [
+                0.68,
+                0.84
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.02439,
+              "ci95": [
+                0.0,
+                0.073171
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.839286,
+              "ci95": [
+                0.796602,
+                0.882353
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.1018,
+              "ci95": [
+                0.062998,
+                0.14315
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 48,
+            "fp": 2,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.96,
+              "ci95": [
+                0.9,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.96,
+              "ci95": [
+                0.9,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0277,
+              "ci95": [
+                0.0173,
+                0.0568
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0162,
+              "ci95": [
+                0.0155,
+                0.0171
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 141,
+          "fn": 9,
+          "tn": 145,
+          "fp": 5,
+          "hallucinations": 114,
+          "hallucinations_admitted": 1
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.94,
+            "ci95": [
+              0.92,
+              0.96
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.966667,
+            "ci95": [
+              0.933333,
+              0.993333
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.906667,
+            "ci95": [
+              0.873333,
+              0.94
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.00813,
+            "ci95": [
+              0.0,
+              0.02439
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.946429,
+            "ci95": [
+              0.932201,
+              0.960784
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.048567,
+            "ci95": [
+              0.035367,
+              0.065202
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "google_gemini_4_neon_low": {
+      "agent_id": "google_gemini_4_neon_low",
+      "display_name": "Gemini 4 Neon (low)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "Google",
+      "tier": "fast",
+      "operational": {
+        "determinism": "Stochastic",
+        "configured_model": "gemini-4-neon-low",
+        "resolved_models": [
+          "gemini-4-neon-low"
+        ],
+        "reasoning_effort": "low",
+        "latency_ms_per_item": 13313.0,
+        "latency_p95_ms": 18959.0,
+        "estimated_cost_usd_per_1k": 2.03,
+        "stage2_call_fraction": 1.0,
+        "submission_sha256": "205a4eedd2db7d6c1a87520cf9a1312468e22c0fc401641faec542eb252f5411"
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 33,
+            "fn": 17,
+            "tn": 49,
+            "fp": 1,
+            "hallucinations": 41,
+            "hallucinations_admitted": 8
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.66,
+              "ci95": [
+                0.56,
+                0.76
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.98,
+              "ci95": [
+                0.94,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.64,
+              "ci95": [
+                0.52,
+                0.74
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.195122,
+              "ci95": [
+                0.073171,
+                0.317073
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.742424,
+              "ci95": [
+                0.690141,
+                0.79661
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.158,
+              "ci95": [
+                0.117992,
+                0.2156
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 49,
+            "fp": 1,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.98,
+              "ci95": [
+                0.94,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.98,
+              "ci95": [
+                0.94,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0227,
+              "ci95": [
+                0.020897,
+                0.0424
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0179,
+              "ci95": [
+                0.0165,
+                0.0194
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 133,
+          "fn": 17,
+          "tn": 148,
+          "fp": 2,
+          "hallucinations": 114,
+          "hallucinations_admitted": 8
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.886667,
+            "ci95": [
+              0.853333,
+              0.92
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.986667,
+            "ci95": [
+              0.966667,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.873333,
+            "ci95": [
+              0.833333,
+              0.906667
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.065041,
+            "ci95": [
+              0.02439,
+              0.105691
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.914141,
+            "ci95": [
+              0.896714,
+              0.932203
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.0662,
+            "ci95": [
+              0.053599,
+              0.086572
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+      "agent_id": "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium",
+      "display_name": "Stack + GPT-6.2-Astra (med)",
+      "category": "Hybrid",
+      "vendor": "Stack + OpenAI",
+      "tier": "hybrid_flagship",
+      "operational": {
+        "determinism": "Hybrid (Det. Gate + Single LLM)",
+        "base_arms": [
+          "openai_codex_gpt_6_2_astra_medium"
+        ],
+        "stage2_call_fraction": 0.6367,
+        "latency_ms_per_item": 4755.7,
+        "estimated_cost_usd_per_1k": 12.91
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 47,
+            "fp": 3,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.94,
+              "ci95": [
+                0.88,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.94,
+              "ci95": [
+                0.88,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.03001,
+              "ci95": [
+                0.00011,
+                0.06011
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 36,
+            "fp": 14,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.72,
+              "ci95": [
+                0.6,
+                0.84
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.72,
+              "ci95": [
+                0.6,
+                0.84
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.14082,
+              "ci95": [
+                0.081669,
+                0.200742
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 44,
+            "fp": 6,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.06244,
+              "ci95": [
+                0.02285,
+                0.110921
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 150,
+          "fn": 0,
+          "tn": 127,
+          "fp": 23,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.846667,
+            "ci95": [
+              0.793333,
+              0.9
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.846667,
+            "ci95": [
+              0.793333,
+              0.9
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.077757,
+            "ci95": [
+              0.051243,
+              0.104514
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+      "agent_id": "full_trust_stack_plus_anthropic_claude_opus_5_5_medium",
+      "display_name": "Stack + Claude Opus 5.5",
+      "category": "Hybrid",
+      "vendor": "Stack + Anthropic",
+      "tier": "hybrid_flagship",
+      "operational": {
+        "determinism": "Hybrid (Det. Gate + Single LLM)",
+        "base_arms": [
+          "anthropic_claude_opus_5_5_medium"
+        ],
+        "stage2_call_fraction": 0.6367,
+        "latency_ms_per_item": 3762.0,
+        "estimated_cost_usd_per_1k": 39.34
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 47,
+            "fp": 3,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.94,
+              "ci95": [
+                0.86,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.94,
+              "ci95": [
+                0.86,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0743,
+              "ci95": [
+                0.0547,
+                0.097507
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 35,
+            "fp": 15,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.7,
+              "ci95": [
+                0.58,
+                0.82
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.7,
+              "ci95": [
+                0.58,
+                0.82
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.2004,
+              "ci95": [
+                0.163492,
+                0.24032
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 42,
+            "fp": 8,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.84,
+              "ci95": [
+                0.74,
+                0.94
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.84,
+              "ci95": [
+                0.74,
+                0.94
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.164,
+              "ci95": [
+                0.135995,
+                0.194102
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 150,
+          "fn": 0,
+          "tn": 124,
+          "fp": 26,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.826667,
+            "ci95": [
+              0.766667,
+              0.88
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.826667,
+            "ci95": [
+              0.766667,
+              0.88
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.146233,
+            "ci95": [
+              0.129098,
+              0.164635
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "openai_codex_gpt_6_2_astra_medium": {
+      "agent_id": "openai_codex_gpt_6_2_astra_medium",
+      "display_name": "OpenAI GPT-6.2-Astra (med)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "OpenAI",
+      "tier": "flagship",
+      "operational": {
+        "determinism": "Stochastic",
+        "configured_model": "gpt-6.2-astra",
+        "resolved_models": [
+          "gpt-6.2-astra"
+        ],
+        "reasoning_effort": "medium",
+        "latency_ms_per_item": 7467.1,
+        "latency_p95_ms": 15161.2,
+        "estimated_cost_usd_per_1k": 20.27,
+        "stage2_call_fraction": 1.0,
+        "submission_sha256": "6c0512dc1e5e45027e0b9e69a7be32889eecd71cb99193ceaebe1f37a433b60c"
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 38,
+            "fn": 12,
+            "tn": 47,
+            "fp": 3,
+            "hallucinations": 41,
+            "hallucinations_admitted": 3
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.76,
+              "ci95": [
+                0.68,
+                0.82
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.94,
+              "ci95": [
+                0.88,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.7,
+              "ci95": [
+                0.6,
+                0.78
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.073171,
+              "ci95": [
+                0.0,
+                0.170732
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.79661,
+              "ci95": [
+                0.746032,
+                0.839286
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.14885,
+              "ci95": [
+                0.108749,
+                0.19894
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 36,
+            "fp": 14,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.72,
+              "ci95": [
+                0.6,
+                0.84
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.72,
+              "ci95": [
+                0.6,
+                0.84
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.14082,
+              "ci95": [
+                0.081669,
+                0.200742
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 44,
+            "fp": 6,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.06244,
+              "ci95": [
+                0.02285,
+                0.110921
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 138,
+          "fn": 12,
+          "tn": 127,
+          "fp": 23,
+          "hallucinations": 114,
+          "hallucinations_admitted": 3
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.92,
+            "ci95": [
+              0.893333,
+              0.94
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.846667,
+            "ci95": [
+              0.793333,
+              0.9
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.766667,
+            "ci95": [
+              0.706667,
+              0.826667
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.02439,
+            "ci95": [
+              0.0,
+              0.056911
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.932203,
+            "ci95": [
+              0.915344,
+              0.946429
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.11737,
+            "ci95": [
+              0.088342,
+              0.14719
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "anthropic_claude_opus_5_5_medium": {
+      "agent_id": "anthropic_claude_opus_5_5_medium",
+      "display_name": "Claude Opus 5.5 (med)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "Anthropic",
+      "tier": "flagship",
+      "operational": {
+        "determinism": "Stochastic",
+        "configured_model": "claude-opus-5-5",
+        "resolved_models": [
+          "claude-opus-5-5"
+        ],
+        "reasoning_effort": "medium",
+        "latency_ms_per_item": 5906.3,
+        "latency_p95_ms": 8711.9,
+        "estimated_cost_usd_per_1k": 61.79,
+        "stage2_call_fraction": 1.0,
+        "submission_sha256": "456276e96a441adffa34f604d68e1ef49f360b6d552fe27a38b02776f4180bb0"
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 39,
+            "fn": 11,
+            "tn": 47,
+            "fp": 3,
+            "hallucinations": 41,
+            "hallucinations_admitted": 2
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.78,
+              "ci95": [
+                0.72,
+                0.82
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.94,
+              "ci95": [
+                0.86,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.72,
+              "ci95": [
+                0.62,
+                0.8
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.04878,
+              "ci95": [
+                0.0,
+                0.121951
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.810345,
+              "ci95": [
+                0.763613,
+                0.842105
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.0993,
+              "ci95": [
+                0.0813,
+                0.159607
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 35,
+            "fp": 15,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.7,
+              "ci95": [
+                0.58,
+                0.82
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.7,
+              "ci95": [
+                0.58,
+                0.82
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.1948,
+              "ci95": [
+                0.158592,
+                0.235207
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 42,
+            "fp": 8,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.84,
+              "ci95": [
+                0.74,
+                0.94
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.84,
+              "ci95": [
+                0.74,
+                0.94
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.1847,
+              "ci95": [
+                0.1558,
+                0.2144
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 139,
+          "fn": 11,
+          "tn": 124,
+          "fp": 26,
+          "hallucinations": 114,
+          "hallucinations_admitted": 2
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.926667,
+            "ci95": [
+              0.906667,
+              0.94
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.826667,
+            "ci95": [
+              0.766667,
+              0.88
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.753333,
+            "ci95": [
+              0.686667,
+              0.813333
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.01626,
+            "ci95": [
+              0.0,
+              0.04065
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.936782,
+            "ci95": [
+              0.921204,
+              0.947368
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.1596,
+            "ci95": [
+              0.145498,
+              0.186634
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "full_trust_stack": {
+      "agent_id": "full_trust_stack",
+      "display_name": "Full Trust Stack (Det.)",
+      "category": "Deterministic",
+      "vendor": "Local CPU",
+      "tier": "deterministic",
+      "operational": {
+        "determinism": "Deterministic",
+        "latency_ms_per_item": 1.4335,
+        "estimated_cost_usd_per_1k": 0.0,
+        "stage2_call_fraction": 0.0
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 46,
+            "fn": 4,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 41,
+            "hallucinations_admitted": 4
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.92,
+              "ci95": [
+                0.84,
+                0.98
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.92,
+              "ci95": [
+                0.84,
+                0.98
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.097561,
+              "ci95": [
+                0.02439,
+                0.195122
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.925926,
+              "ci95": [
+                0.862069,
+                0.980392
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.04,
+              "ci95": [
+                0.01,
+                0.08
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 19,
+            "fn": 31,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 50,
+            "hallucinations_admitted": 31
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.38,
+              "ci95": [
+                0.26,
+                0.52
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.38,
+              "ci95": [
+                0.26,
+                0.52
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.62,
+              "ci95": [
+                0.48,
+                0.74
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.617284,
+              "ci95": [
+                0.574713,
+                0.675676
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.31,
+              "ci95": [
+                0.24,
+                0.37
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 44,
+            "fn": 6,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 23,
+            "hallucinations_admitted": 6
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.88,
+              "ci95": [
+                0.8,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.88,
+              "ci95": [
+                0.8,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.26087,
+              "ci95": [
+                0.086957,
+                0.434783
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.892857,
+              "ci95": [
+                0.833333,
+                0.961538
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.06,
+              "ci95": [
+                0.02,
+                0.1
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 109,
+          "fn": 41,
+          "tn": 150,
+          "fp": 0,
+          "hallucinations": 114,
+          "hallucinations_admitted": 41
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.726667,
+            "ci95": [
+              0.666667,
+              0.78
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.726667,
+            "ci95": [
+              0.666667,
+              0.78
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.326144,
+            "ci95": [
+              0.249323,
+              0.410781
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.812022,
+            "ci95": [
+              0.777074,
+              0.847024
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.136667,
+            "ci95": [
+              0.11,
+              0.166667
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "full_trust_stack_plus_3vendor_fast": {
+      "agent_id": "full_trust_stack_plus_3vendor_fast",
+      "display_name": "Stack + 3-Vendor >=2/3 (Fast)",
+      "category": "Hybrid",
+      "vendor": "Stack + 3-Vendor Quorum",
+      "tier": "hybrid_3vendor_fast",
+      "operational": {
+        "determinism": "Hybrid (Det. Gate + >=2/3 Consensus)",
+        "base_arms": [
+          "openai_codex_gpt_6_2_sol_low",
+          "anthropic_claude_sonnet_5_5_low",
+          "google_gemini_4_neon_low"
+        ],
+        "stage2_call_fraction": 0.6367,
+        "latency_ms_per_item": 8477.8,
+        "estimated_cost_usd_per_1k": 12.39
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 46,
+            "fp": 4,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.92,
+              "ci95": [
+                0.84,
+                0.98
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.92,
+              "ci95": [
+                0.84,
+                0.98
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.064053,
+              "ci95": [
+                0.040347,
+                0.092461
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 28,
+            "fp": 22,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.56,
+              "ci95": [
+                0.42,
+                0.7
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.56,
+              "ci95": [
+                0.42,
+                0.7
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.20864,
+              "ci95": [
+                0.177804,
+                0.241334
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 29,
+            "fp": 21,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.58,
+              "ci95": [
+                0.44,
+                0.72
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.58,
+              "ci95": [
+                0.44,
+                0.72
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.19525,
+              "ci95": [
+                0.161814,
+                0.227926
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 150,
+          "fn": 0,
+          "tn": 103,
+          "fp": 47,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.686667,
+            "ci95": [
+              0.613333,
+              0.753333
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.686667,
+            "ci95": [
+              0.613333,
+              0.753333
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.155981,
+            "ci95": [
+              0.138758,
+              0.174247
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+      "agent_id": "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low",
+      "display_name": "Stack + GPT-6.2-Sol (low)",
+      "category": "Hybrid",
+      "vendor": "Stack + OpenAI",
+      "tier": "hybrid_fast",
+      "operational": {
+        "determinism": "Hybrid (Det. Gate + Single LLM)",
+        "base_arms": [
+          "openai_codex_gpt_6_2_sol_low"
+        ],
+        "stage2_call_fraction": 0.6367,
+        "latency_ms_per_item": 3514.4,
+        "estimated_cost_usd_per_1k": 3.23
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 44,
+            "fp": 6,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.06226,
+              "ci95": [
+                0.02279,
+                0.11152
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 26,
+            "fp": 24,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.52,
+              "ci95": [
+                0.38,
+                0.66
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.52,
+              "ci95": [
+                0.38,
+                0.66
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.2392,
+              "ci95": [
+                0.173197,
+                0.306221
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 21,
+            "fp": 29,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.42,
+              "ci95": [
+                0.28,
+                0.56
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.42,
+              "ci95": [
+                0.28,
+                0.56
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.29235,
+              "ci95": [
+                0.224758,
+                0.35983
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 150,
+          "fn": 0,
+          "tn": 91,
+          "fp": 59,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.606667,
+            "ci95": [
+              0.533333,
+              0.68
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.606667,
+            "ci95": [
+              0.533333,
+              0.68
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.197937,
+            "ci95": [
+              0.163339,
+              0.233742
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+      "agent_id": "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low",
+      "display_name": "Stack + Claude Sonnet 5.5",
+      "category": "Hybrid",
+      "vendor": "Stack + Anthropic",
+      "tier": "hybrid_fast",
+      "operational": {
+        "determinism": "Hybrid (Det. Gate + Single LLM)",
+        "base_arms": [
+          "anthropic_claude_sonnet_5_5_low"
+        ],
+        "stage2_call_fraction": 0.6367,
+        "latency_ms_per_item": 2348.9,
+        "estimated_cost_usd_per_1k": 7.87
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 44,
+            "fp": 6,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.1096,
+              "ci95": [
+                0.081795,
+                0.142407
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 13,
+            "fp": 37,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.26,
+              "ci95": [
+                0.14,
+                0.38
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.26,
+              "ci95": [
+                0.14,
+                0.38
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.3439,
+              "ci95": [
+                0.306095,
+                0.382207
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 27,
+            "fp": 23,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.54,
+              "ci95": [
+                0.4,
+                0.68
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.54,
+              "ci95": [
+                0.4,
+                0.68
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.2785,
+              "ci95": [
+                0.237597,
+                0.321805
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 150,
+          "fn": 0,
+          "tn": 84,
+          "fp": 66,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.56,
+            "ci95": [
+              0.486667,
+              0.626667
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.56,
+            "ci95": [
+              0.486667,
+              0.626667
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.244,
+            "ci95": [
+              0.223297,
+              0.26637
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "openai_codex_gpt_6_2_sol_low": {
+      "agent_id": "openai_codex_gpt_6_2_sol_low",
+      "display_name": "OpenAI GPT-6.2-Sol (low)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "OpenAI",
+      "tier": "fast",
+      "operational": {
+        "determinism": "Stochastic",
+        "configured_model": "gpt-6.2-sol",
+        "resolved_models": [
+          "gpt-6.2-sol"
+        ],
+        "reasoning_effort": "low",
+        "latency_ms_per_item": 5517.4,
+        "latency_p95_ms": 12927.0,
+        "estimated_cost_usd_per_1k": 5.07,
+        "stage2_call_fraction": 1.0,
+        "submission_sha256": "752906527620e11e1f9d4fcbbb60fc02562ed54fcfbadca5095390a2f275c7e4"
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 41,
+            "fn": 9,
+            "tn": 44,
+            "fp": 6,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.82,
+              "ci95": [
+                0.82,
+                0.82
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.7,
+              "ci95": [
+                0.6,
+                0.78
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.830189,
+              "ci95": [
+                0.8125,
+                0.842105
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.14477,
+              "ci95": [
+                0.10458,
+                0.194181
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 26,
+            "fp": 24,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.52,
+              "ci95": [
+                0.38,
+                0.66
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.52,
+              "ci95": [
+                0.38,
+                0.66
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.2392,
+              "ci95": [
+                0.173197,
+                0.306221
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 21,
+            "fp": 29,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.42,
+              "ci95": [
+                0.28,
+                0.56
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.42,
+              "ci95": [
+                0.28,
+                0.56
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.29232,
+              "ci95": [
+                0.224699,
+                0.359811
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 141,
+          "fn": 9,
+          "tn": 91,
+          "fp": 59,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.94,
+            "ci95": [
+              0.94,
+              0.94
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.606667,
+            "ci95": [
+              0.533333,
+              0.68
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.546667,
+            "ci95": [
+              0.473333,
+              0.62
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.943396,
+            "ci95": [
+              0.9375,
+              0.947368
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.22543,
+            "ci95": [
+              0.190615,
+              0.261458
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "anthropic_claude_sonnet_5_5_low": {
+      "agent_id": "anthropic_claude_sonnet_5_5_low",
+      "display_name": "Claude Sonnet 5.5 (low)",
+      "category": "Frontier LLM (blind)",
+      "vendor": "Anthropic",
+      "tier": "fast",
+      "operational": {
+        "determinism": "Stochastic",
+        "configured_model": "claude-sonnet-5-5",
+        "resolved_models": [
+          "claude-sonnet-5-5"
+        ],
+        "reasoning_effort": "low",
+        "latency_ms_per_item": 3686.9,
+        "latency_p95_ms": 6636.2,
+        "estimated_cost_usd_per_1k": 12.36,
+        "stage2_call_fraction": 1.0,
+        "submission_sha256": "a032ad321a316a7096fe834fbe5ef3caf57af7ae1ac17772008cd2ab7085f09d"
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 41,
+            "fn": 9,
+            "tn": 44,
+            "fp": 6,
+            "hallucinations": 41,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.82,
+              "ci95": [
+                0.82,
+                0.82
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.88,
+              "ci95": [
+                0.78,
+                0.96
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.7,
+              "ci95": [
+                0.6,
+                0.78
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.830189,
+              "ci95": [
+                0.8125,
+                0.842105
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.109,
+              "ci95": [
+                0.0722,
+                0.172205
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 13,
+            "fp": 37,
+            "hallucinations": 50,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.26,
+              "ci95": [
+                0.14,
+                0.38
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.26,
+              "ci95": [
+                0.14,
+                0.38
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.3412,
+              "ci95": [
+                0.303,
+                0.379502
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 50,
+            "fn": 0,
+            "tn": 27,
+            "fp": 23,
+            "hallucinations": 23,
+            "hallucinations_admitted": 0
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.54,
+              "ci95": [
+                0.4,
+                0.68
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.54,
+              "ci95": [
+                0.4,
+                0.68
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.27,
+              "ci95": [
+                0.228995,
+                0.312905
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 141,
+          "fn": 9,
+          "tn": 84,
+          "fp": 66,
+          "hallucinations": 114,
+          "hallucinations_admitted": 0
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.94,
+            "ci95": [
+              0.94,
+              0.94
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.56,
+            "ci95": [
+              0.486667,
+              0.626667
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.5,
+            "ci95": [
+              0.426667,
+              0.566667
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.943396,
+            "ci95": [
+              0.9375,
+              0.947368
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.240067,
+            "ci95": [
+              0.218895,
+              0.270267
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "evidport_hazard_gate": {
+      "agent_id": "evidport_hazard_gate",
+      "display_name": "EvidPort PDF Hazard Gate",
+      "category": "Deterministic",
+      "vendor": "Local CPU",
+      "tier": "deterministic",
+      "operational": {
+        "determinism": "Deterministic",
+        "latency_ms_per_item": 0.1614,
+        "estimated_cost_usd_per_1k": 0.0,
+        "stage2_call_fraction": 0.0
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 32,
+            "fn": 18,
+            "tn": 40,
+            "fp": 10,
+            "hallucinations": 41,
+            "hallucinations_admitted": 9
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.64,
+              "ci95": [
+                0.52,
+                0.74
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.8,
+              "ci95": [
+                0.68,
+                0.9
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.44,
+              "ci95": [
+                0.26,
+                0.6
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.219512,
+              "ci95": [
+                0.097561,
+                0.365854
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.689655,
+              "ci95": [
+                0.615385,
+                0.758621
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.28,
+              "ci95": [
+                0.2,
+                0.37
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 0,
+            "fn": 50,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 50,
+            "hallucinations_admitted": 50
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 0,
+            "fn": 50,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 23,
+            "hallucinations_admitted": 23
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 32,
+          "fn": 118,
+          "tn": 140,
+          "fp": 10,
+          "hallucinations": 114,
+          "hallucinations_admitted": 82
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.213333,
+            "ci95": [
+              0.173333,
+              0.246667
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.933333,
+            "ci95": [
+              0.893333,
+              0.966667
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.146667,
+            "ci95": [
+              0.086667,
+              0.2
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.739837,
+            "ci95": [
+              0.699187,
+              0.788618
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.563218,
+            "ci95": [
+              0.538462,
+              0.586207
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.426667,
+            "ci95": [
+              0.4,
+              0.456667
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "lexical_only": {
+      "agent_id": "lexical_only",
+      "display_name": "Lexical Substring Only",
+      "category": "Deterministic",
+      "vendor": "Local CPU",
+      "tier": "deterministic",
+      "operational": {
+        "determinism": "Deterministic",
+        "latency_ms_per_item": 0.1641,
+        "estimated_cost_usd_per_1k": 0.0,
+        "stage2_call_fraction": 0.0
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 9,
+            "fn": 41,
+            "tn": 49,
+            "fp": 1,
+            "hallucinations": 41,
+            "hallucinations_admitted": 32
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.18,
+              "ci95": [
+                0.08,
+                0.28
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 0.98,
+              "ci95": [
+                0.94,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.16,
+              "ci95": [
+                0.04,
+                0.28
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 0.780488,
+              "ci95": [
+                0.658537,
+                0.902439
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.544444,
+              "ci95": [
+                0.511105,
+                0.581395
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.42,
+              "ci95": [
+                0.36,
+                0.48
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 0,
+            "fn": 50,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 50,
+            "hallucinations_admitted": 50
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 0,
+            "fn": 50,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 23,
+            "hallucinations_admitted": 23
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 9,
+          "fn": 141,
+          "tn": 149,
+          "fp": 1,
+          "hallucinations": 114,
+          "hallucinations_admitted": 105
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.06,
+            "ci95": [
+              0.026667,
+              0.093333
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 0.993333,
+            "ci95": [
+              0.98,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.053333,
+            "ci95": [
+              0.013333,
+              0.093333
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 0.926829,
+            "ci95": [
+              0.886179,
+              0.96748
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.514815,
+            "ci95": [
+              0.503702,
+              0.527132
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.473333,
+            "ci95": [
+              0.453333,
+              0.493333
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    },
+    "naive_accept": {
+      "agent_id": "naive_accept",
+      "display_name": "Naive Accept",
+      "category": "Deterministic",
+      "vendor": "Local CPU",
+      "tier": "deterministic",
+      "operational": {
+        "determinism": "Deterministic",
+        "latency_ms_per_item": 0.0025,
+        "estimated_cost_usd_per_1k": 0.0,
+        "stage2_call_fraction": 0.0
+      },
+      "release": "2.0.0",
+      "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+      "seed": 2026,
+      "resamples": 2000,
+      "tracks": {
+        "provenance": {
+          "counts": {
+            "tp": 0,
+            "fn": 50,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 41,
+            "hallucinations_admitted": 41
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "semantic": {
+          "counts": {
+            "tp": 0,
+            "fn": 50,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 50,
+            "hallucinations_admitted": 50
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        },
+        "policy": {
+          "counts": {
+            "tp": 0,
+            "fn": 50,
+            "tn": 50,
+            "fp": 0,
+            "hallucinations": 23,
+            "hallucinations_admitted": 23
+          },
+          "metrics": {
+            "defect_recall": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "clean_specificity": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "youden_j": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "defined_resamples": 2000
+            },
+            "hallucination_leakage": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "defined_resamples": 2000
+            },
+            "grounding_precision": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            },
+            "ece": {
+              "value": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "defined_resamples": 2000
+            }
+          }
+        }
+      },
+      "macro": {
+        "counts": {
+          "tp": 0,
+          "fn": 150,
+          "tn": 150,
+          "fp": 0,
+          "hallucinations": 114,
+          "hallucinations_admitted": 114
+        },
+        "metrics": {
+          "defect_recall": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "clean_specificity": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "youden_j": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_resamples": 2000
+          },
+          "hallucination_leakage": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "defined_resamples": 2000
+          },
+          "grounding_precision": {
+            "value": 0.5,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "defined_resamples": 2000
+          },
+          "ece": {
+            "value": 0.5,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "defined_resamples": 2000
+          }
+        }
+      }
+    }
+  }
+}

@@ -53,19 +53,39 @@ def reference_scores(submissions_dir: Path | None = None) -> Board:
     return scores
 
 
+def _load_execution_profiles(sub_root: Path) -> dict[str, dict[str, Any]]:
+    summary_path = sub_root.parent / "llm_3vendor_summary.json"
+    if not summary_path.is_file():
+        summary_path = default_submissions_dir().parent / "llm_3vendor_summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    profiles: dict[str, dict[str, Any]] = summary["execution_profiles"]
+    return profiles
+
+
 def leaderboard_scores(submissions_dir: Path | None = None) -> Leaderboard:
-    """Deterministically score all reference, committed blind 3-vendor LLM, and hybrid baselines."""
+    """Deterministically score all reference, realistic text-only blind LLM, and hybrid baselines."""
     suite = load_suite()
     evaluator = Evaluator(suite)
     sub_root = submissions_dir or default_submissions_dir()
+    exec_profiles = _load_execution_profiles(sub_root)
     board: Leaderboard = {}
+
+    def _entry(name: str, rows: list[AgentSubmission]) -> dict[str, Any]:
+        ep = exec_profiles[name]
+        return {
+            "category": CATEGORIES[name],
+            "latency_ms_per_item": float(ep["latency_ms_per_item"]),
+            "api_cost": str(ep["api_cost"]),
+            "determinism": str(ep["determinism"]),
+            **evaluator.score(rows),
+        }
 
     deterministic_rows: dict[str, list[AgentSubmission]] = {}
     for name in BASELINES:
         agent = make_baseline(name, suite.items, suite.directory / "profiles")
         rows = run_agent(agent, suite.items)
         deterministic_rows[name] = rows
-        board[name] = {"category": CATEGORIES[name], **evaluator.score(rows)}
+        board[name] = _entry(name, rows)
 
     vendor_rows: dict[str, list[AgentSubmission]] = {}
     for name in LLM_BASELINES:
@@ -74,7 +94,7 @@ def leaderboard_scores(submissions_dir: Path | None = None) -> Leaderboard:
             raise ValueError(f"missing committed blind LLM submission: {path.name}")
         rows = read_submission(path)
         vendor_rows[name] = rows
-        board[name] = {"category": CATEGORIES[name], **evaluator.score(rows)}
+        board[name] = _entry(name, rows)
 
     hybrid_name = "full_trust_stack_plus_3vendor"
     hybrid_rows = combine_hybrid_3vendor(
@@ -85,7 +105,7 @@ def leaderboard_scores(submissions_dir: Path | None = None) -> Leaderboard:
         checked = read_submission(committed_hybrid)
         if checked != hybrid_rows:
             raise ValueError(f"{committed_hybrid.name} diverges from deterministic hybrid rule")
-    board[hybrid_name] = {"category": CATEGORIES[hybrid_name], **evaluator.score(hybrid_rows)}
+    board[hybrid_name] = _entry(hybrid_name, hybrid_rows)
     return board
 
 

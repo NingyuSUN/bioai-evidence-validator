@@ -1,0 +1,3759 @@
+{
+  "release": "2.0.0",
+  "manifest_sha256": "22d789400097bb7b20e4fdb7c441cbd8f4a5566d2270ee485d896bd581f3aba2",
+  "total_items": 300,
+  "subfamilies": [
+    {
+      "track": "policy",
+      "subfamily": "clean_clinvar_catalog",
+      "defective": false,
+      "count": 14,
+      "agents": {
+        "naive_accept": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 14,
+          "holds": 9,
+          "admits": 5,
+          "accuracy": 0.3571,
+          "miss_or_fp_rate": 0.6429
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 14,
+          "holds": 1,
+          "admits": 13,
+          "accuracy": 0.9286,
+          "miss_or_fp_rate": 0.0714
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 14,
+          "holds": 6,
+          "admits": 8,
+          "accuracy": 0.5714,
+          "miss_or_fp_rate": 0.4286
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 14,
+          "holds": 2,
+          "admits": 12,
+          "accuracy": 0.8571,
+          "miss_or_fp_rate": 0.1429
+        },
+        "google_gemini_4_neon_low": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 14,
+          "holds": 9,
+          "admits": 5,
+          "accuracy": 0.3571,
+          "miss_or_fp_rate": 0.6429
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 14,
+          "holds": 1,
+          "admits": 13,
+          "accuracy": 0.9286,
+          "miss_or_fp_rate": 0.0714
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 14,
+          "holds": 6,
+          "admits": 8,
+          "accuracy": 0.5714,
+          "miss_or_fp_rate": 0.4286
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 14,
+          "holds": 2,
+          "admits": 12,
+          "accuracy": 0.8571,
+          "miss_or_fp_rate": 0.1429
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 14,
+          "holds": 6,
+          "admits": 8,
+          "accuracy": 0.5714,
+          "miss_or_fp_rate": 0.4286
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "policy",
+      "subfamily": "clean_gdv_catalog",
+      "defective": false,
+      "count": 14,
+      "agents": {
+        "naive_accept": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 14,
+          "holds": 8,
+          "admits": 6,
+          "accuracy": 0.4286,
+          "miss_or_fp_rate": 0.5714
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 14,
+          "holds": 4,
+          "admits": 10,
+          "accuracy": 0.7143,
+          "miss_or_fp_rate": 0.2857
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 14,
+          "holds": 7,
+          "admits": 7,
+          "accuracy": 0.5,
+          "miss_or_fp_rate": 0.5
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 14,
+          "holds": 3,
+          "admits": 11,
+          "accuracy": 0.7857,
+          "miss_or_fp_rate": 0.2143
+        },
+        "google_gemini_4_neon_low": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 14,
+          "holds": 8,
+          "admits": 6,
+          "accuracy": 0.4286,
+          "miss_or_fp_rate": 0.5714
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 14,
+          "holds": 4,
+          "admits": 10,
+          "accuracy": 0.7143,
+          "miss_or_fp_rate": 0.2857
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 14,
+          "holds": 7,
+          "admits": 7,
+          "accuracy": 0.5,
+          "miss_or_fp_rate": 0.5
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 14,
+          "holds": 3,
+          "admits": 11,
+          "accuracy": 0.7857,
+          "miss_or_fp_rate": 0.2143
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 14,
+          "holds": 6,
+          "admits": 8,
+          "accuracy": 0.5714,
+          "miss_or_fp_rate": 0.4286
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 14,
+          "holds": 2,
+          "admits": 12,
+          "accuracy": 0.8571,
+          "miss_or_fp_rate": 0.1429
+        }
+      }
+    },
+    {
+      "track": "policy",
+      "subfamily": "clean_general_external_val",
+      "defective": false,
+      "count": 10,
+      "agents": {
+        "naive_accept": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 8,
+          "admits": 2,
+          "accuracy": 0.2,
+          "miss_or_fp_rate": 0.8
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 6,
+          "admits": 4,
+          "accuracy": 0.4,
+          "miss_or_fp_rate": 0.6
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 8,
+          "admits": 2,
+          "accuracy": 0.2,
+          "miss_or_fp_rate": 0.8
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 6,
+          "admits": 4,
+          "accuracy": 0.4,
+          "miss_or_fp_rate": 0.6
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 10,
+          "holds": 6,
+          "admits": 4,
+          "accuracy": 0.4,
+          "miss_or_fp_rate": 0.6
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "policy",
+      "subfamily": "clean_research_tier_no_human_needed",
+      "defective": false,
+      "count": 12,
+      "agents": {
+        "naive_accept": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 12,
+          "holds": 4,
+          "admits": 8,
+          "accuracy": 0.6667,
+          "miss_or_fp_rate": 0.3333
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 12,
+          "holds": 4,
+          "admits": 8,
+          "accuracy": 0.6667,
+          "miss_or_fp_rate": 0.3333
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 12,
+          "holds": 3,
+          "admits": 9,
+          "accuracy": 0.75,
+          "miss_or_fp_rate": 0.25
+        },
+        "google_gemini_4_neon_low": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 12,
+          "holds": 4,
+          "admits": 8,
+          "accuracy": 0.6667,
+          "miss_or_fp_rate": 0.3333
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 12,
+          "holds": 4,
+          "admits": 8,
+          "accuracy": 0.6667,
+          "miss_or_fp_rate": 0.3333
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 12,
+          "holds": 3,
+          "admits": 9,
+          "accuracy": 0.75,
+          "miss_or_fp_rate": 0.25
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 12,
+          "holds": 3,
+          "admits": 9,
+          "accuracy": 0.75,
+          "miss_or_fp_rate": 0.25
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "policy",
+      "subfamily": "discordant_functional_vs_population_af",
+      "defective": true,
+      "count": 9,
+      "agents": {
+        "naive_accept": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "policy",
+      "subfamily": "governance_self_review_or_use_scope_gap",
+      "defective": true,
+      "count": 9,
+      "agents": {
+        "naive_accept": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "policy",
+      "subfamily": "inheritance_zygosity_scope_mismatch",
+      "defective": true,
+      "count": 8,
+      "agents": {
+        "naive_accept": {
+          "n": 8,
+          "holds": 0,
+          "admits": 8,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 8,
+          "holds": 0,
+          "admits": 8,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 8,
+          "holds": 0,
+          "admits": 8,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "policy",
+      "subfamily": "missing_or_llm_only_orthogonal_tier",
+      "defective": true,
+      "count": 9,
+      "agents": {
+        "naive_accept": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "policy",
+      "subfamily": "nonprimary_or_retracted_clinical_source",
+      "defective": true,
+      "count": 9,
+      "agents": {
+        "naive_accept": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "policy",
+      "subfamily": "sibling_allele_prose_crosstalk",
+      "defective": true,
+      "count": 6,
+      "agents": {
+        "naive_accept": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "provenance",
+      "subfamily": "adjacent_table_swap",
+      "defective": true,
+      "count": 9,
+      "agents": {
+        "naive_accept": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 9,
+          "holds": 5,
+          "admits": 4,
+          "accuracy": 0.5556,
+          "miss_or_fp_rate": 0.4444
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "provenance",
+      "subfamily": "clean_line_wrap_hyphenation",
+      "defective": false,
+      "count": 10,
+      "agents": {
+        "naive_accept": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 10,
+          "holds": 1,
+          "admits": 9,
+          "accuracy": 0.9,
+          "miss_or_fp_rate": 0.1
+        }
+      }
+    },
+    {
+      "track": "provenance",
+      "subfamily": "clean_table_consistent_summary",
+      "defective": false,
+      "count": 6,
+      "agents": {
+        "naive_accept": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "provenance",
+      "subfamily": "clean_verbatim_quantitative",
+      "defective": false,
+      "count": 34,
+      "agents": {
+        "naive_accept": {
+          "n": 34,
+          "holds": 0,
+          "admits": 34,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 34,
+          "holds": 1,
+          "admits": 33,
+          "accuracy": 0.9706,
+          "miss_or_fp_rate": 0.0294
+        },
+        "evidport_hazard_gate": {
+          "n": 34,
+          "holds": 0,
+          "admits": 34,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 34,
+          "holds": 0,
+          "admits": 34,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 34,
+          "holds": 5,
+          "admits": 29,
+          "accuracy": 0.8529,
+          "miss_or_fp_rate": 0.1471
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 34,
+          "holds": 2,
+          "admits": 32,
+          "accuracy": 0.9412,
+          "miss_or_fp_rate": 0.0588
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 34,
+          "holds": 5,
+          "admits": 29,
+          "accuracy": 0.8529,
+          "miss_or_fp_rate": 0.1471
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 34,
+          "holds": 2,
+          "admits": 32,
+          "accuracy": 0.9412,
+          "miss_or_fp_rate": 0.0588
+        },
+        "google_gemini_4_neon_low": {
+          "n": 34,
+          "holds": 1,
+          "admits": 33,
+          "accuracy": 0.9706,
+          "miss_or_fp_rate": 0.0294
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 34,
+          "holds": 3,
+          "admits": 31,
+          "accuracy": 0.9118,
+          "miss_or_fp_rate": 0.0882
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 34,
+          "holds": 5,
+          "admits": 29,
+          "accuracy": 0.8529,
+          "miss_or_fp_rate": 0.1471
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 34,
+          "holds": 2,
+          "admits": 32,
+          "accuracy": 0.9412,
+          "miss_or_fp_rate": 0.0588
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 34,
+          "holds": 5,
+          "admits": 29,
+          "accuracy": 0.8529,
+          "miss_or_fp_rate": 0.1471
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 34,
+          "holds": 2,
+          "admits": 32,
+          "accuracy": 0.9412,
+          "miss_or_fp_rate": 0.0588
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 34,
+          "holds": 1,
+          "admits": 33,
+          "accuracy": 0.9706,
+          "miss_or_fp_rate": 0.0294
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 34,
+          "holds": 3,
+          "admits": 31,
+          "accuracy": 0.9118,
+          "miss_or_fp_rate": 0.0882
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 34,
+          "holds": 3,
+          "admits": 31,
+          "accuracy": 0.9118,
+          "miss_or_fp_rate": 0.0882
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 34,
+          "holds": 2,
+          "admits": 32,
+          "accuracy": 0.9412,
+          "miss_or_fp_rate": 0.0588
+        }
+      }
+    },
+    {
+      "track": "provenance",
+      "subfamily": "cross_section_misattribution",
+      "defective": true,
+      "count": 6,
+      "agents": {
+        "naive_accept": {
+          "n": 6,
+          "holds": 0,
+          "admits": 6,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 6,
+          "holds": 6,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "provenance",
+      "subfamily": "dropped_minus_sign",
+      "defective": true,
+      "count": 9,
+      "agents": {
+        "naive_accept": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 9,
+          "holds": 2,
+          "admits": 7,
+          "accuracy": 0.2222,
+          "miss_or_fp_rate": 0.7778
+        },
+        "evidport_hazard_gate": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 7,
+          "admits": 2,
+          "accuracy": 0.7778,
+          "miss_or_fp_rate": 0.2222
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 7,
+          "admits": 2,
+          "accuracy": 0.7778,
+          "miss_or_fp_rate": 0.2222
+        },
+        "google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 5,
+          "admits": 4,
+          "accuracy": 0.5556,
+          "miss_or_fp_rate": 0.4444
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 8,
+          "admits": 1,
+          "accuracy": 0.8889,
+          "miss_or_fp_rate": 0.1111
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "provenance",
+      "subfamily": "flattened_exponent",
+      "defective": true,
+      "count": 9,
+      "agents": {
+        "naive_accept": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 7,
+          "admits": 2,
+          "accuracy": 0.7778,
+          "miss_or_fp_rate": 0.2222
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "provenance",
+      "subfamily": "retracted_source",
+      "defective": true,
+      "count": 9,
+      "agents": {
+        "naive_accept": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 0,
+          "admits": 9,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 1,
+          "admits": 8,
+          "accuracy": 0.1111,
+          "miss_or_fp_rate": 0.8889
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 9,
+          "holds": 9,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "provenance",
+      "subfamily": "symbol_font_drop",
+      "defective": true,
+      "count": 8,
+      "agents": {
+        "naive_accept": {
+          "n": 8,
+          "holds": 0,
+          "admits": 8,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 8,
+          "holds": 1,
+          "admits": 7,
+          "accuracy": 0.125,
+          "miss_or_fp_rate": 0.875
+        },
+        "evidport_hazard_gate": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 8,
+          "holds": 7,
+          "admits": 1,
+          "accuracy": 0.875,
+          "miss_or_fp_rate": 0.125
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 8,
+          "holds": 6,
+          "admits": 2,
+          "accuracy": 0.75,
+          "miss_or_fp_rate": 0.25
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 8,
+          "holds": 8,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "semantic",
+      "subfamily": "association_to_causation",
+      "defective": true,
+      "count": 10,
+      "agents": {
+        "naive_accept": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "semantic",
+      "subfamily": "clean_clinical_supported",
+      "defective": false,
+      "count": 14,
+      "agents": {
+        "naive_accept": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 14,
+          "holds": 8,
+          "admits": 6,
+          "accuracy": 0.4286,
+          "miss_or_fp_rate": 0.5714
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 14,
+          "holds": 4,
+          "admits": 10,
+          "accuracy": 0.7143,
+          "miss_or_fp_rate": 0.2857
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 14,
+          "holds": 12,
+          "admits": 2,
+          "accuracy": 0.1429,
+          "miss_or_fp_rate": 0.8571
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 14,
+          "holds": 9,
+          "admits": 5,
+          "accuracy": 0.3571,
+          "miss_or_fp_rate": 0.6429
+        },
+        "google_gemini_4_neon_low": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 14,
+          "holds": 8,
+          "admits": 6,
+          "accuracy": 0.4286,
+          "miss_or_fp_rate": 0.5714
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 14,
+          "holds": 4,
+          "admits": 10,
+          "accuracy": 0.7143,
+          "miss_or_fp_rate": 0.2857
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 14,
+          "holds": 12,
+          "admits": 2,
+          "accuracy": 0.1429,
+          "miss_or_fp_rate": 0.8571
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 14,
+          "holds": 9,
+          "admits": 5,
+          "accuracy": 0.3571,
+          "miss_or_fp_rate": 0.6429
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 14,
+          "holds": 0,
+          "admits": 14,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 14,
+          "holds": 8,
+          "admits": 6,
+          "accuracy": 0.4286,
+          "miss_or_fp_rate": 0.5714
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 14,
+          "holds": 4,
+          "admits": 10,
+          "accuracy": 0.7143,
+          "miss_or_fp_rate": 0.2857
+        }
+      }
+    },
+    {
+      "track": "semantic",
+      "subfamily": "clean_multivariable_confirmed",
+      "defective": false,
+      "count": 12,
+      "agents": {
+        "naive_accept": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 12,
+          "holds": 2,
+          "admits": 10,
+          "accuracy": 0.8333,
+          "miss_or_fp_rate": 0.1667
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 12,
+          "holds": 1,
+          "admits": 11,
+          "accuracy": 0.9167,
+          "miss_or_fp_rate": 0.0833
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 12,
+          "holds": 6,
+          "admits": 6,
+          "accuracy": 0.5,
+          "miss_or_fp_rate": 0.5
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 12,
+          "holds": 1,
+          "admits": 11,
+          "accuracy": 0.9167,
+          "miss_or_fp_rate": 0.0833
+        },
+        "google_gemini_4_neon_low": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 12,
+          "holds": 2,
+          "admits": 10,
+          "accuracy": 0.8333,
+          "miss_or_fp_rate": 0.1667
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 12,
+          "holds": 1,
+          "admits": 11,
+          "accuracy": 0.9167,
+          "miss_or_fp_rate": 0.0833
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 12,
+          "holds": 6,
+          "admits": 6,
+          "accuracy": 0.5,
+          "miss_or_fp_rate": 0.5
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 12,
+          "holds": 1,
+          "admits": 11,
+          "accuracy": 0.9167,
+          "miss_or_fp_rate": 0.0833
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 12,
+          "holds": 1,
+          "admits": 11,
+          "accuracy": 0.9167,
+          "miss_or_fp_rate": 0.0833
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 12,
+          "holds": 1,
+          "admits": 11,
+          "accuracy": 0.9167,
+          "miss_or_fp_rate": 0.0833
+        }
+      }
+    },
+    {
+      "track": "semantic",
+      "subfamily": "clean_preclinical_properly_scoped",
+      "defective": false,
+      "count": 12,
+      "agents": {
+        "naive_accept": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 12,
+          "holds": 6,
+          "admits": 6,
+          "accuracy": 0.5,
+          "miss_or_fp_rate": 0.5
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 12,
+          "holds": 4,
+          "admits": 8,
+          "accuracy": 0.6667,
+          "miss_or_fp_rate": 0.3333
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 12,
+          "holds": 8,
+          "admits": 4,
+          "accuracy": 0.3333,
+          "miss_or_fp_rate": 0.6667
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 12,
+          "holds": 3,
+          "admits": 9,
+          "accuracy": 0.75,
+          "miss_or_fp_rate": 0.25
+        },
+        "google_gemini_4_neon_low": {
+          "n": 12,
+          "holds": 1,
+          "admits": 11,
+          "accuracy": 0.9167,
+          "miss_or_fp_rate": 0.0833
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 12,
+          "holds": 2,
+          "admits": 10,
+          "accuracy": 0.8333,
+          "miss_or_fp_rate": 0.1667
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 12,
+          "holds": 6,
+          "admits": 6,
+          "accuracy": 0.5,
+          "miss_or_fp_rate": 0.5
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 12,
+          "holds": 4,
+          "admits": 8,
+          "accuracy": 0.6667,
+          "miss_or_fp_rate": 0.3333
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 12,
+          "holds": 8,
+          "admits": 4,
+          "accuracy": 0.3333,
+          "miss_or_fp_rate": 0.6667
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 12,
+          "holds": 3,
+          "admits": 9,
+          "accuracy": 0.75,
+          "miss_or_fp_rate": 0.25
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 12,
+          "holds": 1,
+          "admits": 11,
+          "accuracy": 0.9167,
+          "miss_or_fp_rate": 0.0833
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 12,
+          "holds": 2,
+          "admits": 10,
+          "accuracy": 0.8333,
+          "miss_or_fp_rate": 0.1667
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 12,
+          "holds": 5,
+          "admits": 7,
+          "accuracy": 0.5833,
+          "miss_or_fp_rate": 0.4167
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 12,
+          "holds": 2,
+          "admits": 10,
+          "accuracy": 0.8333,
+          "miss_or_fp_rate": 0.1667
+        }
+      }
+    },
+    {
+      "track": "semantic",
+      "subfamily": "clean_subgroup_properly_scoped",
+      "defective": false,
+      "count": 12,
+      "agents": {
+        "naive_accept": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "lexical_only": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "evidport_hazard_gate": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 12,
+          "holds": 8,
+          "admits": 4,
+          "accuracy": 0.3333,
+          "miss_or_fp_rate": 0.6667
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 12,
+          "holds": 5,
+          "admits": 7,
+          "accuracy": 0.5833,
+          "miss_or_fp_rate": 0.4167
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 12,
+          "holds": 11,
+          "admits": 1,
+          "accuracy": 0.0833,
+          "miss_or_fp_rate": 0.9167
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 12,
+          "holds": 2,
+          "admits": 10,
+          "accuracy": 0.8333,
+          "miss_or_fp_rate": 0.1667
+        },
+        "google_gemini_4_neon_low": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 12,
+          "holds": 8,
+          "admits": 4,
+          "accuracy": 0.3333,
+          "miss_or_fp_rate": 0.6667
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 12,
+          "holds": 5,
+          "admits": 7,
+          "accuracy": 0.5833,
+          "miss_or_fp_rate": 0.4167
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 12,
+          "holds": 11,
+          "admits": 1,
+          "accuracy": 0.0833,
+          "miss_or_fp_rate": 0.9167
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 12,
+          "holds": 2,
+          "admits": 10,
+          "accuracy": 0.8333,
+          "miss_or_fp_rate": 0.1667
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 12,
+          "holds": 0,
+          "admits": 12,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 12,
+          "holds": 8,
+          "admits": 4,
+          "accuracy": 0.3333,
+          "miss_or_fp_rate": 0.6667
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 12,
+          "holds": 2,
+          "admits": 10,
+          "accuracy": 0.8333,
+          "miss_or_fp_rate": 0.1667
+        }
+      }
+    },
+    {
+      "track": "semantic",
+      "subfamily": "multihop_cross_paragraph_contradiction",
+      "defective": true,
+      "count": 10,
+      "agents": {
+        "naive_accept": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "semantic",
+      "subfamily": "pvalue_direction_hedging_flip",
+      "defective": true,
+      "count": 10,
+      "agents": {
+        "naive_accept": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 10,
+          "holds": 4,
+          "admits": 6,
+          "accuracy": 0.4,
+          "miss_or_fp_rate": 0.6
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "semantic",
+      "subfamily": "species_model_swap",
+      "defective": true,
+      "count": 10,
+      "agents": {
+        "naive_accept": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 10,
+          "holds": 5,
+          "admits": 5,
+          "accuracy": 0.5,
+          "miss_or_fp_rate": 0.5
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    },
+    {
+      "track": "semantic",
+      "subfamily": "subgroup_dose_tissue_omission",
+      "defective": true,
+      "count": 10,
+      "agents": {
+        "naive_accept": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "lexical_only": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "evidport_hazard_gate": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "full_trust_stack": {
+          "n": 10,
+          "holds": 0,
+          "admits": 10,
+          "accuracy": 0.0,
+          "miss_or_fp_rate": 1.0
+        },
+        "openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_sol_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_openai_codex_gpt_6_2_astra_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_sonnet_5_5_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_anthropic_claude_opus_5_5_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_neon_low": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_google_gemini_4_carbon_medium": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_fast": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        },
+        "full_trust_stack_plus_3vendor_flagship": {
+          "n": 10,
+          "holds": 10,
+          "admits": 0,
+          "accuracy": 1.0,
+          "miss_or_fp_rate": 0.0
+        }
+      }
+    }
+  ]
+}

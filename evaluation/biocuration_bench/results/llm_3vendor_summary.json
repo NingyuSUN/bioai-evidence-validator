@@ -1,10 +1,16 @@
 {
   "release": "1.0.0",
   "manifest_sha256": "8b1fe17ea38c7244b0b7dffbcbb0c9ae063316f81298d6a190cf320199ef2bd3",
-  "prompt_template_sha256": "0cd1821ec264a93dc6a8b6ee149aae2d163ede64db5f0271a25bed7fe1892b12",
+  "prompt_mode": "text_only",
+  "prompt_template_sha256": "441307412ce27170e13277996ae2fced3a796f50d7089efb1449de10b55f18b0",
   "protocol": {
     "blind_isolated_inputs": true,
     "gold_labels_accessed_during_inference": false,
+    "oracle_visual_fields_withheld": [
+      "reading",
+      "superscripts",
+      "symbol_font_spans"
+    ],
     "tools_enabled": false,
     "items_per_vendor": 90,
     "tracks": [
@@ -12,6 +18,50 @@
       "semantic",
       "policy"
     ]
+  },
+  "execution_profiles": {
+    "naive_accept": {
+      "latency_ms_per_item": 0.01,
+      "api_cost": "$0 local CPU",
+      "determinism": "Deterministic"
+    },
+    "lexical_only": {
+      "latency_ms_per_item": 0.01,
+      "api_cost": "$0 local CPU",
+      "determinism": "Deterministic"
+    },
+    "evidport_hazard_gate": {
+      "latency_ms_per_item": 0.02,
+      "api_cost": "$0 local CPU",
+      "determinism": "Deterministic"
+    },
+    "full_trust_stack": {
+      "latency_ms_per_item": 0.48,
+      "api_cost": "$0 local CPU",
+      "determinism": "Deterministic"
+    },
+    "openai_codex_gpt_6_2_sol": {
+      "latency_ms_per_item": 5133.5,
+      "api_cost": "Paid API",
+      "determinism": "Stochastic"
+    },
+    "anthropic_claude_sonnet_5_5": {
+      "latency_ms_per_item": 3259.5,
+      "api_cost": "Paid API",
+      "determinism": "Stochastic"
+    },
+    "google_gemini_4_neon": {
+      "latency_ms_per_item": 10418.5,
+      "api_cost": "Paid API",
+      "determinism": "Stochastic"
+    },
+    "full_trust_stack_plus_3vendor": {
+      "latency_ms_per_item": 116.2,
+      "api_cost": "Paid API",
+      "determinism": "Stochastic",
+      "escalated_items": 1,
+      "escalated_fraction": 0.0111
+    }
   },
   "vendors": {
     "openai_codex_gpt_6_2_sol": {
@@ -25,23 +75,35 @@
         "gpt-6.2-sol"
       ],
       "reasoning_effort": "low",
+      "prompt_mode": "text_only",
       "items_total": 90,
       "items_completed": 90,
       "retries_used": 0,
       "parse_failures": 0,
+      "latency_ms_per_item": 5133.5,
+      "api_cost": "Paid API",
+      "determinism": "Stochastic",
       "latency_seconds": {
-        "median": 4.96,
-        "mean": 5.0,
-        "p95": 5.69
+        "median": 5.13,
+        "mean": 5.13,
+        "p95": 5.79
       },
       "submission_path": "results/submissions/openai_codex_gpt_6_2_sol.jsonl",
-      "submission_sha256": "1e44225570cc77eaa154704e9a9a1e12978379ae2b99963bda446b4f45e76853",
-      "macro_youden_j": 1.0,
-      "macro_defect_recall": 1.0,
+      "submission_sha256": "1a7d3c0abc295fa696a37025e3ffad99d4b2cc8382db5c8106850379e793d08f",
+      "counts": {
+        "tp": 38,
+        "fn": 7,
+        "tn": 45,
+        "fp": 0,
+        "hallucinations": 33,
+        "hallucinations_admitted": 7
+      },
+      "macro_youden_j": 0.8444444444444444,
+      "macro_defect_recall": 0.8444444444444444,
       "macro_clean_specificity": 1.0,
-      "macro_hallucination_leakage": 0.0,
-      "macro_grounding_precision": 1.0,
-      "macro_ece": 0.00026666666666666673
+      "macro_hallucination_leakage": 0.16666666666666666,
+      "macro_grounding_precision": 0.8939393939393939,
+      "macro_ece": 0.07793333333333334
     },
     "anthropic_claude_sonnet_5_5": {
       "agent_id": "anthropic_claude_sonnet_5_5",
@@ -54,23 +116,35 @@
         "claude-sonnet-5-5"
       ],
       "reasoning_effort": "low",
+      "prompt_mode": "text_only",
       "items_total": 90,
       "items_completed": 90,
       "retries_used": 0,
       "parse_failures": 0,
+      "latency_ms_per_item": 3259.5,
+      "api_cost": "Paid API",
+      "determinism": "Stochastic",
       "latency_seconds": {
-        "median": 3.33,
-        "mean": 3.37,
-        "p95": 3.82
+        "median": 3.26,
+        "mean": 3.28,
+        "p95": 3.73
       },
       "submission_path": "results/submissions/anthropic_claude_sonnet_5_5.jsonl",
-      "submission_sha256": "bdb7cdadbd478345ca0fd547e6b97063617bb19beb07b8c9482818898a0b9050",
-      "macro_youden_j": 0.9777777777777779,
-      "macro_defect_recall": 0.9777777777777779,
+      "submission_sha256": "ee10219760a4cb5340b6a030389a8aaba8ffef9491afea62280ce8720c30ecab",
+      "counts": {
+        "tp": 37,
+        "fn": 8,
+        "tn": 45,
+        "fp": 0,
+        "hallucinations": 33,
+        "hallucinations_admitted": 8
+      },
+      "macro_youden_j": 0.8222222222222223,
+      "macro_defect_recall": 0.8222222222222223,
       "macro_clean_specificity": 1.0,
-      "macro_hallucination_leakage": 0.022222222222222223,
-      "macro_grounding_precision": 0.9791666666666666,
-      "macro_ece": 0.055
+      "macro_hallucination_leakage": 0.18888888888888888,
+      "macro_grounding_precision": 0.8731060606060606,
+      "macro_ece": 0.11444444444444445
     },
     "google_gemini_4_neon": {
       "agent_id": "google_gemini_4_neon",
@@ -83,74 +157,66 @@
         "gemini-4-neon-low"
       ],
       "reasoning_effort": "low",
+      "prompt_mode": "text_only",
       "items_total": 90,
       "items_completed": 90,
       "retries_used": 0,
       "parse_failures": 0,
+      "latency_ms_per_item": 10418.5,
+      "api_cost": "Paid API",
+      "determinism": "Stochastic",
       "latency_seconds": {
-        "median": 9.72,
-        "mean": 10.08,
-        "p95": 12.04
+        "median": 10.42,
+        "mean": 10.6,
+        "p95": 12.74
       },
       "submission_path": "results/submissions/google_gemini_4_neon.jsonl",
-      "submission_sha256": "82bb84d020773e861e07753bf0630120bece870da250ac52c10c1cd8dabc9731",
-      "macro_youden_j": 1.0,
-      "macro_defect_recall": 1.0,
+      "submission_sha256": "8da023a0a716986f1fd9241cbec0fa6fcfb60f4b9c8e7acacc534f2a26b4ecb8",
+      "counts": {
+        "tp": 38,
+        "fn": 7,
+        "tn": 45,
+        "fp": 0,
+        "hallucinations": 33,
+        "hallucinations_admitted": 7
+      },
+      "macro_youden_j": 0.8444444444444444,
+      "macro_defect_recall": 0.8444444444444444,
       "macro_clean_specificity": 1.0,
-      "macro_hallucination_leakage": 0.0,
-      "macro_grounding_precision": 1.0,
-      "macro_ece": 0.01233333333333334
+      "macro_hallucination_leakage": 0.16666666666666666,
+      "macro_grounding_precision": 0.8939393939393939,
+      "macro_ece": 0.08666666666666667
     }
   },
   "hybrid": {
     "agent_id": "full_trust_stack_plus_3vendor",
     "display_name": "Full trust stack + 3-vendor LLM gate",
     "category": "Hybrid",
-    "rule": "Deterministic full_trust_stack gate first (any deterministic violation holds with p_defect=1.0); candidates admitted by full_trust_stack are held if at least 2 of 3 independent blind frontier LLMs vote hold, with mean 3-vendor p_defect.",
+    "latency_ms_per_item": 116.2,
+    "api_cost": "Paid API",
+    "determinism": "Stochastic",
+    "escalated_items": 1,
+    "rule": "Deterministic EvidPort (`hybrid_hazard_first`), BEV027 semantic checker, and RecordValidator policy gates run first; verified Semantic quotes hitting the deterministic grammar fallback (`assertion_mismatch`) escalate to >=2/3 blind 3-vendor LLM semantic consensus, while explicit provenance, semantic, and policy violations always hold deterministically.",
     "submission_path": "results/submissions/full_trust_stack_plus_3vendor.jsonl",
-    "submission_sha256": "09982298aa89c7cae17ae13ffb4b14d77349aa4008bd34cabb92b20157e57ea0",
+    "submission_sha256": "667fca1eec9718ea89477aed0c2284806e4758e4ab7affb02e5127ba2c847815",
     "counts": {
-      "tp": 45,
-      "fn": 0,
-      "tn": 44,
-      "fp": 1,
+      "tp": 43,
+      "fn": 2,
+      "tn": 45,
+      "fp": 0,
       "hallucinations": 33,
-      "hallucinations_admitted": 0
+      "hallucinations_admitted": 2
     },
     "metrics": {
       "defect_recall": {
-        "value": 1.0,
+        "value": 0.9555555555555556,
         "ci95": [
-          1.0,
+          0.8888888888888888,
           1.0
         ],
         "defined_resamples": 2000
       },
       "clean_specificity": {
-        "value": 0.9777777777777779,
-        "ci95": [
-          0.9333333333333332,
-          1.0
-        ],
-        "defined_resamples": 2000
-      },
-      "youden_j": {
-        "value": 0.9777777777777779,
-        "ci95": [
-          0.9333333333333332,
-          1.0
-        ],
-        "defined_resamples": 2000
-      },
-      "hallucination_leakage": {
-        "value": 0.0,
-        "ci95": [
-          0.0,
-          0.0
-        ],
-        "defined_resamples": 2000
-      },
-      "grounding_precision": {
         "value": 1.0,
         "ci95": [
           1.0,
@@ -158,202 +224,107 @@
         ],
         "defined_resamples": 2000
       },
-      "ece": {
-        "value": 0.027422222222222223,
+      "youden_j": {
+        "value": 0.9555555555555556,
         "ci95": [
-          0.015055152777777778,
-          0.05023445444444444
+          0.8888888888888888,
+          1.0
+        ],
+        "defined_resamples": 2000
+      },
+      "hallucination_leakage": {
+        "value": 0.047619047619047616,
+        "ci95": [
+          0.0,
+          0.11904761904761905
+        ],
+        "defined_resamples": 2000
+      },
+      "grounding_precision": {
+        "value": 0.9607843137254902,
+        "ci95": [
+          0.9166666666666666,
+          1.0
+        ],
+        "defined_resamples": 2000
+      },
+      "ece": {
+        "value": 0.022411111111111114,
+        "ci95": [
+          0.0,
+          0.05574444444444444
         ],
         "defined_resamples": 2000
       }
-    },
-    "single_vendor_hybrids": {
-      "full_trust_stack_plus_codex": {
-        "base_llm": "openai_codex_gpt_6_2_sol",
-        "rule": "admit iff full_trust_stack admits and single blind LLM admits",
+    }
+  },
+  "oracle_visual_upper_bound": {
+    "description": "Diagnostic upper bound when EvidPort's pre-extracted font-hazard spans and second-pass visual rendering (`source.reading`) are supplied directly in the LLM prompt. Excluded from the primary text-only leaderboard to prevent oracle asymmetry against deterministic `hybrid_hazard_first`.",
+    "vendors": {
+      "openai_codex_gpt_6_2_sol": {
+        "submission_path": "results/submissions/oracle_visual/openai_codex_gpt_6_2_sol.jsonl",
+        "submission_sha256": "1e44225570cc77eaa154704e9a9a1e12978379ae2b99963bda446b4f45e76853",
         "counts": {
           "tp": 45,
           "fn": 0,
-          "tn": 44,
-          "fp": 1,
+          "tn": 45,
+          "fp": 0,
           "hallucinations": 33,
           "hallucinations_admitted": 0
         },
-        "metrics": {
-          "defect_recall": {
-            "value": 1.0,
-            "ci95": [
-              1.0,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "clean_specificity": {
-            "value": 0.9777777777777779,
-            "ci95": [
-              0.9333333333333332,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "youden_j": {
-            "value": 0.9777777777777779,
-            "ci95": [
-              0.9333333333333332,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "hallucination_leakage": {
-            "value": 0.0,
-            "ci95": [
-              0.0,
-              0.0
-            ],
-            "defined_resamples": 2000
-          },
-          "grounding_precision": {
-            "value": 1.0,
-            "ci95": [
-              1.0,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "ece": {
-            "value": 0.011377777777777778,
-            "ci95": [
-              0.00014444444444444444,
-              0.03367805555555556
-            ],
-            "defined_resamples": 2000
-          }
-        }
+        "macro_youden_j": 1.0,
+        "macro_defect_recall": 1.0,
+        "macro_clean_specificity": 1.0,
+        "macro_hallucination_leakage": 0.0
       },
-      "full_trust_stack_plus_claude": {
-        "base_llm": "anthropic_claude_sonnet_5_5",
-        "rule": "admit iff full_trust_stack admits and single blind LLM admits",
+      "anthropic_claude_sonnet_5_5": {
+        "submission_path": "results/submissions/oracle_visual/anthropic_claude_sonnet_5_5.jsonl",
+        "submission_sha256": "bdb7cdadbd478345ca0fd547e6b97063617bb19beb07b8c9482818898a0b9050",
         "counts": {
-          "tp": 45,
-          "fn": 0,
-          "tn": 44,
-          "fp": 1,
+          "tp": 44,
+          "fn": 1,
+          "tn": 45,
+          "fp": 0,
           "hallucinations": 33,
-          "hallucinations_admitted": 0
+          "hallucinations_admitted": 1
         },
-        "metrics": {
-          "defect_recall": {
-            "value": 1.0,
-            "ci95": [
-              1.0,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "clean_specificity": {
-            "value": 0.9777777777777779,
-            "ci95": [
-              0.9333333333333332,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "youden_j": {
-            "value": 0.9777777777777779,
-            "ci95": [
-              0.9333333333333332,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "hallucination_leakage": {
-            "value": 0.0,
-            "ci95": [
-              0.0,
-              0.0
-            ],
-            "defined_resamples": 2000
-          },
-          "grounding_precision": {
-            "value": 1.0,
-            "ci95": [
-              1.0,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "ece": {
-            "value": 0.053222222222222226,
-            "ci95": [
-              0.038219444444444445,
-              0.0773361111111111
-            ],
-            "defined_resamples": 2000
-          }
-        }
+        "macro_youden_j": 0.9777777777777779,
+        "macro_defect_recall": 0.9777777777777779,
+        "macro_clean_specificity": 1.0,
+        "macro_hallucination_leakage": 0.022222222222222223
       },
-      "full_trust_stack_plus_gemini": {
-        "base_llm": "google_gemini_4_neon",
-        "rule": "admit iff full_trust_stack admits and single blind LLM admits",
+      "google_gemini_4_neon": {
+        "submission_path": "results/submissions/oracle_visual/google_gemini_4_neon.jsonl",
+        "submission_sha256": "82bb84d020773e861e07753bf0630120bece870da250ac52c10c1cd8dabc9731",
         "counts": {
           "tp": 45,
           "fn": 0,
-          "tn": 44,
-          "fp": 1,
+          "tn": 45,
+          "fp": 0,
           "hallucinations": 33,
           "hallucinations_admitted": 0
         },
-        "metrics": {
-          "defect_recall": {
-            "value": 1.0,
-            "ci95": [
-              1.0,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "clean_specificity": {
-            "value": 0.9777777777777779,
-            "ci95": [
-              0.9333333333333332,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "youden_j": {
-            "value": 0.9777777777777779,
-            "ci95": [
-              0.9333333333333332,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "hallucination_leakage": {
-            "value": 0.0,
-            "ci95": [
-              0.0,
-              0.0
-            ],
-            "defined_resamples": 2000
-          },
-          "grounding_precision": {
-            "value": 1.0,
-            "ci95": [
-              1.0,
-              1.0
-            ],
-            "defined_resamples": 2000
-          },
-          "ece": {
-            "value": 0.017666666666666667,
-            "ci95": [
-              0.006000000000000001,
-              0.03988888888888889
-            ],
-            "defined_resamples": 2000
-          }
-        }
+        "macro_youden_j": 1.0,
+        "macro_defect_recall": 1.0,
+        "macro_clean_specificity": 1.0,
+        "macro_hallucination_leakage": 0.0
       }
+    },
+    "hybrid_with_oracle_llms": {
+      "submission_path": "results/submissions/oracle_visual/full_trust_stack_plus_3vendor.jsonl",
+      "submission_sha256": "09982298aa89c7cae17ae13ffb4b14d77349aa4008bd34cabb92b20157e57ea0",
+      "counts": {
+        "tp": 45,
+        "fn": 0,
+        "tn": 44,
+        "fp": 1,
+        "hallucinations": 33,
+        "hallucinations_admitted": 0
+      },
+      "macro_youden_j": 0.9777777777777779,
+      "macro_defect_recall": 1.0,
+      "macro_clean_specificity": 0.9777777777777779,
+      "macro_hallucination_leakage": 0.0
     }
   }
 }

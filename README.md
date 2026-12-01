@@ -11,9 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="https://ningyusun.github.io/bioai-evidence-validator/leaderboard/"><b>Live Leaderboard</b></a> ·
+  <a href="https://ningyusun.github.io/bioai-evidence-validator/leaderboard/"><b>Leaderboard v1</b></a> ·
+  <a href="https://ningyusun.github.io/bioai-evidence-validator/leaderboard_v2/"><b>Leaderboard v2 (300 Real Papers)</b></a> ·
   <a href="https://ningyusun.github.io/bioai-evidence-validator/"><b>Documentation</b></a> ·
-  <a href="examples/acmg_triage/README.md"><b>ACMG Triage Showcase</b></a> ·
+  <a href="examples/acmg_triage/README.md"><b>ACMG Triage</b></a> ·
   <a href="https://ningyusun.github.io/evidport/"><b>EvidPort Workbench</b></a>
 </p>
 
@@ -86,14 +87,15 @@ The CLI returns 0 for admission, 1 for rejection, 2 for review and 3 for an inpu
 ## Proven Impact & Integrated Showcases
 
 <p align="center">
-  <img src="docs/assets/readme/showcases-impact.svg" width="100%" alt="On 90 sealed BioCuration-Bench items, pairing the deterministic trust stack (J = 0.933) with a 3-vendor blind LLM gate achieves J = 0.978, 100.0% defect recall and 0.0% hallucination leakage. On 28 ACMG/AMP cases, grounded triage reaches 28/28 (100.0%) with 0/6 false P/LP calls versus 21/28 to 27/28 for naked frontier LLMs. Seven ClinGen validity tiers separate research and catalog uses.">
+  <img src="docs/assets/readme/showcases-impact.svg" width="100%" alt="On 90 sealed BioCuration-Bench items, naked text-only blind frontier LLMs score J = 0.822 to 0.844 with 16.7% to 18.9% hallucination leakage; the $0 local-CPU deterministic trust stack reaches J = 0.933 and 4.8% leakage in 0.48 ms, and the selective 3-vendor hybrid reaches J = 0.956 with 100% specificity. On 28 ACMG/AMP cases, grounded triage reaches 28/28 (100.0%) with 0/6 false P/LP calls versus 21/28 to 27/28 for naked frontier LLMs. Seven ClinGen validity tiers separate research and catalog uses.">
 </p>
 
-The first two showcases evaluate deterministic rules alongside blinded zero-tool frontier LLMs from OpenAI (`gpt-6.2-sol`), Anthropic (`claude-sonnet-5-5`) and Google (`gemini-4-neon-low`); the ClinVar and VBO benchmarks test pinned public releases.
+The first two showcases compare deterministic `$0` local-CPU gates against realistic text-only blind frontier LLMs from OpenAI (`gpt-6.2-sol`), Anthropic (`claude-sonnet-5-5`) and Google (`gemini-4-neon-low`); the ClinVar and VBO benchmarks test pinned public releases.
 
 | Showcase | What to inspect |
 | --- | --- |
-| [BioCuration-Bench Leaderboard](https://ningyusun.github.io/bioai-evidence-validator/leaderboard/) | Compare 8 baselines on 90 sealed items: `full_trust_stack` (`J = 0.933`, `4.8%` leakage), 3 blind LLMs (`gpt-6.2-sol` & `gemini-4-neon` `J = 1.000`; `claude-sonnet-5-5` `J = 0.978` with `1/33` scope leak caught by `BEV027`), and `full_trust_stack_plus_3vendor` hybrid (**100.0% recall**, **0.0% leakage**, `J = 0.978`). [Reproduce](evaluation/biocuration_bench/README.md#reproduce-locally) |
+| [BioCuration-Bench v2 (Real Papers)](https://ningyusun.github.io/bioai-evidence-validator/leaderboard_v2/) | 300 sealed real-paper items (105 PMC XMLs, 1,800 blind long-context calls across 6 LLM arms): naked LLMs spread `J = 0.500–0.907` (1.9% recall on retracted citations); `full_trust_stack + gemini_4_neon_low` reaches **`J = 0.987` (100% recall, 0.0% leakage, `$1.29/1k`)** while short-circuiting 36.3% of LLM calls. [Details](evaluation/biocuration_bench_v2/README.md) |
+| [BioCuration-Bench v1 Leaderboard](https://ningyusun.github.io/bioai-evidence-validator/leaderboard/) | Compare 8 baselines on 90 sealed items: naked text-only blind LLMs (`J = 0.822–0.844`, `16.7%–18.9%` leakage at `3.3–10.4 s/item`) vs `$0` local-CPU `full_trust_stack` (`J = 0.933`, `4.8%` leakage in `0.48 ms/item`) and `full_trust_stack_plus_3vendor` hybrid (`J = 0.956`, `100.0%` specificity, `116 ms/item`). [Reproduce](evaluation/biocuration_bench/README.md#reproduce-locally) |
 | [ACMG/AMP Triage](examples/acmg_triage/README.md) | Compare unguarded replay (`22/28`, `6/6` false P/LP) and naked 3-vendor LLMs (`21/28`–`27/28`, boundary drift without deterministic scoring) against `EvidPort + BEV027` grounded triage (**28/28, 100.0%**, **0/6** false P/LP, `Brier = 0.0013`). |
 | [ClinGen Gene–Disease Profile](community/profiles/gene-disease-validity/README.md) | Compare the research-summary and human-reviewed catalog decisions for the same assigned classification. |
 | [ClinVar germline](examples/clinvar_germline/README.md) | Follow 5,026 variants across pinned ClinVar snapshots and examine how dissenting submissions predict later reclassification. |

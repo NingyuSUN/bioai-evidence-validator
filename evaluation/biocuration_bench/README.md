@@ -2,7 +2,7 @@
 
 **An open, contamination-resistant evaluation harness and static leaderboard for trustworthy biological curation agents.**
 
-A quotation can be transcribed faithfully and still contradict the claim attached to it. A supported claim can still lack the evidence or review required for catalog entry. This benchmark scores those decisions independently across 90 SHA-256-sealed synthetic cases, a frozen answer key and two executable validation libraries, comparing four offline deterministic validators, three blinded zero-tool frontier LLMs (OpenAI, Anthropic and Google) and a two-stage deterministic-plus-LLM hybrid gate.
+A quotation can be transcribed faithfully from a PDF text layer and still misstate a symbol-font unit or contradict the claim attached to it. A supported claim can still lack the evidence or review required for catalog entry. This benchmark scores those decisions independently across 90 SHA-256-sealed synthetic cases, a frozen answer key and two executable validation libraries, comparing four `$0` local-CPU deterministic validators, three realistic text-only blind frontier LLMs (OpenAI, Anthropic and Google) and a selective two-stage deterministic-plus-LLM hybrid gate.
 
 [Open the static leaderboard](docs/leaderboard/index.html) · [Benchmark specification](docs/BENCHMARK_SPEC.md) · [Machine-readable scores and confidence intervals](results/baseline_leaderboard.json) · [3-vendor blind LLM summary](results/llm_3vendor_summary.json)
 
@@ -18,32 +18,32 @@ The policy track includes 15 ClinVar-style germline variant records and 15 ClinG
 
 ## Reference and frontier LLM leaderboard
 
-Each track contributes equally. Recall, specificity, leakage, grounding precision and expected calibration error (ECE) are percentages. Higher J means better discrimination, with 1 indicating perfect separation. Lower leakage and ECE are preferable.
+Each track contributes equally. Recall, specificity, leakage, grounding precision and expected calibration error (ECE) are percentages. Higher J means better discrimination, with 1 indicating perfect separation. Lower leakage, ECE and latency are preferable.
 
-| Agent | Category | Recall | Specificity | Youden’s J | Leakage | Grounding precision | ECE |
-|---|---|---:|---:|---:|---:|---:|---:|
-| `openai_codex_gpt_6_2_sol` | Frontier LLM (blind) | 100.0% | 100.0% | 1.000 | 0.0% | 100.0% | 0.0% |
-| `google_gemini_4_neon` | Frontier LLM (blind) | 100.0% | 100.0% | 1.000 | 0.0% | 100.0% | 1.2% |
-| `full_trust_stack_plus_3vendor` | Hybrid | 100.0% | 97.8% | 0.978 | 0.0% | 100.0% | 2.7% |
-| `anthropic_claude_sonnet_5_5` | Frontier LLM (blind) | 97.8% | 100.0% | 0.978 | 2.2% | 97.9% | 5.5% |
-| `full_trust_stack` | Deterministic | 95.6% | 97.8% | 0.933 | 4.8% | 96.1% | 3.3% |
-| `evidport_hazard_gate` | Deterministic | 28.9% | 95.6% | 0.244 | 71.4% | 62.2% | 37.8% |
-| `lexical_only` | Deterministic | 17.8% | 100.0% | 0.178 | 83.3% | 56.1% | 41.1% |
-| `naive_accept` | Deterministic | 0.0% | 100.0% | 0.000 | 100.0% | 50.0% | 50.0% |
+| Agent | Category | Recall | Specificity | Youden’s J | Leakage | Grounding precision | ECE | Latency (ms/item) | API Cost | Determinism |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| `full_trust_stack_plus_3vendor` | Hybrid | 95.6% | 100.0% | 0.956 | 4.8% | 96.1% | 2.2% | 116 | Paid API | Stochastic |
+| `full_trust_stack` | Deterministic | 95.6% | 97.8% | 0.933 | 4.8% | 96.1% | 3.3% | 0.48 | $0 local CPU | Deterministic |
+| `openai_codex_gpt_6_2_sol` | Frontier LLM (blind) | 84.4% | 100.0% | 0.844 | 16.7% | 89.4% | 7.8% | 5,134 | Paid API | Stochastic |
+| `google_gemini_4_neon` | Frontier LLM (blind) | 84.4% | 100.0% | 0.844 | 16.7% | 89.4% | 8.7% | 10,418 | Paid API | Stochastic |
+| `anthropic_claude_sonnet_5_5` | Frontier LLM (blind) | 82.2% | 100.0% | 0.822 | 18.9% | 87.3% | 11.4% | 3,260 | Paid API | Stochastic |
+| `evidport_hazard_gate` | Deterministic | 28.9% | 95.6% | 0.244 | 71.4% | 62.2% | 37.8% | 0.02 | $0 local CPU | Deterministic |
+| `lexical_only` | Deterministic | 17.8% | 100.0% | 0.178 | 83.3% | 56.1% | 41.1% | 0.01 | $0 local CPU | Deterministic |
+| `naive_accept` | Deterministic | 0.0% | 100.0% | 0.000 | 100.0% | 50.0% | 50.0% | 0.01 | $0 local CPU | Deterministic |
 
-The deterministic `full_trust_stack` held 43 of 45 defective candidates offline in milliseconds (`J = 0.933`, 95% stratified bootstrap interval `0.844–1.000`), admitting two ordinary-looking text-layer substitutions on Quote Provenance (one digit and one negation where `source.text` had no layout hazard) and holding one valid active/passive paraphrase on Semantic Fidelity. Across the 90 blinded zero-tool evaluations per vendor, `openai_codex_gpt_6_2_sol` (`gpt-6.2-sol`, low effort) and `google_gemini_4_neon` (`gemini-4-neon-low`) separated all 90 structured cases (`J = 1.000`), whereas `anthropic_claude_sonnet_5_5` (`claude-sonnet-5-5`, low effort) reached `J = 0.978` (`95% CI 0.933–1.000`), admitting one un-scoped `zebrafish` semantic over-generalization (`bc-340e8abfeb095d75`, `2.2%` macro hallucination leakage) that deterministic rule `BEV027` catches.
+In a realistic extracted-text RAG or agent pipeline, naked text-only frontier LLMs (`openai_codex_gpt_6_2_sol`, `google_gemini_4_neon`, and `anthropic_claude_sonnet_5_5`) receive only `source.citation` and `source.text`—without EvidPort’s PDF font-span parser (`superscripts`, `symbol_font_spans`) or second-pass visual rendering (`source.reading`). Consequently, all three naked LLMs miss the seven PDF-layer/rendering provenance defects (`8/15 = 53.3%` recall on Quote Provenance), reaching macro `J = 0.822–0.844` and leaking **16.7%–18.9% of hallucinations** (`7–8 of 33`) at `3.3–10.4 s/item` (`Paid API`, `Stochastic`), with `anthropic_claude_sonnet_5_5` also admitting one un-scoped `zebrafish` semantic over-generalization (`bc-340e8abfeb095d75`) caught deterministically by `BEV027`.
 
-Gating `full_trust_stack` with a `>=2/3` cross-vendor blind LLM hold check (`full_trust_stack_plus_3vendor`, `J = 0.978`, `95% CI 0.933–1.000`) catches both unflagged text-layer substitutions while keeping every deterministic safety rule intact, reaching **100.0% defect recall (45/45)**, **0.0% hallucination leakage (0/33)** and **100.0% grounding precision** (all three single-vendor trust-stack hybrids in [results/llm_3vendor_summary.json](results/llm_3vendor_summary.json) achieve the same `45/45` defect recall and `0.0%` leakage).
+Running locally at **`0.48 ms/item`** (`$0 local CPU`, `Deterministic`), `full_trust_stack` (`EvidPort` `hybrid_hazard_first` + `BEV027` + `RecordValidator`) holds **43 of 45** defects (`J = 0.933`, `95% CI 0.844–1.000`), cutting hallucination leakage by more than 3.5× (`4.8%`, `2 of 33` unflagged text-layer substitutions). Adding selective 3-vendor LLM semantic fallback ONLY when `BEV027` hits a grammar-coverage boundary (`assertion_mismatch` on `1 of 90` items, `bc-1bc2291edded6e3a` passive-voice paraphrase) produces `full_trust_stack_plus_3vendor` (`J = 0.956`, `95% CI 0.889–1.000`, **100.0% specificity**, `4.8%` leakage) at **`116 ms/item`** amortized while keeping `89 of 90` decisions strictly deterministic.
 
 ![Youden’s J by benchmark track with 95% bootstrap intervals](figures/track_comparison.svg)
 
-## Blind 3-vendor LLM methodology
+## Blind 3-vendor LLM methodology & fairness boundary
 
-The runner in [scripts/run_llm_baselines.py](scripts/run_llm_baselines.py) enforces strict answer-key and filesystem isolation:
+The runner in [scripts/run_llm_baselines.py](scripts/run_llm_baselines.py) enforces strict answer-key, filesystem and information-boundary isolation:
 
-- **Zero gold-label exposure:** Before inference, only `tasks/inputs/*.jsonl`, `tasks/profiles/*.yaml` and `tasks/manifest.sha256.json` are staged into an external scratch bundle (`tasks/gold.jsonl` is never copied or read until scoring).
-- **Zero-tool isolated CLI execution:** Each item is evaluated independently in an empty temporary working directory outside the repository (`codex exec --skip-git-repo-check --ephemeral -s read-only -m gpt-6.2-sol -c model_reasoning_effort="low"`, `claude -p --no-session-persistence --model sonnet --effort low --tools ""`, and `agy --mode plan --model gemini-4-neon-low`), returning strict JSON `{"decision": "admit"|"hold", "p_defect": 0.0..1.0, "reason": "..."}`. All three vendors completed `90/90` items with zero parse failures.
-- **Scope note on structured inputs:** BioCuration-Bench isolates post-extraction curation triage: typography spans (`superscripts`, `symbol_font_spans`), independent rendering reads (`source.reading`), structured registry rows and profile YAMLs are already extracted and supplied explicitly with each item. Standalone LLM scores here therefore measure reasoning over clean structured evidence packets—not end-to-end PDF parsing, live registry resolution, or resistance to adversarial prompt injection—and incur ~3.3–9.7 s median per-item CLI latency without formal policy guarantees unless paired with `full_trust_stack`.
+- **Realistic extracted-text view (`--mode text_only`, default):** On `provenance` and `semantic` tracks, naked text-only LLMs receive `source: {"citation": ..., "text": ...}` with `source.reading`, `source.superscripts` and `source.symbol_font_spans` stripped so standalone models do not receive EvidPort’s PDF-font hazard tags or visual OCR re-rendering for free.
+- **Zero gold-label & zero-tool isolation:** Only `tasks/inputs/*.jsonl`, `tasks/profiles/*.yaml` and `tasks/manifest.sha256.json` are staged into an external scratch bundle (`tasks/gold.jsonl` is never copied or read during inference). Each CLI call (`codex exec --skip-git-repo-check --ephemeral -s read-only -m gpt-6.2-sol -c model_reasoning_effort="low"`, `claude -p --no-session-persistence --model sonnet --effort low --tools ""`, and `agy --mode plan --model gemini-4-neon-low`) runs in an empty temporary working directory and completes `90/90` items with zero parse failures.
+- **Oracle visual-render upper bound (diagnostic footnote):** To quantify what happens if EvidPort’s pre-extracted font-hazard offsets and second-pass visual rendering (`source.reading`) are pre-computed and handed directly to the LLMs (`--mode oracle_visual`), those diagnostic submissions are archived separately in `results/submissions/oracle_visual/` and summarized under `oracle_visual_upper_bound` in [results/llm_3vendor_summary.json](results/llm_3vendor_summary.json) (`gpt-6.2-sol` and `gemini-4-neon-low` `J = 1.000`, `claude-sonnet-5-5` `J = 0.978` with `1/33` scope leak). They are excluded from the primary leaderboard because supplying `source.reading` on unflagged lines grants an oracle visual pass that `hybrid_hazard_first` omits for `<1 ms` local execution.
 
 ## Reproduce locally
 
@@ -61,11 +61,11 @@ PYTHONPATH=evaluation/biocuration_bench/src .venv/bin/pytest evaluation/biocurat
 .venv/bin/python evaluation/biocuration_bench/scripts/build_leaderboard.py --output-dir artifacts/biocuration_bench
 ```
 
-To re-execute the live 3-vendor CLI evaluation from scratch (writes raw per-item logs under `/tmp/biocuration_llm_runs/` and sanitized 90-item submissions under `results/submissions/`):
+To re-execute the live 3-vendor text-only CLI evaluation from scratch (writes raw per-item logs under `/tmp/biocuration_llm_runs/` and sanitized 90-item submissions under `results/submissions/`):
 
 ```bash
 .venv/bin/python evaluation/biocuration_bench/scripts/run_llm_baselines.py \
-    --workers 4 --scratch-dir /tmp/biocuration_llm_runs/repro
+    --mode text_only --workers 4 --scratch-dir /tmp/biocuration_llm_runs/repro
 .venv/bin/python evaluation/biocuration_bench/scripts/build_leaderboard.py
 ```
 
