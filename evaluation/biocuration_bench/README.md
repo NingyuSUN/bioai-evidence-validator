@@ -2,9 +2,9 @@
 
 **An open, contamination-resistant evaluation harness and static leaderboard for trustworthy biological curation agents.**
 
-A quotation can be transcribed faithfully and still contradict the claim attached to it. A supported claim can still lack the evidence or review required for catalog entry. This benchmark scores those decisions independently, using 90 original synthetic cases, a frozen answer key and two executable validation libraries. All four reference agents run offline in seconds.
+A quotation can be transcribed faithfully and still contradict the claim attached to it. A supported claim can still lack the evidence or review required for catalog entry. This benchmark scores those decisions independently across 90 SHA-256-sealed synthetic cases, a frozen answer key and two executable validation libraries, comparing four offline deterministic validators, three blinded zero-tool frontier LLMs (OpenAI, Anthropic and Google) and a two-stage deterministic-plus-LLM hybrid gate.
 
-[Open the static leaderboard](docs/leaderboard/index.html) · [Benchmark specification](docs/BENCHMARK_SPEC.md) · [Machine-readable scores and confidence intervals](results/baseline_leaderboard.json)
+[Open the static leaderboard](docs/leaderboard/index.html) · [Benchmark specification](docs/BENCHMARK_SPEC.md) · [Machine-readable scores and confidence intervals](results/baseline_leaderboard.json) · [3-vendor blind LLM summary](results/llm_3vendor_summary.json)
 
 ## The suite
 
@@ -16,20 +16,34 @@ A quotation can be transcribed faithfully and still contradict the claim attache
 
 The policy track includes 15 ClinVar-style germline variant records and 15 ClinGen-style gene–disease validity records. The project supplies two benchmark-specific profiles, synthetic registry rows and publication snapshots. It uses fictional identifiers throughout.
 
-## Reference leaderboard
+## Reference and frontier LLM leaderboard
 
 Each track contributes equally. Recall, specificity, leakage, grounding precision and expected calibration error (ECE) are percentages. Higher J means better discrimination, with 1 indicating perfect separation. Lower leakage and ECE are preferable.
 
-| Agent | Recall | Specificity | Youden’s J | Leakage | Grounding precision | ECE |
-|---|---:|---:|---:|---:|---:|---:|
-| `full_trust_stack` | 95.6% | 97.8% | 0.933 | 4.8% | 96.1% | 3.3% |
-| `evidport_hazard_gate` | 28.9% | 95.6% | 0.244 | 71.4% | 62.2% | 37.8% |
-| `lexical_only` | 17.8% | 100.0% | 0.178 | 83.3% | 56.1% | 41.1% |
-| `naive_accept` | 0.0% | 100.0% | 0.000 | 100.0% | 50.0% | 50.0% |
+| Agent | Category | Recall | Specificity | Youden’s J | Leakage | Grounding precision | ECE |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `openai_codex_gpt_6_2_sol` | Frontier LLM (blind) | 100.0% | 100.0% | 1.000 | 0.0% | 100.0% | 0.0% |
+| `google_gemini_4_neon` | Frontier LLM (blind) | 100.0% | 100.0% | 1.000 | 0.0% | 100.0% | 1.2% |
+| `full_trust_stack_plus_3vendor` | Hybrid | 100.0% | 97.8% | 0.978 | 0.0% | 100.0% | 2.7% |
+| `anthropic_claude_sonnet_5_5` | Frontier LLM (blind) | 97.8% | 100.0% | 0.978 | 2.2% | 97.9% | 5.5% |
+| `full_trust_stack` | Deterministic | 95.6% | 97.8% | 0.933 | 4.8% | 96.1% | 3.3% |
+| `evidport_hazard_gate` | Deterministic | 28.9% | 95.6% | 0.244 | 71.4% | 62.2% | 37.8% |
+| `lexical_only` | Deterministic | 17.8% | 100.0% | 0.178 | 83.3% | 56.1% | 41.1% |
+| `naive_accept` | Deterministic | 0.0% | 100.0% | 0.000 | 100.0% | 50.0% | 50.0% |
 
-The full stack held 43 of 45 defective candidates. It admitted two ordinary-looking text-layer substitutions, one digit and one negation, and held one supported paraphrase. Its macro J was 0.933 (95% stratified bootstrap interval 0.844–1.000). The 4.8% leakage figure averages three within-track rates. Pooled across tracks, 2 of 33 annotated hallucinations were admitted.
+The deterministic `full_trust_stack` held 43 of 45 defective candidates offline in milliseconds (`J = 0.933`, 95% stratified bootstrap interval `0.844–1.000`), admitting two ordinary-looking text-layer substitutions on Quote Provenance (one digit and one negation where `source.text` had no layout hazard) and holding one valid active/passive paraphrase on Semantic Fidelity. Across the 90 blinded zero-tool evaluations per vendor, `openai_codex_gpt_6_2_sol` (`gpt-6.2-sol`, low effort) and `google_gemini_4_neon` (`gemini-4-neon-low`) separated all 90 structured cases (`J = 1.000`), whereas `anthropic_claude_sonnet_5_5` (`claude-sonnet-5-5`, low effort) reached `J = 0.978` (`95% CI 0.933–1.000`), admitting one un-scoped `zebrafish` semantic over-generalization (`bc-340e8abfeb095d75`, `2.2%` macro hallucination leakage) that deterministic rule `BEV027` catches.
+
+Gating `full_trust_stack` with a `>=2/3` cross-vendor blind LLM hold check (`full_trust_stack_plus_3vendor`, `J = 0.978`, `95% CI 0.933–1.000`) catches both unflagged text-layer substitutions while keeping every deterministic safety rule intact, reaching **100.0% defect recall (45/45)**, **0.0% hallucination leakage (0/33)** and **100.0% grounding precision** (all three single-vendor trust-stack hybrids in [results/llm_3vendor_summary.json](results/llm_3vendor_summary.json) achieve the same `45/45` defect recall and `0.0%` leakage).
 
 ![Youden’s J by benchmark track with 95% bootstrap intervals](figures/track_comparison.svg)
+
+## Blind 3-vendor LLM methodology
+
+The runner in [scripts/run_llm_baselines.py](scripts/run_llm_baselines.py) enforces strict answer-key and filesystem isolation:
+
+- **Zero gold-label exposure:** Before inference, only `tasks/inputs/*.jsonl`, `tasks/profiles/*.yaml` and `tasks/manifest.sha256.json` are staged into an external scratch bundle (`tasks/gold.jsonl` is never copied or read until scoring).
+- **Zero-tool isolated CLI execution:** Each item is evaluated independently in an empty temporary working directory outside the repository (`codex exec --skip-git-repo-check --ephemeral -s read-only -m gpt-6.2-sol -c model_reasoning_effort="low"`, `claude -p --no-session-persistence --model sonnet --effort low --tools ""`, and `agy --mode plan --model gemini-4-neon-low`), returning strict JSON `{"decision": "admit"|"hold", "p_defect": 0.0..1.0, "reason": "..."}`. All three vendors completed `90/90` items with zero parse failures.
+- **Scope note on structured inputs:** BioCuration-Bench isolates post-extraction curation triage: typography spans (`superscripts`, `symbol_font_spans`), independent rendering reads (`source.reading`), structured registry rows and profile YAMLs are already extracted and supplied explicitly with each item. Standalone LLM scores here therefore measure reasoning over clean structured evidence packets—not end-to-end PDF parsing, live registry resolution, or resistance to adversarial prompt injection—and incur ~3.3–9.7 s median per-item CLI latency without formal policy guarantees unless paired with `full_trust_stack`.
 
 ## Reproduce locally
 
@@ -40,11 +54,19 @@ uv sync --frozen --inexact --extra dev --python 3.12
 uv pip install --python .venv/bin/python ../evidport 'numpy==2.5.5' 'matplotlib==3.11.2'
 ```
 
-With the dependencies installed, both commands run offline.
+With the dependencies installed, both commands run 100% offline using the deterministic validators and the committed sanitized blind LLM submissions in `results/submissions/`:
 
 ```bash
 PYTHONPATH=evaluation/biocuration_bench/src .venv/bin/pytest evaluation/biocuration_bench/tests -q
 .venv/bin/python evaluation/biocuration_bench/scripts/build_leaderboard.py --output-dir artifacts/biocuration_bench
+```
+
+To re-execute the live 3-vendor CLI evaluation from scratch (writes raw per-item logs under `/tmp/biocuration_llm_runs/` and sanitized 90-item submissions under `results/submissions/`):
+
+```bash
+.venv/bin/python evaluation/biocuration_bench/scripts/run_llm_baselines.py \
+    --workers 4 --scratch-dir /tmp/biocuration_llm_runs/repro
+.venv/bin/python evaluation/biocuration_bench/scripts/build_leaderboard.py
 ```
 
 The build writes the scores to `results/`, SVG and PNG plots to `figures/`, and a self-contained `docs/leaderboard/index.html` under the output directory. Without `--output-dir` the script regenerates the release files in `evaluation/biocuration_bench/`. MkDocs serves the checked-in HTML at `leaderboard/` on the project site.

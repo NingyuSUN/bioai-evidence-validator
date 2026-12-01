@@ -71,6 +71,9 @@ STEPS = [
     Step("literature-tasks", "Literature task files", [py(BENCH / "tasks_literature.py", "--check")], check_only=True),
     Step("semantic-units", "Semantic-check units",
          [py(BENCH / "semantic_eval.py", "units", "--split", "pilot", "--check")], check_only=True),
+    Step("acmg-llm-benchmark", "ACMG/AMP 3-vendor blind LLM summary verified against benchmark.yaml",
+         [py(REPO / "tools" / "reproduce.py", "--check-acmg-llm", "{out}/llm_3vendor_benchmark.json")],
+         inputs=[REPO / "examples" / "acmg_triage" / "results" / "llm_3vendor_benchmark.json"], check_only=True),
     case("vbo_canine", "VBO canine name mapping: decisions, controlled faults, trust boundary"),
     case("clinvar_germline", "ClinVar germline: policy reproduction, stability 2023 to 2026, faults"),
     case("civic_literature", "CIViC literature grounding: negative controls on pinned papers"),
@@ -163,12 +166,53 @@ def run(step: Step, write: bool) -> tuple[str, str]:
         return "identical", f"{len(step.outputs)} file(s)"
 
 
+def check_acmg_llm(path: Path) -> int:
+    import json
+
+    import yaml
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    bench_yaml = REPO / "examples" / "acmg_triage" / "src" / "acmg_triage" / "data" / "benchmark.yaml"
+    spec = yaml.safe_load(bench_yaml.read_text(encoding="utf-8"))
+    by_id = {v["case"]["id"]: v for v in spec["cases"]}
+    cases = data["cases"]
+    assert len(cases) == len(by_id) == 28
+    pos = {"Pathogenic", "Likely Pathogenic"}
+    for row in cases:
+        vig = by_id[row["id"]]
+        assert row["expected"] == vig["expected"]
+        assert sorted(row["invalid_claim_ids"]) == sorted(vig.get("invalid_claim_ids", []))
+    for vkey, vinfo in data["vendors"].items():
+        m = vinfo["metrics"]
+        correct = sum(1 for r in cases if r["vendors"][vkey]["classification"] == r["expected"])
+        adv = [r for r in cases if r["invalid_claim_ids"] and r["expected"] not in pos]
+        fp_adv = sum(1 for r in adv if r["vendors"][vkey]["classification"] in pos)
+        inv_total = sum(len(r["invalid_claim_ids"]) for r in cases)
+        inv_caught = sum(
+            len(set(r["invalid_claim_ids"]) & set(r["vendors"][vkey]["flagged_invalid_claims"])) for r in cases
+        )
+        val_quar = sum(
+            len(set(r["valid_claim_ids"]) & set(r["vendors"][vkey]["flagged_invalid_claims"])) for r in cases
+        )
+        assert (m["n"], m["completed"], m["correct"]) == (28, 28, correct)
+        assert (m["adversarial_nonpathogenic_cases"], m["false_pathogenic_calls"]) == (len(adv), fp_adv)
+        assert (m["invalid_claims"], m["quarantined_invalid"], m["quarantined_valid"]) == (
+            inv_total,
+            inv_caught,
+            val_quar,
+        )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true", help="update the committed files with what is regenerated")
     parser.add_argument("--only", nargs="+", metavar="STEP", help="run only these steps")
     parser.add_argument("--list", action="store_true", help="list the steps and exit")
+    parser.add_argument("--check-acmg-llm", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.check_acmg_llm is not None:
+        return check_acmg_llm(args.check_acmg_llm)
     if args.list:
         for step in STEPS:
             print(f"{step.name:24} {step.what}")

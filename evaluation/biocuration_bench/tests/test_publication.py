@@ -6,8 +6,10 @@ from xml.etree import ElementTree
 
 import pytest
 
+from biocuration_bench.agents import CATEGORIES
 from biocuration_bench.cli import main
 from biocuration_bench.data import MANIFEST_SHA256
+from biocuration_bench.runner import leaderboard_scores
 from biocuration_bench.scoring import METRICS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,11 +39,17 @@ class Page(HTMLParser):
 def test_published_html_and_figures(tmp_path, scores):
     assert main(["build-leaderboard", "--output-dir", str(tmp_path)]) == 0
     report = json.loads((tmp_path / "results/baseline_leaderboard.json").read_bytes())
-    assert report == scores == json.loads((ROOT / "results/baseline_leaderboard.json").read_bytes())
+    expected_board = leaderboard_scores()
+    assert report == expected_board == json.loads((ROOT / "results/baseline_leaderboard.json").read_bytes())
+    assert set(report) == set(CATEGORIES)
+    for name, expected in scores.items():
+        assert report[name] == {"category": "Deterministic", **expected}
     html = (tmp_path / "docs/leaderboard/index.html").read_text()
     page = Page()
     page.feed(html)
     assert MANIFEST_SHA256 in html and page.tables == 4 and page.download == report
+    for badge in ("Deterministic", "Frontier LLM (blind)", "Hybrid"):
+        assert f">{badge}</span>" in html
     assert len(page.images) == 2
     for stem, image in zip(
         ["track_comparison", "leakage_vs_specificity"], page.images, strict=True
@@ -50,15 +58,18 @@ def test_published_html_and_figures(tmp_path, scores):
         svg = ElementTree.fromstring(image)
         assert svg.tag == "{http://www.w3.org/2000/svg}svg" and svg.attrib["viewBox"]
         assert (tmp_path / f"figures/{stem}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
-    assert html.index("<code>full_trust_stack") < html.index("<code>naive_accept")
+    assert html.index("<code>full_trust_stack</code>") < html.index("<code>naive_accept</code>")
 
 
-def test_readme_table_reproduces_actual_metrics(scores):
+def test_readme_table_reproduces_actual_metrics():
     readme = (ROOT / "README.md").read_text()
-    for name, score in scores.items():
+    board = json.loads((ROOT / "results/baseline_leaderboard.json").read_bytes())
+    assert set(board) == set(CATEGORIES)
+    for name, score in board.items():
         metrics = score["macro"]["metrics"]
         cells = [format(metrics[k]["value"], ".3f" if k == "youden_j" else ".1%") for k in METRICS]
-        assert "| `" + name + "` | " + " | ".join(cells) + " |" in readme
+        category = score["category"]
+        assert f"| `{name}` | {category} | " + " | ".join(cells) + " |" in readme
 
 
 def test_cli_submission_round_trip(tmp_path, scores, capsys):

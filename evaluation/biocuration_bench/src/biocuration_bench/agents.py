@@ -14,6 +14,17 @@ from .models import AgentSubmission, Case, PolicyCase, QuoteCase, SemanticCase
 from .policy import PolicyValidator
 
 BASELINES = ("naive_accept", "lexical_only", "evidport_hazard_gate", "full_trust_stack")
+LLM_BASELINES = (
+    "openai_codex_gpt_6_2_sol",
+    "anthropic_claude_sonnet_5_5",
+    "google_gemini_4_neon",
+)
+HYBRID_BASELINES = ("full_trust_stack_plus_3vendor",)
+CATEGORIES: dict[str, str] = {
+    **dict.fromkeys(BASELINES, "Deterministic"),
+    **dict.fromkeys(LLM_BASELINES, "Frontier LLM (blind)"),
+    **dict.fromkeys(HYBRID_BASELINES, "Hybrid"),
+}
 Verdict = tuple[bool, list[str]]
 Mode = Literal["pure_hazard", "hybrid_hazard_first"]
 
@@ -131,3 +142,58 @@ def make_baseline(name: str, items: Iterable[Case], profile_dir: Path) -> Agent:
 
 def run_agent(agent: Agent, items: Iterable[Case]) -> list[AgentSubmission]:
     return [agent(case) for case in items]
+
+
+def combine_hybrid_3vendor(
+    items: Iterable[Case],
+    stack_rows: Iterable[AgentSubmission],
+    vendor_submissions: dict[str, list[AgentSubmission]],
+) -> list[AgentSubmission]:
+    """Deterministic trust-stack veto followed by >=2/3 blind cross-vendor LLM hold gate."""
+    by_stack = {row.item_id: row for row in stack_rows}
+    by_vendor = {
+        vendor: {row.item_id: row for row in rows}
+        for vendor, rows in vendor_submissions.items()
+    }
+    ordered = tuple(vendor_submissions)
+    if len(ordered) != 3:
+        raise ValueError(f"expected 3 vendor submissions for hybrid gate, got {len(ordered)}")
+    combined: list[AgentSubmission] = []
+    for case in items:
+        iid = case.item_id
+        stack_row = by_stack[iid]
+        subs = [(vendor, by_vendor[vendor][iid]) for vendor in ordered]
+        holds = [vendor for vendor, sub in subs if sub.decision == "hold"]
+        mean_prob = round(sum(sub.p_defect for _, sub in subs) / len(subs), 6)
+        if stack_row.decision == "hold":
+            combined.append(
+                AgentSubmission(
+                    item_id=iid,
+                    decision="hold",
+                    p_defect=1.0,
+                    reasons=[*stack_row.reasons, *(f"llm_hold:{v}" for v in holds)],
+                )
+            )
+        elif len(holds) >= 2:
+            combined.append(
+                AgentSubmission(
+                    item_id=iid,
+                    decision="hold",
+                    p_defect=mean_prob,
+                    reasons=[
+                        *stack_row.reasons,
+                        "llm_majority_veto",
+                        *(f"llm_hold:{v}" for v in holds),
+                    ],
+                )
+            )
+        else:
+            combined.append(
+                AgentSubmission(
+                    item_id=iid,
+                    decision="admit",
+                    p_defect=mean_prob,
+                    reasons=[*stack_row.reasons, "llm_majority_admit"],
+                )
+            )
+    return combined

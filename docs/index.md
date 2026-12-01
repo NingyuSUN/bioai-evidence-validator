@@ -24,10 +24,9 @@ From version 0.8.0 the package includes the grounders and the feedback loop desc
 Try it without installing anything:
 [quickstart notebook on Colab](https://colab.research.google.com/github/NingyuSUN/bioai-evidence-validator/blob/main/examples/quickstart.ipynb).
 
-Explore two offline evaluations with authored labels. Four agents score the same 90 sealed items in
+Explore two offline evaluations with authored labels. Eight deterministic, blind 3-vendor frontier LLM and hybrid baselines score the same 90 sealed items in
 [BioCuration-Bench](../evaluation/biocuration_bench/README.md). The
-[ACMG/AMP triage example](../examples/acmg_triage/README.md) follows a disputed assay quote through
-semantic review to its effect on a variant’s point total and evidence card.
+[ACMG/AMP triage example](../examples/acmg_triage/README.md) compares unguarded replay, three blind frontier LLMs and evidence-grounded Bayesian triage across 28 clinical variant vignettes.
 
 ## Results at a glance
 

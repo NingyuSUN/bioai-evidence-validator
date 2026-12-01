@@ -19,9 +19,14 @@ def main(argv: list[str] | None = None) -> int:
     score = commands.add_parser("score", help="score a complete agent JSONL file")
     score.add_argument("submission", type=Path)
     build = commands.add_parser(
-        "build-leaderboard", help="publish the static reference leaderboard"
+        "build-leaderboard", help="publish the static reference and frontier LLM leaderboard"
     )
     build.add_argument("--output-dir", type=Path, default=Path.cwd())
+    build.add_argument(
+        "--submissions-dir",
+        type=Path,
+        help="directory containing committed blind LLM submission JSONL files",
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == "score":
@@ -30,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "build-leaderboard":
             from .leaderboard import build_leaderboard
 
-            build_leaderboard(args.output_dir)
+            build_leaderboard(args.output_dir, args.submissions_dir)
             print(
                 "Built docs/leaderboard/index.html, results/baseline_leaderboard.json and 4 figures."
             )

@@ -23,14 +23,9 @@ After feedback, **0 of 663 admitted claims** had one of those errors. [Extractio
 
 ## Why BioAI Evidence Validator?
 
-- **Catch a plausible citation to the wrong paper.** A real PMID can resolve even when the quoted sentence belongs elsewhere.
-  The literature grounder checks the paper and the passage. EvidPort rejected all 12 fabricated quotations in its local MCP check.
-  [Quote controls](https://github.com/NingyuSUN/evidport/blob/main/evaluation/mcp-local-20261111.json)
-- **Give the model a correction it can use.** A model labeled a pancreatic delta cell with the ID for a brown preadipocyte.
-  Given the Cell Ontology entry for its label, it returned the correct ID on the next attempt.
-  [Single-cell benchmark](examples/singlecell_celltype/README.md)
-- **Decide separately for each use.** A gene–disease classification can qualify for a research summary while a catalog
-  still requires its evidence assessment and a curator’s acceptance. [Gene–disease profile](community/profiles/gene-disease-validity/README.md)
+- **Catch a plausible citation to the wrong paper.** A real PMID can resolve even when the quoted sentence belongs elsewhere. The literature grounder checks the paper and the passage; EvidPort rejected all 12 fabricated quotations in its local MCP check. [Quote controls](https://github.com/NingyuSUN/evidport/blob/main/evaluation/mcp-local-20261111.json)
+- **Give the model a correction it can use.** A model labeled a pancreatic delta cell with the ID for a brown preadipocyte. Given the Cell Ontology entry for its label, it returned the correct ID on the next attempt. [Single-cell benchmark](examples/singlecell_celltype/README.md)
+- **Decide separately for each use.** A gene–disease classification can qualify for a research summary while a catalog still requires its evidence assessment and a curator’s acceptance. [Gene–disease profile](community/profiles/gene-disease-validity/README.md)
 
 <a id="quickstart"></a>
 
@@ -91,19 +86,18 @@ The CLI returns 0 for admission, 1 for rejection, 2 for review and 3 for an inpu
 ## Proven Impact & Integrated Showcases
 
 <p align="center">
-  <img src="docs/assets/readme/showcases-impact.svg" width="100%" alt="On authored cases the full trust stack scored 95.6% defect recall and 97.8% specificity. ACMG triage matched 28 of 28 reference labels. The ClinGen-style profile covers seven validity tiers.">
+  <img src="docs/assets/readme/showcases-impact.svg" width="100%" alt="On 90 sealed BioCuration-Bench items, pairing the deterministic trust stack (J = 0.933) with a 3-vendor blind LLM gate achieves J = 0.978, 100.0% defect recall and 0.0% hallucination leakage. On 28 ACMG/AMP cases, grounded triage reaches 28/28 (100.0%) with 0/6 false P/LP calls versus 21/28 to 27/28 for naked frontier LLMs. Seven ClinGen validity tiers separate research and catalog uses.">
 </p>
 
-The three showcases above run from a source checkout. The first two score authored synthetic cases.
-The ClinVar and VBO benchmarks below test the validator against pinned public releases.
+The first two showcases evaluate deterministic rules alongside blinded zero-tool frontier LLMs from OpenAI (`gpt-6.2-sol`), Anthropic (`claude-sonnet-5-5`) and Google (`gemini-4-neon-low`); the ClinVar and VBO benchmarks test pinned public releases.
 
 | Showcase | What to inspect |
 | --- | --- |
-| [BioCuration-Bench Leaderboard](https://ningyusun.github.io/bioai-evidence-validator/leaderboard/) | Compare four agents across quote provenance, semantic fidelity and policy. The full stack held 43 of 45 defects. [Reproduce the scores](evaluation/biocuration_bench/README.md#reproduce-locally) |
-| [ACMG/AMP Triage](examples/acmg_triage/README.md) | Follow a reversed assay claim from its source to the evidence card. With grounding, false pathogenic or likely pathogenic calls fell from 6/6 to 0/6 on the adversarial vignettes. |
+| [BioCuration-Bench Leaderboard](https://ningyusun.github.io/bioai-evidence-validator/leaderboard/) | Compare 8 baselines on 90 sealed items: `full_trust_stack` (`J = 0.933`, `4.8%` leakage), 3 blind LLMs (`gpt-6.2-sol` & `gemini-4-neon` `J = 1.000`; `claude-sonnet-5-5` `J = 0.978` with `1/33` scope leak caught by `BEV027`), and `full_trust_stack_plus_3vendor` hybrid (**100.0% recall**, **0.0% leakage**, `J = 0.978`). [Reproduce](evaluation/biocuration_bench/README.md#reproduce-locally) |
+| [ACMG/AMP Triage](examples/acmg_triage/README.md) | Compare unguarded replay (`22/28`, `6/6` false P/LP) and naked 3-vendor LLMs (`21/28`–`27/28`, boundary drift without deterministic scoring) against `EvidPort + BEV027` grounded triage (**28/28, 100.0%**, **0/6** false P/LP, `Brier = 0.0013`). |
 | [ClinGen Gene–Disease Profile](community/profiles/gene-disease-validity/README.md) | Compare the research-summary and human-reviewed catalog decisions for the same assigned classification. |
-| [ClinVar germline](examples/clinvar_germline/README.md) | Follow 5,026 variants across the 2023 and 2026 releases and examine the effect of dissenting submissions. |
-| [VBO canine name mapping](examples/vbo_canine/README.md) | Inspect the ontology mappings and the controls. The validator admitted none of 160 injected faults or 48 forged sources. |
+| [ClinVar germline](examples/clinvar_germline/README.md) | Follow 5,026 variants across pinned ClinVar snapshots and examine how dissenting submissions predict later reclassification. |
+| [VBO canine name mapping](examples/vbo_canine/README.md) | Inspect the ontology mappings and controls: zero of 160 injected faults or 48 forged sources admitted. |
 
 To replay the extraction and single-cell scores offline from a checkout with the frozen dependencies installed, run
 

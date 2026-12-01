@@ -1,16 +1,30 @@
-"""Score the same blinded input set with each reference agent."""
+"""Score the same blinded input set with each reference, blind LLM, and hybrid agent."""
 
 import json
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Any
 
-from .agents import BASELINES, make_baseline, run_agent
-from .data import load_suite
+from .agents import (
+    BASELINES,
+    CATEGORIES,
+    LLM_BASELINES,
+    combine_hybrid_3vendor,
+    make_baseline,
+    run_agent,
+)
+from .data import load_suite, read_submission
+from .models import AgentSubmission
 from .scoring import Evaluator, Score
 
 Board = dict[str, Score]
+Leaderboard = dict[str, dict[str, Any]]
+
+
+def default_submissions_dir() -> Path:
+    return Path(__file__).resolve().parents[2] / "results" / "submissions"
 
 
 @contextmanager
@@ -26,7 +40,7 @@ def publish_path(destination: Path) -> Iterator[Path]:
 def reference_scores(submissions_dir: Path | None = None) -> Board:
     suite = load_suite()
     evaluator = Evaluator(suite)
-    scores = {}
+    scores: Board = {}
     for name in BASELINES:
         agent = make_baseline(name, suite.items, suite.directory / "profiles")
         predictions = run_agent(agent, suite.items)
@@ -39,6 +53,42 @@ def reference_scores(submissions_dir: Path | None = None) -> Board:
     return scores
 
 
-def save_scores(scores: Board, root: Path) -> None:
+def leaderboard_scores(submissions_dir: Path | None = None) -> Leaderboard:
+    """Deterministically score all reference, committed blind 3-vendor LLM, and hybrid baselines."""
+    suite = load_suite()
+    evaluator = Evaluator(suite)
+    sub_root = submissions_dir or default_submissions_dir()
+    board: Leaderboard = {}
+
+    deterministic_rows: dict[str, list[AgentSubmission]] = {}
+    for name in BASELINES:
+        agent = make_baseline(name, suite.items, suite.directory / "profiles")
+        rows = run_agent(agent, suite.items)
+        deterministic_rows[name] = rows
+        board[name] = {"category": CATEGORIES[name], **evaluator.score(rows)}
+
+    vendor_rows: dict[str, list[AgentSubmission]] = {}
+    for name in LLM_BASELINES:
+        path = sub_root / f"{name}.jsonl"
+        if not path.is_file():
+            raise ValueError(f"missing committed blind LLM submission: {path.name}")
+        rows = read_submission(path)
+        vendor_rows[name] = rows
+        board[name] = {"category": CATEGORIES[name], **evaluator.score(rows)}
+
+    hybrid_name = "full_trust_stack_plus_3vendor"
+    hybrid_rows = combine_hybrid_3vendor(
+        suite.items, deterministic_rows["full_trust_stack"], vendor_rows
+    )
+    committed_hybrid = sub_root / f"{hybrid_name}.jsonl"
+    if committed_hybrid.is_file():
+        checked = read_submission(committed_hybrid)
+        if checked != hybrid_rows:
+            raise ValueError(f"{committed_hybrid.name} diverges from deterministic hybrid rule")
+    board[hybrid_name] = {"category": CATEGORIES[hybrid_name], **evaluator.score(hybrid_rows)}
+    return board
+
+
+def save_scores(scores: Mapping[str, Any], root: Path) -> None:
     with publish_path(root / "results" / "baseline_leaderboard.json") as output:
         output.write_text(json.dumps(scores, indent=2, allow_nan=False) + "\n", encoding="utf-8")

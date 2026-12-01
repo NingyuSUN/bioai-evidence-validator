@@ -1,81 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410"
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="424" viewBox="0 0 960 424"
      role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-  <title id="title">BioCuration-Bench, ACMG/AMP Clinical Triage and the ClinGen Gene–Disease Profile</title>
-  <desc id="desc">On 90 sealed synthetic items the full trust stack scored 95.6% recall, 97.8% specificity and 4.8% leakage versus 100% for naive acceptance. Triage improved agreement from 22 to 28 of 28 synthetic cases, with zero false pathogenic or likely pathogenic calls on six adversarial cases. Seven ClinGen-style validity tiers have separate research and human-reviewed catalog policies.</desc>
-  <rect x="1" y="1" width="958" height="408" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <path d="M320 25v360 M640 25v360" stroke="#E2E8F0"/>
+  <title id="title">BioCuration-Bench, ACMG/AMP Clinical Triage and the ClinGen Gene-Disease Profile</title>
+  <desc id="desc">On 90 sealed synthetic items, pairing the deterministic full trust stack (J = 0.933, 4.8% leakage) with a 3-vendor blind frontier LLM gate reaches J = 0.978, 100.0% defect recall and 0.0% hallucination leakage while BEV027 catches Claude Sonnet 5.5's 1 of 33 scope-drop leak. On 28 synthetic ACMG/AMP cases, unguarded replay scores 22/28 with 6/6 false P/LP calls, blind 3-vendor LLMs score 21/28 to 27/28, and EvidPort + BEV027 grounded triage reaches 28/28 (100.0%) with 0/6 false P/LP calls. Seven ClinGen-style validity tiers enforce separate research-summary and human-reviewed catalog policies.</desc>
+  <rect x="1" y="1" width="958" height="422" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M320 24v376 M640 24v376" stroke="#E2E8F0"/>
+
+  <!-- Column eyebrows (>= 13px floor) -->
   <g fill="#575757" font-size="13.5">
-    <text x="26" y="36">Agent evaluation</text>
-    <text x="346" y="36">Synthetic case replay</text>
+    <text x="26" y="36">3-vendor blind LLM + hybrid</text>
+    <text x="346" y="36">28-case 3-vendor clinical eval</text>
     <text x="666" y="36">Curation policy</text>
   </g>
-  <g fill="#03522D" font-size="26" font-weight="700">
-    <text x="26" y="77">BioCuration-Bench</text>
-    <text x="346" y="77">ACMG/AMP
-      <tspan x="346" y="108">Clinical Triage</tspan>
-    </text>
-    <text x="666" y="77">ClinGen
-      <tspan x="666" y="108">Gene–Disease Profile</tspan>
-    </text>
-  </g>
-  <path d="M26 128H294 M346 128H614 M666 128H934" stroke="#197A56"/>
 
-  <g fill="#197A56" font-size="42" font-weight="700">
-    <text x="26" y="186">90</text>
-    <g font-size="39" aria-label="22/28 → 28/28">
-      <text x="346" y="186">22/28</text>
-      <path d="M464 172h25m-7-7 7 7-7 7" fill="none" stroke="#212427" stroke-width="1.5"/>
-      <text x="505" y="186" fill="#03522D">28/28</text>
+  <!-- Column headers -->
+  <g fill="#03522D" font-size="25" font-weight="700">
+    <text x="26" y="74">BioCuration-Bench
+      <tspan x="26" y="104" font-size="21" fill="#197A56">90 Sealed Items</tspan>
+    </text>
+    <text x="346" y="74">ACMG/AMP
+      <tspan x="346" y="104">Clinical Triage</tspan>
+    </text>
+    <text x="666" y="74">ClinGen
+      <tspan x="666" y="104">Gene-Disease Profile</tspan>
+    </text>
+  </g>
+  <path d="M26 124H294 M346 124H614 M666 124H934" stroke="#197A56"/>
+
+  <!-- Headline numbers -->
+  <g font-weight="700">
+    <text x="26" y="178" font-size="37" fill="#03522D">J = 0.978</text>
+    <g font-size="37" aria-label="22/28 to 28/28">
+      <text x="346" y="178" fill="#197A56">22/28</text>
+      <path d="M460 165h24m-6-6 6 6-6 6" fill="none" stroke="#212427" stroke-width="1.7"/>
+      <text x="498" y="178" fill="#03522D">28/28</text>
     </g>
-    <text x="666" y="186">7</text>
+    <text x="666" y="178" font-size="40" fill="#197A56">7</text>
   </g>
-  <g fill="#212427" font-size="16" font-weight="600">
-    <text x="91" y="183">sealed items</text>
-    <text x="707" y="183">validity tiers</text>
-  </g>
-  <g fill="#575757" font-size="15.5">
-    <text x="26" y="216">Three synthetic tracks ·
-      <tspan x="26" y="237">full_trust_stack</tspan>
+  <text x="704" y="175" font-size="16" font-weight="600" fill="#212427">validity tiers</text>
+
+  <!-- Sub-captions -->
+  <g fill="#575757" font-size="14.5">
+    <text x="26" y="207">Hybrid: stack + 3-vendor gate
+      <tspan x="26" y="227">Deterministic stack: J = 0.933</tspan>
     </text>
-    <text x="346" y="216">Five-class accuracy on
-      <tspan x="346" y="237">28 synthetic cases</tspan>
+    <text x="346" y="207">Grounded 5-class accuracy
+      <tspan x="346" y="227">EvidPort + BEV027 + Bayesian</tspan>
     </text>
-    <text x="666" y="216">One assigned class,
-      <tspan x="666" y="237">two intended uses</tspan>
+    <text x="666" y="207">One assigned class,
+      <tspan x="666" y="227">two intended uses</tspan>
     </text>
   </g>
 
-  <!-- Metrics and corresponding use policies -->
-  <g fill="#212427" font-size="15" font-weight="600">
-    <text x="26" y="280">Defect recall</text>
-    <text x="26" y="329">Clean specificity</text>
-    <text x="26" y="378">Leakage vs. naive</text>
-    <text x="346" y="280">False P/LP calls</text>
-    <text x="346" y="329">Criteria applied</text>
-    <text x="346" y="378">Scoring</text>
+  <!-- Left & middle metric rows -->
+  <g fill="#212427" font-size="14.5" font-weight="600">
+    <text x="26" y="269">Hybrid recall / spec</text>
+    <text x="26" y="315">Hallucination leak</text>
+    <text x="26" y="361">Blind 3-vendor J</text>
+    <text x="346" y="269">Naked 3-vendor LLMs</text>
+    <text x="346" y="315">False P/LP calls</text>
+    <text x="346" y="361">Invalid claims caught</text>
   </g>
-  <g fill="#03522D" text-anchor="end" font-size="15" font-weight="700">
-    <text x="294" y="280">95.6%</text>
-    <text x="294" y="329">97.8%</text>
-    <text x="294" y="378">4.8% vs. 100%</text>
-    <g aria-label="6/6 → 0/6">
-      <text x="546" y="280" fill="#575757">6/6</text>
-      <path d="M556 275h23m-5-4 5 4-5 4" fill="none" stroke="#212427" stroke-width="1.5"/>
-      <text x="614" y="280">0/6</text>
+  <g fill="#03522D" text-anchor="end" font-size="14.5" font-weight="700">
+    <text x="294" y="269">100% / 97.8%</text>
+    <g aria-label="4.8% to 0.0%">
+      <text x="219" y="315" fill="#575757">4.8%</text>
+      <path d="M227 310h20m-5-4 5 4-5 4" fill="none" stroke="#212427" stroke-width="1.5"/>
+      <text x="294" y="315">0.0%</text>
     </g>
-    <text x="614" y="329">15 rules</text>
-    <text x="614" y="378">Tavtigian Bayesian points</text>
+    <text x="294" y="361">0.978 - 1.000</text>
+
+    <text x="614" y="269">21/28 - 27/28</text>
+    <g aria-label="6/6 to 0/6">
+      <text x="548" y="315" fill="#575757">6/6</text>
+      <path d="M557 310h21m-5-4 5 4-5 4" fill="none" stroke="#212427" stroke-width="1.5"/>
+      <text x="614" y="315">0/6</text>
+    </g>
+    <text x="614" y="361">7/7 (100%)</text>
   </g>
-  <path d="M26 299H294 M26 348H294 M346 299H614 M346 348H614" stroke="#E2E8F0"/>
-  <g fill="#212427" font-size="16" font-weight="700">
-    <text x="666" y="280">Research summary</text>
-    <text x="666" y="342">Human-reviewed catalog</text>
+  <path d="M26 286H294 M26 332H294 M26 378H294 M346 286H614 M346 332H614 M346 378H614" stroke="#E2E8F0"/>
+
+  <!-- Footnotes (>= 13px floor) -->
+  <g fill="#575757" font-size="13">
+    <text x="26" y="401">BEV027 catches Claude 1/33 scope leak</text>
+    <text x="346" y="401">15 ACMG rules · Brier = 0.0013</text>
   </g>
-  <g fill="#575757" font-size="15">
-    <text x="666" y="303">Trace the classification to its source.</text>
-    <text x="666" y="365">Add the assessment and
-      <tspan x="666" y="386">human acceptance.</tspan>
+
+  <!-- Right column policy tiers -->
+  <g fill="#212427" font-size="15.5" font-weight="700">
+    <text x="666" y="269">Research summary</text>
+    <text x="666" y="335">Human-reviewed catalog</text>
+  </g>
+  <g fill="#575757" font-size="14.5">
+    <text x="666" y="292">Trace the classification to its source.</text>
+    <text x="666" y="358">Add the assessment and
+      <tspan x="666" y="379">human acceptance.</tspan>
     </text>
   </g>
-  <path d="M666 318H934" stroke="#E2E8F0"/>
+  <path d="M666 310H934" stroke="#E2E8F0"/>
 </svg>

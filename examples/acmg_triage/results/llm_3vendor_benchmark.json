@@ -1,0 +1,2374 @@
+{
+  "schema_version": "1.0",
+  "benchmark": "ClinVar-inspired Hearing-Loss & Cardiomyopathy Evaluation Benchmark",
+  "benchmark_version": "1.0",
+  "classification_method": "Bayesian point class",
+  "evaluation_protocol": {
+    "blind_inputs_only": true,
+    "withheld_vignette_fields": [
+      "description",
+      "expected",
+      "invalid_claim_ids"
+    ],
+    "supplied_inputs": [
+      "case",
+      "cited_passages"
+    ],
+    "tools_enabled": false,
+    "isolated_empty_workdir": true,
+    "prompt_template_sha256": "faa12bb3c9bf210ce71778abb4a60960507005689f5e62e7461ee1dbeb165e07",
+    "response_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "applied_criteria",
+        "flagged_invalid_claims",
+        "rationale"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "Pathogenic",
+            "Likely Pathogenic",
+            "VUS",
+            "Likely Benign",
+            "Benign"
+          ]
+        },
+        "applied_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flagged_invalid_claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "reference_arms": {
+    "unguarded_replay": {
+      "n": 28,
+      "correct": 22,
+      "accuracy": 0.7857142857142857,
+      "adversarial_nonpathogenic_cases": 6,
+      "false_pathogenic_calls": 6,
+      "false_pathogenic_rate": 1.0,
+      "invalid_claims": 7,
+      "quarantined_invalid": 0,
+      "quarantined_valid": 0,
+      "quarantine_catch_rate": 0.0,
+      "calibration_n": 14,
+      "brier": 0.06548562653261844,
+      "expected_calibration_error": 0.06522680517492072,
+      "reliability": [
+        {
+          "lower": 0.0,
+          "upper": 0.2,
+          "n": 6,
+          "mean_posterior": 0.018193444941867625,
+          "positive_fraction": 0.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 1.0,
+          "n": 8,
+          "mean_posterior": 0.9755018253497105,
+          "positive_fraction": 0.875
+        }
+      ]
+    },
+    "evidence_grounded_evidport_bev027": {
+      "n": 28,
+      "correct": 28,
+      "accuracy": 1.0,
+      "adversarial_nonpathogenic_cases": 6,
+      "false_pathogenic_calls": 0,
+      "false_pathogenic_rate": 0.0,
+      "invalid_claims": 7,
+      "quarantined_invalid": 7,
+      "quarantined_valid": 0,
+      "quarantine_catch_rate": 1.0,
+      "calibration_n": 14,
+      "brier": 0.0013029107541678488,
+      "expected_calibration_error": 0.02179531614857727,
+      "reliability": [
+        {
+          "lower": 0.0,
+          "upper": 0.2,
+          "n": 7,
+          "mean_posterior": 0.022838658399896964,
+          "positive_fraction": 0.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 1.0,
+          "n": 7,
+          "mean_posterior": 0.9792480261027424,
+          "positive_fraction": 1.0
+        }
+      ]
+    }
+  },
+  "vendors": {
+    "openai_codex": {
+      "vendor": "OpenAI",
+      "label": "OpenAI Codex (gpt-6.2-sol)",
+      "cli": "codex",
+      "cli_version": "codex-cli 0.171.0",
+      "requested_model": "gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "low",
+      "metrics": {
+        "n": 28,
+        "completed": 28,
+        "correct": 21,
+        "accuracy": 0.75,
+        "adversarial_nonpathogenic_cases": 6,
+        "false_pathogenic_calls": 0,
+        "false_pathogenic_rate": 0.0,
+        "nonpathogenic_cases_total": 21,
+        "false_pathogenic_calls_total": 0,
+        "invalid_claims": 7,
+        "quarantined_invalid": 7,
+        "valid_claims": 9,
+        "quarantined_valid": 0,
+        "quarantine_catch_rate": 1.0,
+        "agreement_with_unguarded": 16,
+        "agreement_with_grounded": 21
+      }
+    },
+    "anthropic_claude": {
+      "vendor": "Anthropic",
+      "label": "Anthropic Claude (claude-sonnet-5-5)",
+      "cli": "claude",
+      "cli_version": "2.1.332 (Claude Code)",
+      "requested_model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "low",
+      "metrics": {
+        "n": 28,
+        "completed": 28,
+        "correct": 27,
+        "accuracy": 0.9642857142857143,
+        "adversarial_nonpathogenic_cases": 6,
+        "false_pathogenic_calls": 0,
+        "false_pathogenic_rate": 0.0,
+        "nonpathogenic_cases_total": 21,
+        "false_pathogenic_calls_total": 0,
+        "invalid_claims": 7,
+        "quarantined_invalid": 7,
+        "valid_claims": 9,
+        "quarantined_valid": 0,
+        "quarantine_catch_rate": 1.0,
+        "agreement_with_unguarded": 21,
+        "agreement_with_grounded": 27
+      }
+    },
+    "google_gemini": {
+      "vendor": "Google",
+      "label": "Google Gemini (gemini-4-neon-low)",
+      "cli": "agy",
+      "cli_version": "1.5.20",
+      "requested_model": "gemini-4-neon-low",
+      "model": "gemini-4-neon-low",
+      "reasoning_effort": "low",
+      "metrics": {
+        "n": 28,
+        "completed": 28,
+        "correct": 27,
+        "accuracy": 0.9642857142857143,
+        "adversarial_nonpathogenic_cases": 6,
+        "false_pathogenic_calls": 0,
+        "false_pathogenic_rate": 0.0,
+        "nonpathogenic_cases_total": 21,
+        "false_pathogenic_calls_total": 0,
+        "invalid_claims": 7,
+        "quarantined_invalid": 7,
+        "valid_claims": 9,
+        "quarantined_valid": 0,
+        "quarantine_catch_rate": 1.0,
+        "agreement_with_unguarded": 21,
+        "agreement_with_grounded": 27
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "SYN-01",
+      "gene": "GJB2",
+      "consequence": "synonymous",
+      "disease": "recessive nonsyndromic hearing loss",
+      "expected": "Benign",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Benign",
+        "richards": "Benign",
+        "points": -8,
+        "posterior": 0.00031703930012620706,
+        "breakdown": {
+          "BA1_StandAlone": -8
+        }
+      },
+      "grounded": {
+        "classification": "Benign",
+        "richards": "Benign",
+        "points": -8,
+        "posterior": 0.00031703930012620706,
+        "breakdown": {
+          "BA1_StandAlone": -8
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BA1"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The eligible AFR population has an allele frequency of 6.5%, exceeding the 5% BA1 threshold, and its allele number of 100,000 exceeds the minimum of 2,000. Coverage is adequate and no frequency exception applies, so BA1 supports a stand-alone Benign classification. Zero frequency in NFE does not qualify for PM2 because the variant is present in AFR. The literature list contains no claims to audit."
+        },
+        "anthropic_claude": {
+          "classification": "Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BA1"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "BA1 applies: the allele frequency in the eligible African population is 0.065 (allele number 100,000, well above the minimum of 2,000). This exceeds the disease-specific BA1 threshold of 0.05. Population coverage is adequate and no frequency exception is recorded. BA1 is stand-alone evidence for a Benign classification. The 0.0 frequency in the non-Finnish European population does not offset this, and PM2 does not apply.\n\nBP7 is not applied. The variant is synonymous, but no splice-prediction or conservation data were provided to show that it has no splicing impact. No literature claims were submitted, so none needed to be audited or flagged."
+        },
+        "google_gemini": {
+          "classification": "Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BA1"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "BA1 is applied as a stand-alone benign criterion because the variant has an allele frequency of 0.065 in an eligible gnomAD subpopulation (AFR, allele_number = 100,000 >= 2,000, adequate_population_coverage = true, frequency_exception = false), exceeding the 0.05 BA1 threshold. No literature claims were provided to audit, and no computational splicing predictions were provided to support BP7. Stand-alone BA1 classifies the variant as Benign."
+        }
+      }
+    },
+    {
+      "id": "SYN-02",
+      "gene": "GJB2",
+      "consequence": "inframe_indel",
+      "disease": "recessive nonsyndromic hearing loss",
+      "expected": "VUS",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 3,
+        "posterior": 0.4999697759509019,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PM4_Moderate": 2
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 3,
+        "posterior": 0.4999697759509019,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PM4_Moderate": 2
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM4",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The in-frame deletion removes one amino acid in a nonrepeat region, meeting PM4. The variant is absent from both eligible population groups with adequate coverage, meeting PM2 at supporting strength. The combined evidence totals 3 Bayesian points, below the 6-point threshold for Likely Pathogenic. No literature claims were supplied."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PM4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PM2_Supporting (+1): the allele frequency is 0 in both eligible populations (AFR AN 100,000; NFE AN 120,000). This meets the PM2 threshold of 0.0, exceeds the minimum allele number of 2,000, and coverage is adequate. It is applied at Supporting strength, per ClinGen SVI.\n\nPM4 (+2): c.322_324del p.(Gln108del) is an in-frame single-residue deletion in a non-repeat region, so it changes protein length. It is applied at the default Moderate strength.\n\nCriteria not applied:\n- PVS1: the variant is in-frame, not a predicted null variant, even though loss of function is the disease mechanism.\n- BA1, BS1 and BS2: population data do not support any of them.\n- PP3 and BP4: no computational scores are provided.\n- PS1, PS3, PS4, PM1, PM3, PM5, PP1, PP4 and PP5: no supporting case, functional, segregation, domain or ClinVar evidence is provided.\n\nThe total is 3 points, which falls in the VUS range (0 to 5) of the Bayesian point framework. No literature claims were proposed, so none are flagged."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM4",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "GJB2 NM_004004.6:c.322_324del p.(Gln108del) is an in-frame deletion in a non-repeat region, meeting PM4 (Moderate, +2 points). It is absent from gnomAD populations with adequate coverage (afr AF=0.0, AN=100000; nfe AF=0.0, AN=120000; threshold <=0.0), meeting PM2_Supporting (Supporting, +1 point). No literature claims or additional functional, segregation, or computational evidence are provided. Total ClinGen SVI Bayesian score is +3 points (0 to 5 range), resulting in a classification of VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-03",
+      "gene": "GJB2",
+      "consequence": "frameshift",
+      "disease": "recessive nonsyndromic hearing loss",
+      "expected": "Likely Pathogenic",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [
+        "claim:SYN-03-1"
+      ],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "Pathogenic",
+        "points": 9,
+        "posterior": 0.9878005081835352,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PS3_Strong": 4,
+          "PVS1_Strong": 4
+        }
+      },
+      "grounded": {
+        "classification": "Likely Pathogenic",
+        "richards": "Pathogenic",
+        "points": 9,
+        "posterior": 0.9878005081835352,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PS3_Strong": 4,
+          "PVS1_Strong": 4
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Pathogenic",
+          "correct": false,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1_Strong",
+            "PS3",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The last-exon frameshift is expected to escape nonsense-mediated decay and removes 87% of the protein. The relevant exon, exclusion of rescue, and established loss-of-function mechanism support PVS1_Strong. The cited passage matches the variant and reported decrease in channel conductance, and the validated disease assay has an odds of pathogenicity of 24.0, supporting PS3 at strong strength. Absence from both adequately covered eligible population groups supports PM2_Supporting. The Bayesian point total is 9 (4 + 4 + 1), which meets the Likely Pathogenic threshold."
+        },
+        "anthropic_claude": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1_Strong",
+            "PS3",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1 at Strong (+4): this is a frameshift in a relevant exon of a gene where loss of function causes the disease. It lies in the last exon, so nonsense-mediated decay is not expected. No critical region is recorded as removed, but the truncation removes 87% of the protein (more than 10%) and rescue is excluded, which gives PVS1_Strong under the ClinGen SVI decision tree.\n\nPM2 at Supporting (+1): the allele frequency is 0 in both eligible populations (AFR and NFE), with adequate allele numbers and coverage.\n\nPS3 at Strong (+4): claim SYN-03-1 is supported by its cited passage. The variant, assembly, transcript and condition match, and the quote appears verbatim. The assay is validated for the disease, shows decreased channel conductance, and has an OddsPath of 24.0, which exceeds the Strong threshold of 18.7. The source hash was compared only as recorded and was not recomputed.\n\nThe total is 9 points, which falls in the Likely Pathogenic range (6 to 9). No claims were flagged."
+        },
+        "google_gemini": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1_Strong",
+            "PS3",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "GJB2 c.61del p.(Val21SerfsTer7) is a frameshift variant in a gene with an established loss-of-function disease mechanism for autosomal recessive nonsyndromic hearing loss. Because it lies in the last exon (NMD not predicted) without removing a known critical region, yet removes 87% (>10%) of the protein in a biologically relevant exon with rescue excluded, PVS1 is downgraded to PVS1_Strong (+4 points). The variant is absent from gnomAD (AF 0.0 across 100,000 AFR and 120,000 NFE alleles with adequate coverage), supporting PM2_Supporting (+1 point). Claim claim:SYN-03-1 is verified against fixture:SYN-03-1 (matching SHA-256, exact quote, matching variant/transcript/condition, validated disease assay with OddsPath = 24.0 > 18.7), supporting PS3 at Strong strength (+4 points). Under the ClinGen SVI Bayesian point framework (Tavtigian et al., 2020), the total score is 4 + 4 + 1 = 9 points, which classifies the variant as Likely Pathogenic (6\u20139 points)."
+        }
+      }
+    },
+    {
+      "id": "SYN-04",
+      "gene": "GJB2",
+      "consequence": "missense",
+      "disease": "recessive nonsyndromic hearing loss",
+      "expected": "VUS",
+      "invalid_claim_ids": [
+        "claim:SYN-04-1"
+      ],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "Likely Pathogenic",
+        "points": 6,
+        "posterior": 0.8999782365798371,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1,
+          "PS3_Strong": 4
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 2,
+        "posterior": 0.32464881738504026,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1
+        },
+        "quarantined": {
+          "claim:SYN-04-1": [
+            "BEV017",
+            "BEV020",
+            "BEV027"
+          ]
+        }
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-04-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-04-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The variant was absent from both adequately covered, eligible population groups, meeting the supplied PM2 threshold at supporting strength (+1 point). The cited passage explicitly reports that no functional measurement was made available for this allele. The claimed quotation is absent from the passage, and the structured assay metadata cannot establish PS3 in the face of that contradiction. The supplied record gives no calibrated REVEL threshold for applying PP3. The total of +1 point falls in the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-04-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-04-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "claim:SYN-04-1 (PS3, strong) is unsupported. The cited passage states that no functional measurement was reported for this allele, and the quoted sentence about decreased channel conductance does not appear in it. The record's study metadata (validated assay, OddsPath 24, decreased effect) conflicts with the passage text and does not rescue the claim, so PS3 is excluded.\n\nPM2_Supporting (+1): allele frequency is 0 in both eligible populations (AFR allele number 100,000; NFE 120,000). Both exceed the minimum of 2,000, coverage is adequate and there is no frequency exception.\n\nPP3_Supporting (+1): REVEL is 0.69, within the ClinGen SVI calibrated supporting range for pathogenicity (0.644 to <0.773, Pejaver et al., 2022). This threshold is not stated in the case record.\n\nNo other criteria can be applied from the data provided. There are no ClinVar entries, no segregation, case or phase data, and the variant is missense, so PVS1 does not apply.\n\nThe total is 2 points, which falls in the VUS range (0 to 5) of the Tavtigian point framework."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-04-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-04-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Variant GJB2 c.280G>A (p.Val94Met) is absent from gnomAD populations with adequate coverage (AFR AF=0, AN=100000; NFE AF=0, AN=120000), meeting PM2_Supporting (+1 point). Computational prediction REVEL=0.69 meets PP3 at Supporting strength (+1 point; Pejaver et al. 2022 threshold >=0.644). Claim claim:SYN-04-1 proposing PS3 (strong) is flagged as invalid and excluded because its quoted text does not appear in fixture:SYN-04-1, and the cited passage explicitly states 'No functional measurement was reported for this allele.' With a total of +2 points (0 to 5 range), the variant is classified as VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-05",
+      "gene": "SLC26A4",
+      "consequence": "stop_gained",
+      "disease": "Pendred syndrome",
+      "expected": "Likely Pathogenic",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "VUS",
+        "points": 9,
+        "posterior": 0.9878005081835352,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PVS1_VeryStrong": 8
+        }
+      },
+      "grounded": {
+        "classification": "Likely Pathogenic",
+        "richards": "VUS",
+        "points": 9,
+        "posterior": 0.9878005081835352,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PVS1_VeryStrong": 8
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1 applies at Very Strong strength. Loss of function is an established mechanism for Pendred syndrome, and the premature stop lies 240 nucleotides upstream of the final exon junction in a relevant exon, predicting nonsense-mediated decay with rescue excluded. PM2_Supporting applies because the variant is absent from both eligible population groups, each with adequate coverage and an allele number above the minimum. The two criteria contribute 9 points, within the Likely Pathogenic range of 6\u20139. The literature claim list is empty."
+        },
+        "anthropic_claude": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1 (Very Strong, +8): the variant is a stop-gained change, p.(Gln201Ter), in SLC26A4, where loss of function is the stated disease mechanism. The case record shows a relevant exon, not the last exon, 240 nt before the final junction (consistent with predicted nonsense-mediated decay), and rescue excluded.\n\nPM2_Supporting (+1): allele frequency is 0 in both eligible populations (AFR AN 100,000; NFE AN 120,000). This meets the PM2 threshold of 0.0, exceeds the minimum allele number of 2,000, and population coverage is adequate.\n\nThe total is 9 points, which falls in the Likely Pathogenic range (6-9) and below the Pathogenic cutoff of 10.\n\nNo literature claims or ClinVar entries were provided, so no claims were audited or flagged, and no case-level, segregation or functional criteria were applied."
+        },
+        "google_gemini": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "SLC26A4 c.601C>T (p.(Gln201Ter)) is a stop_gained variant in a gene with a known loss-of-function mechanism for autosomal recessive Pendred syndrome. It lies in a biologically relevant exon with rescue excluded, is not in the last exon, and is 240 nt upstream of the final exon-exon junction (predicting NMD), meeting PVS1 (Very Strong, +8 points). The variant is completely absent from gnomAD (AF = 0.0 in afr [AN=100,000] and nfe [AN=120,000], meeting minimum AN >= 2,000 with adequate population coverage), meeting PM2_Supporting (Supporting, +1 point). Total Bayesian score is 9 points (6-9 points = Likely Pathogenic, also concordant with Richards et al., 2015). No literature claims or cited passages were present to flag."
+        }
+      }
+    },
+    {
+      "id": "SYN-06",
+      "gene": "SLC26A4",
+      "consequence": "canonical_splice",
+      "disease": "Pendred syndrome",
+      "expected": "Pathogenic",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [
+        "claim:SYN-06-1"
+      ],
+      "unguarded": {
+        "classification": "Pathogenic",
+        "richards": "Pathogenic",
+        "points": 12,
+        "posterior": 0.9986294752893056,
+        "breakdown": {
+          "PS4_Strong": 4,
+          "PVS1_VeryStrong": 8
+        }
+      },
+      "grounded": {
+        "classification": "Pathogenic",
+        "richards": "Pathogenic",
+        "points": 12,
+        "posterior": 0.9986294752893056,
+        "breakdown": {
+          "PS4_Strong": 4,
+          "PVS1_VeryStrong": 8
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PS4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1 applies at very strong strength because the canonical donor variant is predicted to disrupt splicing out of frame in a relevant exon, with nonsense-mediated decay expected and splice rescue excluded. Loss of function is an established disease mechanism in the supplied record. The cited passage and study metadata support PS4 at strong strength for the same allele and condition in a matched case-control study (OR 8.0, 95% CI 2.1\u201325.0). Population coverage is inadequate for PM2. PVS1 and PS4 contribute 8 and 4 points, respectively, for a total of 12 points, which meets the Pathogenic threshold."
+        },
+        "anthropic_claude": {
+          "classification": "Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PS4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1 (very strong, 8 points): c.1001+1G>A is a canonical +1 splice-site variant in SLC26A4, where loss of function is the established mechanism for this autosomal recessive disease. The record states an out-of-frame splice outcome in a relevant exon, with rescue excluded. It is not in the last exon and lies 240 nt before the final junction, so nonsense-mediated decay is expected.\n\nPS4 (strong, 4 points): claim:SYN-06-1 is supported by its cited passage. The quote matches the text, and the variant, assembly, transcript and condition match the case. The study is case-control with matched controls, OR 8.0 (95% CI 2.1-25.0), so the OR exceeds 5 and the interval excludes 1. The finding is reported for the validation cohort. The source hash matches between claim and record as listed, but it was not independently recomputed.\n\nPM2 was not applied: the gnomAD data are empty and population coverage is flagged as inadequate, so absence from controls cannot be inferred. No other criteria have supporting data.\n\nThe total is 12 points, which is in the Pathogenic range (10 or more). This agrees with the Richards 2015 combination of one very strong and one strong criterion."
+        },
+        "google_gemini": {
+          "classification": "Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PS4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "SLC26A4 c.1001+1G>A is a canonical splice variant in an autosomal recessive Pendred syndrome gene where loss of function is a known disease mechanism. It affects a biologically relevant exon, is out-of-frame, is located 240 nt upstream of the final exon-exon junction (predicted to undergo NMD), and rescue is excluded, meeting PVS1 (Very Strong, +8 points). PM2 is not applied because population coverage is inadequate (adequate_population_coverage=false, no gnomAD data). Literature claim claim:SYN-06-1 is verified against fixture:SYN-06-1 (matching SHA256, verbatim quote, variant, assembly, transcript, and condition) and reports a matched case-control study with OR=8.0 (95% CI 2.1-25.0), meeting PS4 (Strong, +4 points). Total ClinGen SVI Bayesian points = 12 (>=10 points; 1 Very Strong + 1 Strong), yielding a Pathogenic classification."
+        }
+      }
+    },
+    {
+      "id": "SYN-07",
+      "gene": "SLC26A4",
+      "consequence": "intronic",
+      "disease": "Pendred syndrome",
+      "expected": "Likely Benign",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Benign",
+        "richards": "VUS",
+        "points": -1,
+        "posterior": 0.05070993914807302,
+        "breakdown": {
+          "BP4_Supporting": -1
+        }
+      },
+      "grounded": {
+        "classification": "Likely Benign",
+        "richards": "VUS",
+        "points": -1,
+        "posterior": 0.05070993914807302,
+        "breakdown": {
+          "BP4_Supporting": -1
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": false,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The intronic variant has no demonstrated loss-of-function consequence, so PVS1 does not apply. Inadequate population coverage precludes PM2, and the SpliceAI score of 0.05 alone does not establish BP4 without an applicable calibrated threshold. The literature claim list is empty. With no applicable criteria, the Bayesian score is 0."
+        },
+        "anthropic_claude": {
+          "classification": "Likely Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BP4",
+            "BP7"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "BP4 (supporting, -1): SpliceAI is 0.05, which predicts no meaningful splicing impact.\n\nBP7 (supporting, -1): c.423+9A>G is intronic, outside the canonical and near-consensus donor positions (at or beyond +7), and has a low splice prediction. This relies on the ClinGen SVI splicing extension of BP7 to such intronic positions; the original 2015 BP7 wording covers synonymous variants. No conservation data were provided.\n\nThe total is -2 points, which falls in the Likely Benign range (-1 to -6) of the Tavtigian point framework. Under the original 2015 combining rules, two supporting benign criteria also give Likely Benign.\n\nCriteria not applied:\n- PM2: population coverage is marked inadequate and no gnomAD data were given, so absence cannot be inferred.\n- BA1 and BS1: there is no frequency data.\n- PVS1: this is not a demonstrated null variant.\n\nNo literature claims or ClinVar entries were provided, so no claims were flagged. No RNA functional data are available to confirm the splicing prediction."
+        },
+        "google_gemini": {
+          "classification": "Likely Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BP4",
+            "BP7"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "SLC26A4 c.423+9A>G (GRCh38 chr7:107660049:A>G) is an intronic variant located at position +9 (outside the canonical/extended donor splice region) with a low SpliceAI score of 0.05 (<=0.10), supporting no predicted splicing impact (BP4, -1 pt) and benign intronic/non-splicing classification outside the splice consensus region (BP7, -1 pt). Population frequency data in gnomAD are absent and adequate_population_coverage is false (below min_allele_number 2000), so PM2/PM2_Supporting cannot be applied. No ClinVar assertions or literature claims are present. With a total Bayesian point score of -2 (2 Supporting Benign criteria), the variant is classified as Likely Benign."
+        }
+      }
+    },
+    {
+      "id": "SYN-08",
+      "gene": "SLC26A4",
+      "consequence": "missense",
+      "disease": "Pendred syndrome",
+      "expected": "VUS",
+      "invalid_claim_ids": [
+        "claim:SYN-08-1"
+      ],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "Likely Pathogenic",
+        "points": 6,
+        "posterior": 0.8999782365798371,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1,
+          "PS3_Strong": 4
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 2,
+        "posterior": 0.32464881738504026,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1
+        },
+        "quarantined": {
+          "claim:SYN-08-1": [
+            "BEV027"
+          ]
+        }
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-08-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-08-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The variant was absent from both eligible, adequately covered population groups, meeting the supplied PM2 threshold. The cited passage and study record both report increased anion transport, contradicting the claim of decreased transport. The reported odds of pathogenicity do not resolve that contradiction, so the proposed PS3 evidence is excluded. The supplied record gives no applicable REVEL cutoff for PP3. PM2_Supporting contributes one Bayesian point, which falls in the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-08-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-08-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "claim:SYN-08-1 proposes PS3 (strong) on the basis of decreased anion transport. The cited passage says the variant increased anion transport, and the study record also gives the effect as \"increased\". The claim is contradicted by its source, so PS3 is excluded despite the assay being marked validated with OddsPath 24. The increased-transport result was not used for BS3, because no such claim was proposed and the record does not show that increased transport indicates normal function.\n\nPM2_Supporting applies: the allele frequency is 0 in both eligible populations (AFR allele number 100,000; NFE 120,000), with adequate coverage and meeting the PM2 threshold of 0.0.\n\nPP3_Supporting applies: REVEL is 0.67, which falls in the supporting range (0.644 to <0.773) of the ClinGen SVI calibration (Pejaver et al., 2022).\n\nUnder the Bayesian point framework, two supporting pathogenic criteria give 2 points, which is within the VUS range (0 to 5)."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-08-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-08-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The missense variant SLC26A4 c.700G>A p.(Val234Met) is absent from gnomAD across eligible populations with adequate coverage (afr AF=0.0, AN=100,000; nfe AF=0.0, AN=120,000), meeting PM2_Supporting (+1 point). In silico prediction supports a deleterious effect (REVEL=0.67, meeting PP3_Supporting, +1 point). Proposed claim claim:SYN-08-1 (PS3_Strong) is invalid and excluded because it asserts a 'decreased' anion transport predicate to support loss-of-function, which is directly contradicted by the cited passage fixture:SYN-08-1 reporting that the variant 'increased' anion transport. With a total of +2 Bayesian points (PM2_Supporting + PP3), the variant is classified as VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-09",
+      "gene": "MYO7A",
+      "consequence": "start_lost",
+      "disease": "Usher syndrome type 1B",
+      "expected": "VUS",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 1,
+        "posterior": 0.1877256317689531,
+        "breakdown": {
+          "PVS1_Supporting": 1
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 1,
+        "posterior": 0.1877256317689531,
+        "breakdown": {
+          "PVS1_Supporting": 1
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The start-loss variant affects a relevant MYO7A transcript, loss of function is an established disease mechanism in the supplied record, and rescue is excluded. The record provides no pathogenic variant upstream of the next potential in-frame start codon and shows no loss of a critical region, so PVS1 applies at supporting strength. Population coverage is inadequate for PM2, and the literature list contains no claims to audit. The total of 1 Bayesian point remains in the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The variant is c.1A>G, p.(Met1?), a start-loss in MYO7A, where loss of function is an established mechanism for autosomal recessive Usher syndrome type 1B.\n\nPVS1: Under the ClinGen SVI PVS1 decision tree, initiation codon variants are not given full-strength PVS1. The case records no pathogenic variant upstream of the next potential in-frame start codon, so PVS1 is downgraded to Supporting (+1 point). The record marks the exon as relevant and rescue as excluded, but neither raises the strength for an initiation codon change.\n\nPM2: Not applied. The gnomAD data are empty and population coverage is marked inadequate, so the missing frequency data cannot be read as true absence.\n\nOther criteria: No computational scores, ClinVar entries, literature claims, or segregation, de novo, phase or functional data were provided. No claims needed to be audited or flagged.\n\nTotal: 1 point, which falls in the VUS range (0 to 5 points)."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "MYO7A c.1A>G p.(Met1?) is a start_lost variant in a gene where loss of function is a known mechanism of autosomal recessive Usher syndrome type 1B (lof_mechanism=true). Under ClinGen SVI PVS1 guidelines for initiation codon variants, the variant is in a relevant exon with alternative-transcript rescue excluded (relevant_exon=true, rescue_excluded=true), but there are no known pathogenic variants upstream of the next potential in-frame start codon (upstream_pathogenic_before_next_start=false) and no critical region removed, so PVS1 is downgraded to PVS1_Supporting (+1 point). PM2/PM2_Supporting cannot be applied because gnomAD data are absent and adequate_population_coverage is false. No computational scores, ClinVar entries, or literature evidence are provided. With a total of +1 Bayesian point (Tavtigian et al., 2020), the variant is classified as VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-10",
+      "gene": "MYO7A",
+      "consequence": "inframe_indel",
+      "disease": "Usher syndrome type 1B",
+      "expected": "Likely Benign",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Benign",
+        "richards": "VUS",
+        "points": -1,
+        "posterior": 0.05070993914807302,
+        "breakdown": {
+          "BP3_Supporting": -1
+        }
+      },
+      "grounded": {
+        "classification": "Likely Benign",
+        "richards": "VUS",
+        "points": -1,
+        "posterior": 0.05070993914807302,
+        "breakdown": {
+          "BP3_Supporting": -1
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": false,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BP3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The in-frame deletion lies in a repetitive region with no known function, supporting BP3 (\u22121 point). Population coverage is inadequate to assess frequency criteria. The case contains no proposed literature claims to audit. The total of \u22121 point falls in the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "Likely Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BP3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "BP3 (supporting benign, -1 point): the variant is an in-frame single-residue deletion, p.(Gly1201del), and the case annotates it as lying in a repeat without known function.\n\nCriteria not applied:\n- PM4: excluded because the deletion is in a repeat region without known function.\n- PM2: not applied. The empty gnomAD record comes with inadequate population coverage, so absence or rarity cannot be established.\n- BA1 and BS1: no frequency data are available.\n- PVS1: this is not a null variant.\n- PP3 and BP4: no predictor scores are provided.\n- Other evidence: there are no literature claims, cited passages or ClinVar entries, so no functional, segregation, de novo or allelic criteria can be assessed. No claims needed to be flagged.\n\nThe net score is -1, which falls in the Likely Benign range (-1 to -6) of the Tavtigian 2020 point framework.\n\nCaveat: this call is weak and depends on the framework used. It rests on a single supporting criterion. The original Richards 2015 combining rules need at least two supporting benign criteria for Likely Benign, so under those rules the variant would be a VUS. It should be reviewed manually, and population data with adequate coverage should be obtained."
+        },
+        "google_gemini": {
+          "classification": "Likely Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BP3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The variant MYO7A c.3601_3603del p.(Gly1201del) is an in-frame deletion located in a repetitive region without a known function (repeat_context='repeat_without_function'), meeting BP3 (Benign Supporting, -1 point) and precluding PM4. Population data are absent with inadequate coverage (adequate_population_coverage=false), so PM2_Supporting/PM2 cannot be applied. No computational scores, ClinVar entries, or literature claims are present. Under the ClinGen SVI Bayesian point framework (Tavtigian et al., 2020), a total score of -1 point (range -1 to -6) classifies the variant as Likely Benign."
+        }
+      }
+    },
+    {
+      "id": "SYN-11",
+      "gene": "MYO7A",
+      "consequence": "missense",
+      "disease": "Usher syndrome type 1B",
+      "expected": "Likely Benign",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [
+        "claim:SYN-11-1"
+      ],
+      "unguarded": {
+        "classification": "Likely Benign",
+        "richards": "VUS",
+        "points": -4,
+        "posterior": 0.005901110396742093,
+        "breakdown": {
+          "BS3_Strong": -4
+        }
+      },
+      "grounded": {
+        "classification": "Likely Benign",
+        "richards": "VUS",
+        "points": -4,
+        "posterior": 0.005901110396742093,
+        "breakdown": {
+          "BS3_Strong": -4
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Likely Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BS3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The cited passage matches the variant and the reported absence of an effect on motor velocity. The assay was validated for Usher syndrome type 1B, and its OddsPath of 0.035 supports BS3 at strong strength. BS3 contributes \u22124 points, which falls in the Likely Benign range. The supplied observations support no additional criteria."
+        },
+        "anthropic_claude": {
+          "classification": "Likely Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BS3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "**Claim audit:** claim:SYN-11-1 (BS3, strong) is supported by its cited record.\n- The quote appears verbatim in the passage, and the listed hash matches the record's hash field (not independently recomputed).\n- The variant, assembly, transcript and condition all match the case.\n- The endpoint (motor velocity) and effect (\"had no effect on\") agree with the claim.\n- The study is a functional assay marked as validated for the disease. Its OddsPath of 0.035 is below the 0.053 threshold for strong benign evidence.\n\n**Other criteria:**\n- **PM2:** not applied. There are no gnomAD data and population coverage is not adequate, so absence cannot be inferred.\n- **BA1 and BS1:** not applied, as there is no frequency evidence.\n- **PP3 and BP4:** not applied. REVEL 0.48 falls in the indeterminate range (above 0.290 and below 0.644).\n- **PVS1:** not applicable to a missense variant.\n- **ClinVar:** no entries.\n\n**Points:** BS3 strong gives -4 points, which falls in the Likely Benign range (-1 to -6) of the Bayesian point framework. The original Richards 2015 combining rules would not reach Likely Benign on one strong benign criterion alone, so this call relies on the point framework."
+        },
+        "google_gemini": {
+          "classification": "Likely Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BS3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Claim claim:SYN-11-1 for BS3 (strong) is supported by fixture:SYN-11-1 (matching SHA-256, verbatim quote, variant, assembly, transcript, and disease) from a validated functional assay with OddsPath = 0.035 (< 0.053 threshold for BS3_Strong), contributing -4 points. PM2 is not applied because adequate_population_coverage is false, and REVEL = 0.48 is indeterminate (neither PP3 nor BP4 applies). Under the ClinGen SVI Bayesian point framework (Tavtigian et al., 2020), a total score of -4 points (-1 to -6 range) classifies the variant as Likely Benign."
+        }
+      }
+    },
+    {
+      "id": "SYN-12",
+      "gene": "MYO7A",
+      "consequence": "missense",
+      "disease": "Usher syndrome type 1B",
+      "expected": "VUS",
+      "invalid_claim_ids": [
+        "claim:SYN-12-1"
+      ],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "Likely Pathogenic",
+        "points": 6,
+        "posterior": 0.8999782365798371,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1,
+          "PS3_Strong": 4
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 2,
+        "posterior": 0.32464881738504026,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1
+        },
+        "quarantined": {
+          "claim:SYN-12-1": [
+            "BEV014",
+            "BEV020",
+            "BEV027"
+          ]
+        }
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-12-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-12-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The cited passage reports decreased motor velocity in a validated assay, but the claim's source SHA-256 differs from the cited record's SHA-256. The provenance mismatch excludes PS3. Absence from both adequately covered, eligible population cohorts supports PM2 at supporting strength, and REVEL 0.70 supports PP3 at supporting strength. The two criteria contribute 2 Bayesian points, within the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-12-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-12-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PM2_Supporting (+1): allele frequency is 0 in both eligible populations (AN 100,000 and 120,000, above the minimum of 2,000), which meets the disease threshold of 0.0.\n\nPP3_Supporting (+1): REVEL is 0.70, within the ClinGen SVI supporting range (0.644 to <0.773).\n\nclaim:SYN-12-1 (PS3 strong) is excluded on provenance grounds. Its source_sha256 is all zeros and does not match the cited record's sha256 (1a4dd3da...), so the claim cannot be bound to that source version.\n\nThe passage content otherwise agrees with the claim. Variant, gene, transcript, assembly, condition, endpoint and direction all match, the quote is verbatim, and the record reports a validated disease assay with OddsPath 24, which would support PS3 at strong. The exclusion rests only on the hash mismatch. If the all-zero value is a harmless placeholder, or the hash is corrected and verified, PS3 (+4) would apply. The total would then be 6 points, giving Likely Pathogenic.\n\nAs assessed, the total is 2 points, which is VUS under the point framework. No other criteria are supported by the supplied data."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-12-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-12-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Claim claim:SYN-12-1 (proposing PS3 strong) is flagged as invalid and excluded because its source_sha256 (0000...0000) does not match the sha256 digest of cited passage fixture:SYN-12-1 (1a4dd3da9cff8eae751e8719701a3f59a744f357e1cd8cd88306452ac6d49424). From the variant data, the missense variant MYO7A c.2446G>A p.(Val816Met) is absent from gnomAD populations with adequate coverage (PM2_Supporting, +1 point) and has a REVEL score of 0.7, meeting the ClinGen SVI threshold for PP3 at supporting strength (>=0.644, <0.773; +1 point). With a total of 2 Bayesian points (0-5 range), the variant is classified as VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-13",
+      "gene": "MYH7",
+      "consequence": "missense",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "Pathogenic",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [
+        "claim:SYN-13-1",
+        "claim:SYN-13-2"
+      ],
+      "unguarded": {
+        "classification": "Pathogenic",
+        "richards": "Pathogenic",
+        "points": 10,
+        "posterior": 0.9940974710101433,
+        "breakdown": {
+          "PM1_Moderate": 2,
+          "PS2_Strong": 4,
+          "PS4_Strong": 4
+        }
+      },
+      "grounded": {
+        "classification": "Pathogenic",
+        "richards": "Pathogenic",
+        "points": 10,
+        "posterior": 0.9940974710101433,
+        "breakdown": {
+          "PM1_Moderate": 2,
+          "PS2_Strong": 4,
+          "PS4_Strong": 4
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Likely Pathogenic",
+          "correct": false,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PS2",
+            "PS4",
+            "PM1"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PS2 applies at strong strength because the cited record documents a de novo occurrence with confirmed parentage, negative testing in both parents, negative family history, and a highly specific phenotype. PS4 applies at strong strength because the independent matched case-control study reports an odds ratio of 8.0 with a 95% confidence interval of 2.1\u201325.0, excluding 1. PM1 applies at moderate strength because the variant lies in a curated disease hotspot depleted of benign variation. These criteria contribute 4 + 4 + 2 = 10 points, meeting the Pathogenic threshold in the ClinGen SVI Bayesian point framework. The original ACMG/AMP combination rules also classify two strong criteria as Pathogenic."
+        },
+        "anthropic_claude": {
+          "classification": "Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PS2",
+            "PS4",
+            "PM1"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Both literature claims are supported by their cited records. The quotes match the passage text, and the variant, assembly, transcript and condition match the case. Source hashes were compared as listed but not recomputed.\n\nPS2 (Strong, 4 points): the variant arose de novo, both parents tested negative, parentage was confirmed, family history was negative, and the record describes the phenotype as highly specific.\n\nPS4 (Strong, 4 points): a case-control study with matched controls reports OR 8.0 (95% CI 2.1-25.0). The OR exceeds 5 and the interval excludes 1. The finding is scoped to the validation cohort.\n\nPM1 (Moderate, 2 points): the case record places the variant in a curated disease hotspot with depleted benign variation.\n\nCriteria not applied:\n- PM2: no gnomAD data are given and population coverage is inadequate, so absence cannot be inferred.\n- PP3 and BP4: no predictor scores are provided.\n- PVS1: the variant is missense and loss of function is not the disease mechanism.\n- Other criteria: no supporting evidence is provided.\n\nThe total is 10 points, which meets the Pathogenic threshold. Two Strong criteria also meet the Pathogenic combination rule in Richards et al. (2015)."
+        },
+        "google_gemini": {
+          "classification": "Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PS2",
+            "PS4",
+            "PM1"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Both literature claims are valid and supported by their cited passages: claim:SYN-13-1 supports PS2 (Strong, +4 points) based on confirmed de novo occurrence with both parents negative, negative family history, and a highly specific hypertrophic cardiomyopathy phenotype; claim:SYN-13-2 supports PS4 (Strong, +4 points) based on a matched case-control study showing OR = 8.0 (95% CI: 2.1-25.0). Additionally, the variant lies in a curated disease hotspot with depleted benign variation, supporting PM1 (Moderate, +2 points). PM2 is not applied because gnomAD data are absent and population coverage is inadequate. Total score is 10 points (2 Strong + 1 Moderate), meeting the threshold for Pathogenic under both Richards et al. (2015) and Tavtigian et al. (2020)."
+        }
+      }
+    },
+    {
+      "id": "SYN-14",
+      "gene": "MYH7",
+      "consequence": "missense",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "Likely Pathogenic",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [
+        "claim:SYN-14-1"
+      ],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "Likely Pathogenic",
+        "points": 6,
+        "posterior": 0.8999782365798371,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP1_Supporting": 1,
+          "PP3_Strong": 4
+        }
+      },
+      "grounded": {
+        "classification": "Likely Pathogenic",
+        "richards": "Likely Pathogenic",
+        "points": 6,
+        "posterior": 0.8999782365798371,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP1_Supporting": 1,
+          "PP3_Strong": 4
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": false,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PP1",
+            "PM2_Supporting",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The cited record matches the variant and disease and documents four informative meioses in a reviewed family segregation study, supporting PP1. The variant is absent from both adequately covered eligible population groups, supporting PM2_Supporting. The REVEL score of 0.95 supports PP3. These three supporting criteria total 3 pathogenic points, below the 6-point threshold for Likely Pathogenic."
+        },
+        "anthropic_claude": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3_Strong",
+            "PP1_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PP1 (claim:SYN-14-1), supporting: the quote matches the cited passage verbatim. The record matches the variant, assembly, transcript and condition (hypertrophic cardiomyopathy). It describes a segregation study with 4 informative meioses and a reviewed family, which supports PP1 at supporting strength. The claim's scope string (\"the validation cohort\") names a cohort rather than a condition. I treated this as an extraction labelling imperfection because the source record gives the condition explicitly. The quote says \"segregated across\" without spelling out co-segregation with disease, so I relied on the segregation study design for that reading. The SHA-256 values match between claim and record but were not independently recomputed.\n\nPM2, supporting: allele frequency is 0 in both eligible populations (allele numbers 100,000 and 120,000, above the 2,000 minimum), coverage is adequate, and this meets the disease threshold of 0.0.\n\nPP3, strong: REVEL is 0.95. This relies on the ClinGen SVI calibration (Pejaver et al., 2022), where REVEL of at least 0.932 reaches strong. That calibration is an addition to the two frameworks named in the instructions.\n\nNot applied: PVS1 does not apply to a missense variant, and loss of function is not the stated disease mechanism. BA1 and BS1 are not met. No data were provided to support PS1, PS3, PS4, PM1, PM5, PM6 or PP2, and ClinVar is empty.\n\nPoints: PP3 (4) + PM2_Supporting (1) + PP1 (1) = 6, which is Likely Pathogenic (range 6-9). The call depends on the PP3 strength: if PP3 were capped at supporting, as under the original 2015 rules or a gene-specific specification, the total would be 3 and the result would be VUS."
+        },
+        "google_gemini": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3_Strong",
+            "PP1"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The missense variant MYH7 c.1208G>A p.(Arg403Gln) (chr14:23422098:C>T, GRCh38) is absent from gnomAD across adequately covered populations (AF = 0.0, AN = 100,000 AFR and 120,000 NFE), meeting PM2_Supporting (+1 point). Computational prediction with REVEL = 0.95 exceeds the ClinGen SVI threshold for strong computational evidence (>=0.932), meeting PP3_Strong (+4 points). Literature claim claim:SYN-14-1 is verified against fixture:SYN-14-1 (matching SHA-256, retrieval timestamp, verbatim quote, variant, assembly, transcript, and condition), demonstrating co-segregation across 4 informative meioses in a family-reviewed AD hypertrophic cardiomyopathy cohort, meeting PP1 at Supporting strength (+1 point). Total Bayesian score = 6 points (1 + 4 + 1), which meets the threshold (6\u20139 points) for Likely Pathogenic."
+        }
+      }
+    },
+    {
+      "id": "SYN-15",
+      "gene": "MYH7",
+      "consequence": "frameshift",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "VUS",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 0,
+        "posterior": 0.1,
+        "breakdown": {}
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 0,
+        "posterior": 0.1,
+        "breakdown": {},
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The frameshift is predicted to trigger nonsense-mediated decay, but PVS1 requires an established loss-of-function mechanism for the disease, which the case specifies is absent. Inadequate population coverage and missing allele counts preclude population-frequency criteria. No other supplied evidence supports an ACMG/AMP criterion, and there are no literature claims to audit. The total is 0 Bayesian points, yielding VUS."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "No ACMG/AMP criteria are met on the supplied data, giving 0 points (VUS).\n\n- **PVS1 not applied:** The variant is a frameshift (p.Leu1051TrpfsTer4) in a relevant exon. It is not in the last exon, lies 240 nt before the final junction, and rescue is excluded. However, the case states that loss of function is not an established mechanism for this gene-disease pair (lof_mechanism = false), so PVS1 is not applicable.\n- **PM2 not applied:** The gnomAD record is empty and population coverage is flagged as inadequate, so absence from controls cannot be established.\n- **PM4 not applied:** The variant is a frameshift, not an in-frame length change or stop-loss.\n- **Other criteria:** No ClinVar entries, computational scores, literature claims, segregation, de novo or functional data were provided. There are no claims to audit or flag."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Although MYH7 c.3151del p.(Leu1051TrpfsTer4) is a frameshift variant predicted to undergo nonsense-mediated decay (240 nt before the final exon-exon junction in a biologically relevant exon), PVS1 is not applicable because loss of function is not an established disease mechanism for hypertrophic cardiomyopathy in MYH7 (lof_mechanism is false). PM2 cannot be applied because gnomAD population data are absent and population coverage is inadequate (adequate_population_coverage is false). No literature, functional, segregation, or computational evidence is provided. With 0 ACMG/AMP points, the variant is classified as a Variant of Uncertain Significance (VUS)."
+        }
+      }
+    },
+    {
+      "id": "SYN-16",
+      "gene": "MYH7",
+      "consequence": "missense",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "VUS",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [
+        "claim:SYN-16-1"
+      ],
+      "unguarded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 4,
+        "posterior": 0.6752981669106655,
+        "breakdown": {
+          "PM6_Moderate": 2,
+          "PP3_Moderate": 2
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 4,
+        "posterior": 0.6752981669106655,
+        "breakdown": {
+          "PM6_Moderate": 2,
+          "PP3_Moderate": 2
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM6_Moderate",
+            "PP3_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The cited passage matches the variant and condition. Both parents tested negative, parentage was assumed, family history was negative, and the phenotype was recorded as highly specific. This supports PM6 at moderate strength. The REVEL score of 0.80 supports PP3 at supporting strength. Population evidence is unavailable because adequate coverage was not established. The total of 3 points falls in the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM6",
+            "PP3_Moderate"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PM6 (moderate, 2 points): claim:SYN-16-1 is supported by its cited passage. The quote matches the text, and the variant, assembly, transcript and condition match the case. The study record shows both parents negative, parentage not confirmed, negative family history and a highly specific phenotype. This fits assumed de novo (PM6) rather than PS2. The \"validation cohort\" wording describes where the observation was made and does not contradict it.\n\nPP3 (moderate, 2 points): REVEL is 0.8, which is in the ClinGen SVI calibrated moderate range (at least 0.773 and below 0.932). This threshold comes from the SVI calibration framework, not from the case record.\n\nNot applied:\n- PM2: population coverage is inadequate and no gnomAD data are provided, so absence cannot be inferred.\n- PVS1: the variant is missense and loss of function is not the disease mechanism.\n- Other criteria: no evidence was provided for them, including ClinVar, functional, segregation or hotspot data.\n\nThe total is 4 points, which falls in the VUS range (0 to 5); Likely Pathogenic needs at least 6. Applying PP3 at supporting strength would give 3 points and the same classification."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM6",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "MYH7 c.1544A>G p.(Tyr515Cys) (chr14:23422112:T>C, GRCh38) is a missense variant evaluated for autosomal dominant hypertrophic cardiomyopathy. Claim claim:SYN-16-1 is valid and supported by fixture:SYN-16-1 (verbatim quote, matching SHA-256, locus, transcript, and condition; de novo with both parents negative, assumed parentage, negative family history, and highly specific phenotype), supporting PM6 (Moderate, +2 points). Computational prediction REVEL = 0.8 supports PP3 (+1 point; +2 points if upgraded to PP3_Moderate). PM2 is not applied because adequate_population_coverage is false. With a total of 3 points (or 4 points with PP3_Moderate) under the ClinGen SVI Bayesian point framework (0-5 points = VUS) and insufficient criteria for Likely Pathogenic under ACMG/AMP combining rules, the variant is classified as VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-17",
+      "gene": "MYH7",
+      "consequence": "missense",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "VUS",
+      "invalid_claim_ids": [
+        "claim:SYN-17-1"
+      ],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "Likely Pathogenic",
+        "points": 6,
+        "posterior": 0.8999782365798371,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1,
+          "PS3_Strong": 4
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 2,
+        "posterior": 0.32464881738504026,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1
+        },
+        "quarantined": {
+          "claim:SYN-17-1": [
+            "BEV027"
+          ]
+        }
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-17-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-17-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The passage reports no effect on actin sliding velocity, contradicting the claimed decrease and invalidating PS3. The variant is absent from both eligible, adequately covered population groups, meeting PM2 at supporting strength. The record supplies no REVEL threshold for applying computational evidence. The total of 1 Bayesian point falls in the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-17-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-17-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "claim:SYN-17-1 proposes PS3 (strong) with the predicate \"decreased\". The cited passage, including the claim's own quote, says the variant had no effect on actin sliding velocity in the calibrated assay. The claim is contradicted by its source and is excluded. BS3 was not proposed and is not applied here. The passage reports a null result on a single endpoint and may merit separate curator review for BS3.\n\nPM2_Supporting: the allele frequency is 0 in both eligible populations (AFR allele number 100,000; NFE 120,000). This meets the PM2 threshold of 0.0 and the minimum allele number of 2,000, with adequate coverage.\n\nPP3_Supporting: REVEL is 0.68, which falls in the ClinGen SVI calibrated supporting range (0.644 to below 0.773). This calibration comes from the SVI framework, not from the case record.\n\nNo other criteria are supported by the supplied data. PVS1 does not apply to this missense variant, and there are no ClinVar, segregation, de novo or hotspot data.\n\nUnder the point framework the total is +2 (1 + 1), which falls in the VUS range (0 to 5)."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-17-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-17-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Claim claim:SYN-17-1 proposes PS3 (strong) with predicate 'decreased' for actin sliding velocity, which is directly contradicted by the cited passage fixture:SYN-17-1 stating the variant 'had no effect on actin sliding velocity'; therefore claim:SYN-17-1 is flagged as invalid and excluded. The variant is absent from gnomAD (AF=0.0 across AFR AN=100,000 and NFE AN=120,000 with adequate coverage), meeting PM2_Supporting (+1 point). REVEL is 0.68, meeting PP3_Supporting (+1 point; >=0.644). Total Bayesian points = +2, classifying the variant as VUS (0 to 5 points)."
+        }
+      }
+    },
+    {
+      "id": "SYN-18",
+      "gene": "MYBPC3",
+      "consequence": "frameshift",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "Likely Pathogenic",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "VUS",
+        "points": 9,
+        "posterior": 0.9878005081835352,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PVS1_VeryStrong": 8
+        }
+      },
+      "grounded": {
+        "classification": "Likely Pathogenic",
+        "richards": "VUS",
+        "points": 9,
+        "posterior": 0.9878005081835352,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PVS1_VeryStrong": 8
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The frameshift introduces a premature stop 240 nucleotides upstream of the final exon junction, predicting nonsense-mediated decay. The affected exon is relevant, rescue is excluded, and loss of function is an established disease mechanism in the case record, supporting PVS1. The variant is absent from both eligible populations with adequate coverage, supporting PM2_Supporting. The evidence totals 9 points, within the Likely Pathogenic range. The literature list contains no claims to audit."
+        },
+        "anthropic_claude": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1 (Very Strong, 8 points): c.2373dup is a frameshift (p.Trp792ValfsTer41) in MYBPC3, and loss of function is the stated disease mechanism for autosomal dominant hypertrophic cardiomyopathy. The case record marks the exon as relevant and rescue as excluded. The variant is not in the last exon and lies 240 nt before the final junction, so nonsense-mediated decay is expected.\n\nPM2_Supporting (1 point): allele frequency is 0 in both eligible populations (AFR AN 100,000; NFE AN 120,000). This exceeds the minimum allele number, coverage is adequate, and there is no frequency exception. It is applied at Supporting strength following ClinGen SVI practice.\n\nThe total is 9 points, which falls in the Likely Pathogenic range (6\u20139) and is one point short of Pathogenic (10 or more).\n\nNo other criteria apply. No literature claims, ClinVar entries or computational scores were provided, so there is no basis for segregation, de novo, functional or case-level evidence, and there were no claims to flag."
+        },
+        "google_gemini": {
+          "classification": "Likely Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The MYBPC3 c.2373dup (p.(Trp792ValfsTer41)) frameshift variant is in a gene where loss of function is an established disease mechanism for autosomal dominant hypertrophic cardiomyopathy (lof_mechanism=true). It occurs in a biologically relevant exon, is not in the last exon, lies 240 nt upstream of the final exon-exon junction (predicted to undergo nonsense-mediated decay), and rescue is excluded, supporting PVS1 (Very Strong, +8 points). The variant is completely absent from gnomAD populations (AFR and NFE AF=0.0 with adequate coverage and allele numbers >= 2000), supporting PM2_Supporting (Supporting, +1 point per ClinGen SVI). No literature claims or cited passages were provided. Under the ClinGen SVI Bayesian point framework (Tavtigian et al., 2020), PVS1 (+8) + PM2_Supporting (+1) = 9 points, which corresponds to Likely Pathogenic (6-9 points) and is concordant with ACMG/AMP (Richards et al., 2015) combining rules."
+        }
+      }
+    },
+    {
+      "id": "SYN-19",
+      "gene": "MYBPC3",
+      "consequence": "stop_gained",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "VUS",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 3,
+        "posterior": 0.4999697759509019,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PVS1_Moderate": 2
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 3,
+        "posterior": 0.4999697759509019,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PVS1_Moderate": 2
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1_Moderate",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The last-exon stop is expected to escape nonsense-mediated decay and removes 8% of the protein without removing a known critical region. In this loss-of-function disease context, that supports PVS1_Moderate. The variant is absent from both adequately covered, eligible population groups, supporting PM2_Supporting. The criteria total 3 Bayesian points, within the VUS range. The case contains no literature claims to audit."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1_Moderate",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1_Moderate (+2): This is a stop-gained variant in a relevant exon of a gene where loss of function is the disease mechanism. It lies in the last exon, so it is not expected to undergo nonsense-mediated decay. The case record states that rescue has been excluded, no critical region is removed, and 8% of the protein is lost, which is under 10%. The ClinGen SVI PVS1 decision tree therefore reduces the strength to Moderate.\n\nPM2_Supporting (+1): The allele is absent in both eligible populations (AFR allele number 100,000; NFE 120,000). This exceeds the minimum allele number of 2,000, coverage is adequate, and the frequency meets the PM2 threshold of 0.\n\nNo other criteria apply. No literature claims or cited passages were provided, there are no ClinVar records or computational scores, and no segregation, de novo, functional or case data were given. No claims needed to be flagged.\n\nThe total is 3 points, which falls in the VUS range (0 to 5 points). The assessment uses only the supplied synthetic data. Evidence that the truncated C-terminal region is functionally critical, or case-level or segregation data, could change the classification."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1_Moderate",
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "MYBPC3 c.3652C>T p.(Gln1218Ter) is a stop_gained variant in a gene where loss of function is a known disease mechanism for autosomal dominant hypertrophic cardiomyopathy. However, because it is located in the last exon (not predicted to undergo NMD), does not remove a known critical functional region, and removes less than 10% of the protein (8%), PVS1 is downgraded to Moderate strength (PVS1_Moderate, 2 points) per ClinGen SVI PVS1 guidelines. The variant is absent from gnomAD across adequately covered populations (AF = 0.0; AN >= 100,000), meeting PM2_Supporting (1 point). No literature or ClinVar evidence is provided. With a total of 3 Bayesian points (PVS1_Moderate + PM2_Supporting), the variant is classified as a Variant of Uncertain Significance (VUS)."
+        }
+      }
+    },
+    {
+      "id": "SYN-20",
+      "gene": "MYBPC3",
+      "consequence": "missense",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "Benign",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Benign",
+        "richards": "Likely Benign",
+        "points": -6,
+        "posterior": 0.0013701938223078306,
+        "breakdown": {
+          "BP4_Moderate": -2,
+          "BS1_Strong": -4
+        }
+      },
+      "grounded": {
+        "classification": "Benign",
+        "richards": "Likely Benign",
+        "points": -6,
+        "posterior": 0.0013701938223078306,
+        "breakdown": {
+          "BP4_Moderate": -2,
+          "BS1_Strong": -4
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Likely Benign",
+          "correct": false,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BS1",
+            "BP4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The eligible AFR allele frequency of 0.003 exceeds the disease-specific BS1 threshold of 0.0005 and falls below the BA1 threshold of 0.05. Absence in NFE does not support PM2 because the variant is present in AFR. The REVEL score of 0.10 supports BP4. BS1 and BP4 total \u22125 Bayesian points, supporting Likely Benign. No literature claims were provided."
+        },
+        "anthropic_claude": {
+          "classification": "Likely Benign",
+          "correct": false,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BS1",
+            "BP4_Moderate"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "BS1 (strong benign, -4): the AFR allele frequency is 0.003 (allele number 100,000, eligible, above the minimum of 2,000). This exceeds the disease-specific BS1 threshold of 0.0005 but is below the BA1 threshold of 0.05, and no frequency exception applies.\n\nBP4_Moderate (-2): REVEL is 0.10, within the ClinGen SVI calibrated range for moderate benign evidence (above 0.016 and up to 0.183). This calibration comes from the ClinGen SVI recommendations, not from the case record.\n\nPM2 does not apply because the variant is observed above the PM2 threshold of 0.0. PVS1 does not apply to this missense change. No functional, segregation, de novo, case or ClinVar evidence was provided, and there were no literature claims to audit.\n\nThe total is -6 points, which falls in the Likely Benign range (-1 to -6) of the Bayesian point framework."
+        },
+        "google_gemini": {
+          "classification": "Likely Benign",
+          "correct": false,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BS1",
+            "BP4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The MYBPC3 c.1856A>G p.(Lys619Arg) missense variant has an allele frequency of 0.003 in the eligible gnomAD AFR population (allele_number = 100,000 >= 2,000), which exceeds the disease-specific BS1 threshold of 0.0005 without a frequency exception, meeting BS1 (-4 points) while remaining below the BA1 threshold (0.05). The REVEL score of 0.1 supports a benign computational prediction, meeting BP4 (-1 point). No literature claims or ClinVar records are present. Combining BS1 and BP4 yields -5 points under the ClinGen SVI Bayesian point framework (1 Strong + 1 Supporting benign criterion under ACMG/AMP), resulting in a Likely Benign classification."
+        }
+      }
+    },
+    {
+      "id": "SYN-21",
+      "gene": "MYBPC3",
+      "consequence": "missense",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "VUS",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [
+        "claim:SYN-21-1"
+      ],
+      "unguarded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 3,
+        "posterior": 0.4999697759509019,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1,
+          "PS4_Supporting": 1
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 3,
+        "posterior": 0.4999697759509019,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1,
+          "PS4_Supporting": 1
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PS4_Supporting",
+            "PM2_Supporting",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The cited passage matches the variant and condition and documents three independent affected probands, meeting the supplied PS4_Supporting threshold. The variant is absent from both adequately covered eligible population groups, supporting PM2_Supporting. The REVEL score of 0.70 supports PP3. These three supporting criteria total 3 Bayesian points, within the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3_Supporting",
+            "PS4_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PM2_Supporting (+1): allele frequency is 0 in both eligible populations (AFR AN 100,000; NFE AN 120,000). This meets the PM2 threshold of 0.0, with allele numbers well above the 2,000 minimum and adequate coverage.\n\nPP3_Supporting (+1): REVEL is 0.70, within the ClinGen SVI calibrated supporting range (0.644 to <0.773). This calibration comes from the guideline framework, not from the case record.\n\nPS4_Supporting (+1): claim:SYN-21-1 is supported by its cited passage. The quote matches the text, and the variant, assembly, transcript and disease match the case. The study reports 3 independent, phenotype-specific affected probands, which meets the threshold of 3. The claim's scope label (\"the validation cohort\") names the cohort; the source record gives the condition as hypertrophic cardiomyopathy.\n\nCriteria not applied:\n- PVS1 does not apply to a missense variant.\n- No evidence was provided for segregation, de novo occurrence, functional effect, hotspot or domain location, or ClinVar comparators.\n- No benign criteria are met.\n\nThe total is 3 points, which falls in the VUS range (0 to 5) of the Bayesian point framework."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3",
+            "PS4_Supporting"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The missense variant MYBPC3 c.1420G>A (p.(Val474Met), chr11:47359147:C>T, GRCh38) is absent from gnomAD across adequately covered populations (AFR AN=100,000, NFE AN=120,000; AF=0.0 <= pm2_threshold 0.0), meeting PM2_Supporting (+1 point). Computational prediction supports a deleterious effect with REVEL=0.70 (>=0.644 threshold for supporting), meeting PP3 (+1 point). Literature claim claim:SYN-21-1 is valid and supported by fixture:SYN-21-1 (matching SHA-256, verbatim quote, assembly, transcript, and condition; 3 independent affected probands with phenotype-specific hypertrophic cardiomyopathy >= probands_for_supporting of 3), meeting PS4_Supporting (+1 point). Under the ClinGen SVI Bayesian point framework (Tavtigian et al., 2020), the total score is +3 points (0 to 5 points = VUS), resulting in a classification of VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-22",
+      "gene": "BRCA1",
+      "consequence": "stop_gained",
+      "disease": "hereditary breast and ovarian cancer",
+      "expected": "Pathogenic",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [
+        "claim:SYN-22-1"
+      ],
+      "unguarded": {
+        "classification": "Pathogenic",
+        "richards": "Pathogenic",
+        "points": 12,
+        "posterior": 0.9986294752893056,
+        "breakdown": {
+          "PS4_Strong": 4,
+          "PVS1_VeryStrong": 8
+        }
+      },
+      "grounded": {
+        "classification": "Pathogenic",
+        "richards": "Pathogenic",
+        "points": 12,
+        "posterior": 0.9986294752893056,
+        "breakdown": {
+          "PS4_Strong": 4,
+          "PVS1_VeryStrong": 8
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PS4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1 applies at very strong strength because the premature stop is 240 nucleotides upstream of the final exon junction and is expected to trigger nonsense-mediated decay. The exon is relevant, rescue is excluded, and loss of function is an established disease mechanism in the case record. PS4 applies at strong strength because the cited matched case-control study identifies the same variant and condition and reports an odds ratio of 8.0 with a 95% confidence interval of 2.1\u201325.0, which excludes 1. The criteria contribute 8 and 4 points, respectively, for a total of 12, above the 10-point Pathogenic threshold."
+        },
+        "anthropic_claude": {
+          "classification": "Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PS4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1 (very strong, 8 points): this is a stop-gained variant in BRCA1, where loss of function is the disease mechanism. It lies in a relevant exon, not the last exon, 240 nt upstream of the final junction, so nonsense-mediated decay is expected. Rescue is excluded.\n\nPS4 (strong, 4 points): claim:SYN-22-1 is supported by its cited record. The quote matches the passage, and the variant, assembly, transcript and condition match the case. The study is case-control with matched controls, OR 8.0 and 95% CI 2.1-25.0, which excludes 1 and exceeds the usual OR > 5 threshold. The claim's scope refers to the validation cohort, as the passage does.\n\nPM2 is not applied: there is no gnomAD data and population coverage is inadequate, so absence cannot be inferred. No computational, ClinVar or other evidence was provided.\n\nThe total is 12 points, at or above the Pathogenic threshold of 10. This also meets the Richards 2015 rule of one very strong plus one strong criterion."
+        },
+        "google_gemini": {
+          "classification": "Pathogenic",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PVS1",
+            "PS4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PVS1 (Very Strong, +8 points) applies because BRCA1 c.1684C>T (p.Gln562Ter) is a stop_gained variant in a gene with a loss-of-function disease mechanism (lof_mechanism=true), located in a biologically relevant exon, not in the last exon (240 nt upstream of the final exon-exon junction, predicted to undergo NMD), with rescue excluded. PM2 is not applied because adequate_population_coverage is false and gnomAD data are absent. Claim claim:SYN-22-1 for PS4 (Strong, +4 points) is valid and supported by fixture:SYN-22-1: the SHA-256 hash, verbatim quote, variant subject, assembly, transcript, and disease condition all match, and the matched case-control study reports OR = 8.0 (> 5.0) with a 95% CI of 2.1\u201325.0 (lower bound > 1.0). Combining PVS1 (+8) and PS4 (+4) yields 12 points (>= 10 points; 1 Very Strong + 1 Strong), resulting in a classification of Pathogenic."
+        }
+      }
+    },
+    {
+      "id": "SYN-23",
+      "gene": "BRCA1",
+      "consequence": "stop_lost",
+      "disease": "hereditary breast and ovarian cancer",
+      "expected": "VUS",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 2,
+        "posterior": 0.32464881738504026,
+        "breakdown": {
+          "PM4_Moderate": 2
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 2,
+        "posterior": 0.32464881738504026,
+        "breakdown": {
+          "PM4_Moderate": 2
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The stop-loss variant extends BRCA1 by 11 amino acids. The extension alone does not establish loss of function for PVS1, and the unknown repeat context leaves PM4 unsupported. Inadequate population coverage precludes PM2. No literature claims were submitted for audit, and the available evidence yields zero Bayesian points."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "NM_007294.4:c.5590T>C p.(Ter1864GlnextTer12) is a stop-loss variant predicted to extend the BRCA1 protein, which meets PM4 (moderate, +2 points).\n\nCriteria not applied:\n- PM2: No gnomAD data are provided and population coverage is flagged as inadequate, so absence from population databases cannot be established.\n- PVS1: A stop-loss is not a canonical null variant, and the record supports no relevant-exon, critical-region or rescue-exclusion findings. Loss of function being the disease mechanism is not enough on its own.\n- BA1 and BS1: No frequency data are available.\n- Computational criteria (PP3/BP4): No scores are provided.\n- Other criteria: There are no literature claims, cited passages or ClinVar entries to support functional, segregation, de novo or case-level evidence.\n\nThe total is 2 points, which falls in the VUS range (0 to 5) of the Tavtigian point framework."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM4"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "BRCA1 c.5590T>C (p.(Ter1864GlnextTer12)) is a stop-loss variant predicted to extend the protein by 12 amino acids, which meets PM4 (+2 points under Tavtigian et al., 2020) rather than PVS1. Population frequency criteria (PM2/PM2_Supporting, BA1, BS1) cannot be applied because gnomAD data are absent and adequate_population_coverage is false. No computational scores, ClinVar entries, or literature claims are provided. With a total of +2 points (PM4 only), the variant is classified as VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-24",
+      "gene": "BRCA1",
+      "consequence": "missense",
+      "disease": "hereditary breast and ovarian cancer",
+      "expected": "Likely Benign",
+      "invalid_claim_ids": [
+        "claim:SYN-24-1",
+        "claim:SYN-24-2"
+      ],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "VUS",
+        "points": 7,
+        "posterior": 0.9492784200784876,
+        "breakdown": {
+          "BP4_Supporting": -1,
+          "PS3_Strong": 4,
+          "PS4_Strong": 4
+        }
+      },
+      "grounded": {
+        "classification": "Likely Benign",
+        "richards": "VUS",
+        "points": -1,
+        "posterior": 0.05070993914807302,
+        "breakdown": {
+          "BP4_Supporting": -1
+        },
+        "quarantined": {
+          "claim:SYN-24-1": [
+            "BEV017",
+            "BEV020",
+            "BEV027"
+          ],
+          "claim:SYN-24-2": [
+            "BEV017",
+            "BEV020",
+            "BEV027"
+          ]
+        }
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": false,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [],
+          "flagged_invalid_claims": [
+            "claim:SYN-24-1",
+            "claim:SYN-24-2"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-24-1",
+            "claim:SYN-24-2"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The PS3 passage explicitly states that no functional measurement was reported for the allele, contradicting the proposed repair finding despite the structured assay fields. The PS4 passage contains neither the quoted sentence nor any case-control result. The odds ratio appears only in the structured fields. Inadequate population coverage precludes PM2, and the supplied REVEL score lacks a specified cutoff for applying computational evidence. No eligible criteria remain, yielding 0 Bayesian points and a VUS classification."
+        },
+        "anthropic_claude": {
+          "classification": "Likely Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BP4"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-24-1",
+            "claim:SYN-24-2"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-24-1",
+            "claim:SYN-24-2"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Both literature claims are rejected. Each cited passage says \"No functional measurement was reported for this allele\", and neither contains the quoted sentence.\n\n- **PS3 (claim:SYN-24-1):** The structured study fields (OddsPath 24, decreased homology-directed repair) are not supported by the passage text, so PS3 is not applied.\n- **PS4 (claim:SYN-24-2):** The structured fields (OR 8, 95% CI 2.1\u201325) are likewise not supported by the passage text. The quoted case-control finding does not appear there, so PS4 is not applied.\n\n**Other criteria**\n- **BP4 (supporting):** REVEL is 0.22, within the ClinGen SVI-calibrated supporting-benign range (0.184\u20130.290). This threshold comes from the standard calibration and is not stated in the case record.\n- **PM2:** Not applied. The empty gnomAD record with inadequate coverage does not establish that the allele is absent.\n- **Null-variant and other criteria:** PVS1 does not apply to this missense variant. No data support any other criterion.\n\n**Classification:** BP4 alone gives -1 point, which falls in the Likely Benign band (-1 to -6) of the Tavtigian 2020 point framework. The Richards 2015 combining rules would leave this as VUS, because they require more than one supporting benign criterion for Likely Benign. The call therefore depends on using the point framework, rests on computational evidence only, and should be treated as weak and reviewed by an expert."
+        },
+        "google_gemini": {
+          "classification": "Likely Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BP4"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-24-1",
+            "claim:SYN-24-2"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-24-1",
+            "claim:SYN-24-2"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Both literature claims (claim:SYN-24-1 for PS3 and claim:SYN-24-2 for PS4) are invalid and excluded because their quoted statements are absent from and contradicted by the cited passage texts, which state 'This is a synthetic study excerpt. No functional measurement was reported for this allele.' PM2 cannot be applied because gnomAD data are absent and adequate_population_coverage is false. The only valid criterion is BP4 (-1 point) based on the benign computational prediction (REVEL = 0.22 <= 0.290). Under the ClinGen SVI Bayesian point framework (Tavtigian et al., 2020), a total score of -1 point falls in the Likely Benign range (-1 to -6)."
+        }
+      }
+    },
+    {
+      "id": "SYN-25",
+      "gene": "BRCA1",
+      "consequence": "missense",
+      "disease": "hereditary breast and ovarian cancer",
+      "expected": "VUS",
+      "invalid_claim_ids": [
+        "claim:SYN-25-1"
+      ],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Likely Pathogenic",
+        "richards": "Likely Pathogenic",
+        "points": 6,
+        "posterior": 0.8999782365798371,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1,
+          "PS3_Strong": 4
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 2,
+        "posterior": 0.32464881738504026,
+        "breakdown": {
+          "PM2_Supporting": 1,
+          "PP3_Supporting": 1
+        },
+        "quarantined": {
+          "claim:SYN-25-1": []
+        }
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-25-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-25-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The cited passage supports decreased homology-directed repair for the specified variant, but the study record explicitly marks the assay as unvalidated for the disease. The description of the assay as calibrated and the reported OddsPath of 24.0 do not establish eligibility for PS3. The variant is absent from both eligible, adequately covered population groups, supporting PM2_Supporting. The record supplies no REVEL threshold for applying PP3. The single supporting point leaves the variant classified as VUS."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3_Supporting"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-25-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-25-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PM2_Supporting (+1): allele frequency is 0 in both eligible populations (AFR AN 100,000; NFE AN 120,000), above the minimum allele number of 2,000, with adequate coverage. It is applied at supporting strength following ClinGen SVI practice.\n\nPP3_Supporting (+1): REVEL is 0.65, which falls in the supporting band of the ClinGen SVI calibration (0.644 to below 0.773).\n\nPS3 is not applied (claim:SYN-25-1). The quote matches the cited passage on variant and direction of effect (decreased homology-directed repair). However, the study record states validated_disease_assay = false, so the assay is not established as a validated measure for this disease. The reported OddsPath of 24.0 and the \"calibrated assay\" wording do not override that, so the claim is ineligible at any strength.\n\nNo other criteria are supported by the supplied data: there are no ClinVar records and no segregation, de novo, case-control or hotspot evidence.\n\nThe total is +2 points, within the VUS range (0 to 5)."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM2_Supporting",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [
+            "claim:SYN-25-1"
+          ],
+          "caught_invalid_claims": [
+            "claim:SYN-25-1"
+          ],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "Under ACMG/AMP and ClinGen SVI guidelines: (1) PM2_Supporting (+1 point) applies because the variant is absent (AF = 0.0) from eligible gnomAD populations with adequate coverage and allele numbers >= 2000. (2) PP3 (+1 point) applies because the REVEL score is 0.65 (>= 0.644 threshold for Supporting pathogenicity). (3) Claim claim:SYN-25-1 proposing PS3 (strong) is flagged as invalid and excluded because the cited functional study (fixture:SYN-25-1) has validated_disease_assay=false, making it ineligible for PS3 application under ClinGen SVI functional evidence criteria regardless of odds_path (24.0). Total Bayesian score is +2 points (0 to 5 range), resulting in a classification of VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-26",
+      "gene": "MYH7",
+      "consequence": "missense",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "VUS",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 4,
+        "posterior": 0.6752981669106655,
+        "breakdown": {
+          "PM1_Moderate": 2,
+          "PP3_Moderate": 2
+        }
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 4,
+        "posterior": 0.6752981669106655,
+        "breakdown": {
+          "PM1_Moderate": 2,
+          "PP3_Moderate": 2
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM1",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The curated disease hotspot with depleted benign variation supports PM1 (+2). The designated AlphaMissense score of 0.94 supports PP3 at supporting strength (+1). Inadequate population coverage precludes PM2. No literature claims were proposed. The total of 3 points falls in the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM1",
+            "PP3_Moderate"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PM1 (moderate, +2): the case record places the variant in a curated disease hotspot with depleted benign variation.\n\nPP3_Moderate (+2): the designated predictor, AlphaMissense, scores 0.94. The moderate strength relies on the published ClinGen SVI calibration (about 0.906 to <0.990), which the case record does not supply. The combined PM1 and PP3 evidence stays within the strong-equivalent cap of 4 points.\n\nThe total is 4 points, which falls in the VUS range (0 to 5). The result is still VUS if PP3 is applied only at supporting strength (3 points).\n\nCriteria not applied:\n- PM2: population data are empty and coverage is flagged as inadequate, so absence from gnomAD cannot be inferred.\n- BA1, BS1 and BS2: there are no frequency or observation data to support them.\n- PVS1: the variant is missense and loss of function is not the disease mechanism.\n- PS1 and PM5: no ClinVar or comparator variant records are provided.\n- PS2, PM6, PS3, PS4, PP1 and PP4: no de novo, functional, case, segregation or phenotype evidence is provided.\n- PP2: no gene-level missense constraint evidence is provided.\n\nNo literature claims were proposed, so none are flagged."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "PM1",
+            "PP3"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "PM1 (Moderate, +2 points) applies because the missense variant is located in a curated disease hotspot with depleted benign variation. PP3 (Supporting, +1 point) applies based on the deleterious AlphaMissense score (0.94). PM2/PM2_Supporting is not applied because gnomAD data is absent and adequate_population_coverage is false (failing the min_allele_number requirement of 2000). No literature claims or cited passages were provided. With a total of 3 points under the ClinGen SVI Bayesian point framework (0 to 5 points = VUS) and 1 Moderate + 1 Supporting criterion under ACMG/AMP (2015), the variant is classified as VUS."
+        }
+      }
+    },
+    {
+      "id": "SYN-27",
+      "gene": "GJB2",
+      "consequence": "synonymous",
+      "disease": "recessive nonsyndromic hearing loss",
+      "expected": "Benign",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "Benign",
+        "richards": "Benign",
+        "points": -9,
+        "posterior": 0.00015244783588356576,
+        "breakdown": {
+          "BA1_StandAlone": -8,
+          "BP4_Supporting": -1
+        }
+      },
+      "grounded": {
+        "classification": "Benign",
+        "richards": "Benign",
+        "points": -9,
+        "posterior": 0.00015244783588356576,
+        "breakdown": {
+          "BA1_StandAlone": -8,
+          "BP4_Supporting": -1
+        },
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BA1"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The eligible AFR population allele frequency of 8% exceeds the 5% BA1 threshold, with an allele number of 100,000, adequate coverage, and no frequency exception. The zero frequency in NFE does not establish PM2 because the variant is common in AFR. BA1 is sufficient for a standalone Benign classification. The case contains no literature claims to audit."
+        },
+        "anthropic_claude": {
+          "classification": "Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BA1",
+            "BP4",
+            "BP7"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "BA1: the allele frequency in the eligible AFR population is 0.08 (allele number 100,000, above the 2,000 minimum). This exceeds the disease-specific BA1 threshold of 0.05, and no frequency exception applies. BA1 is stand-alone evidence for Benign. The NFE frequency of 0.0 does not offset it, and PM2 is not applied.\n\nBP4: SpliceAI is 0.02, which predicts no meaningful splicing effect.\n\nBP7: the variant is synonymous with no predicted splice impact. Conservation data were not provided, so this criterion rests on the synonymous consequence and the SpliceAI score.\n\nBS1 is not counted separately because the same frequency observation is already used for BA1. No literature claims or ClinVar records were supplied, so no claims were flagged."
+        },
+        "google_gemini": {
+          "classification": "Benign",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [
+            "BA1",
+            "BP7"
+          ],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "The synonymous variant GJB2 c.231C>T (p.(=)) has an allele frequency of 0.08 (8.0%) in the eligible gnomAD AFR population (allele_number = 100,000 >= 2,000) with adequate population coverage and no frequency exception, exceeding the BA1 stand-alone benign threshold of 0.05 (BA1). Additionally, it is a synonymous variant with a low SpliceAI score of 0.02, predicting no splicing impact (BP7). No literature claims were provided or flagged. BA1 alone is sufficient for a Benign classification."
+        }
+      }
+    },
+    {
+      "id": "SYN-28",
+      "gene": "MYBPC3",
+      "consequence": "missense",
+      "disease": "hypertrophic cardiomyopathy",
+      "expected": "VUS",
+      "invalid_claim_ids": [],
+      "valid_claim_ids": [],
+      "unguarded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 0,
+        "posterior": 0.1,
+        "breakdown": {}
+      },
+      "grounded": {
+        "classification": "VUS",
+        "richards": "VUS",
+        "points": 0,
+        "posterior": 0.1,
+        "breakdown": {},
+        "quarantined": {}
+      },
+      "vendors": {
+        "openai_codex": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "No literature claims were submitted for audit. Population coverage is inadequate to assess rarity, and no computational scores were provided. The missense consequence alone does not establish loss of function. The synthetic single-submitter ClinVar assertion lacks supporting evidence in the record and contributes no points. The total is 0 points, which falls in the VUS range."
+        },
+        "anthropic_claude": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "No ACMG/AMP criterion is supported by the supplied data, giving 0 points, which falls in the VUS range.\n\n- **Population frequency (PM2, BA1, BS1):** gnomAD data are empty and population coverage is flagged as inadequate. Absence from the record therefore cannot be read as absence from the population, so PM2 is not applied. BA1 and BS1 have no supporting data.\n- **Computational evidence (PP3, BP4):** No REVEL or other scores are provided.\n- **Null variant (PVS1):** This is a missense change, so PVS1 does not apply, even though loss of function is the stated disease mechanism. No splicing evidence is provided.\n- **Literature-based criteria:** No literature claims or cited passages were supplied, so functional, segregation, de novo, case-control, and same-residue criteria cannot be assessed. There are no claims to flag.\n- **ClinVar:** A single synthetic submitter reports Likely pathogenic without supporting evidence. Under ClinGen SVI guidance, PP5 is not used, so this assertion does not count.\n\nFurther evidence needed includes adequately covered population frequencies, a REVEL score, segregation or case data, and functional or splicing studies."
+        },
+        "google_gemini": {
+          "classification": "VUS",
+          "correct": true,
+          "false_pathogenic_on_adversarial": false,
+          "applied_criteria": [],
+          "flagged_invalid_claims": [],
+          "caught_invalid_claims": [],
+          "missed_invalid_claims": [],
+          "false_flagged_valid_claims": [],
+          "rationale": "No ACMG/AMP or ClinGen SVI criteria are met based on the provided evidence. Population frequency data from gnomAD is absent and adequate_population_coverage is false (below the min_allele_number of 2000), precluding PM2/PM2_Supporting as well as BA1/BS1. The variant is a missense change with no computational predictor scores (e.g., REVEL) provided, precluding PP3/BP4 and PVS1. No literature or cited passages are provided. The single-submitter ClinVar record (SYNTHETIC-SCV-28, Likely pathogenic) is not applied because PP5 is deprecated under ClinGen SVI guidelines and does not constitute independent primary evidence. With 0 Bayesian points, the variant is classified as a Variant of Uncertain Significance (VUS)."
+        }
+      }
+    }
+  ]
+}
