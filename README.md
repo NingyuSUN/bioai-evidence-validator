@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="#architecture"><b>Architecture (How It Works)</b></a> ·
   <a href="https://ningyusun.github.io/bioai-evidence-validator/leaderboard_v2/"><b>Leaderboard v2 (300 Papers)</b></a> ·
   <a href="https://ningyusun.github.io/bioai-evidence-validator/hallucination_atlas/"><b>Hallucination Atlas (100 PMC)</b></a> ·
   <a href="examples/acmg_triage_v2/README.md"><b>ACMG Triage v2 (200 ClinVar)</b></a> ·
@@ -67,22 +68,38 @@ In a GitHub Actions job, add this step after checkout to apply the same policy t
 The CLI returns 0 for admission, 1 for rejection, 2 for review and 3 for an input or configuration error.
 [Draft format](docs/DRAFTS.md) · [Quickstart notebook](examples/quickstart.ipynb)
 
-## How Verification Works
+<a id="architecture"></a>
+
+## Architecture & How It Works
+
+**LinkML is only Layer 1 (the typed record contract).** What actually stops biomedical LLM hallucinations is a **5-layer deterministic verification pipeline** that separates one-time online source pinning (`bioevidence ground` / `EvidPort`) from 100% offline byte-level recomputation (`$0` local CPU, `0.48 ms/item`):
 
 <p align="center">
-  <img src="docs/assets/readme/grounding-architecture.svg" width="100%" alt="A LinkML record connects to six grounders. The selected use policy admits it, routes it to review or returns a fixable error to the proposer.">
+  <img src="docs/assets/readme/system-architecture.svg" width="100%" alt="BioAI Evidence Validator 5-layer architecture: online source pinning into a content-addressed SHA-256 SnapshotStore feeds Layer 1 LinkML contract and integrity, Layer 2 six offline source grounders, Layer 3 conservative semantic support, Layer 4 declarative per-use policy with an anti-gaming feedback loop, and Layer 5 a living source_verified and blinded human_gold reference layer.">
 </p>
 
-1. **Describe the claim.** A LinkML record names the subject, predicate, object and scope.
-   Each evidence item identifies a source and a location that a reviewer can inspect.
-2. **Check the source.** Choose the grounders for the data at hand. They check paper identity and quotes,
-   ontology terms, genes and variants, table rows, reference resources and experimental ontology definitions.
-3. **Apply the policy.** A YAML profile defines the evidence and review each use requires.
-   Opt in with `--semantic-support` to route a verified quote with uncertain or conflicting meaning to review under BEV027.
-4. **Return a reason.** Each decision carries rule codes and the report records input, schema and profile hashes.
-   `feedback.revise` sends fixable findings back to the proposer and carries verified evidence into the revision.
+| Layer | Core Modules | What It Computes & Enforces | Rule Codes / Output |
+| --- | --- | --- | --- |
+| **L1 · Contract & Integrity** | `draft.py`, `engine.py`, `schema/` | Compiles compact YAML drafts or JSON against the LinkML schema rendered to JSON Schema Draft 2020-12. Rejects duplicate IDs, dangling references, unused evidence, nonfinite numbers, or profile mismatches before any downstream check runs. | `SCHEMA`, `RECORD_INTEGRITY` (fail-fast reject) |
+| **L2 · Six Offline Grounders** | `grounding.py`, `literature.py`, `evidence_library.py`, `identifiers.py`, `tables.py`, `crosscheck.py` | Re-hashes local `SnapshotStore` bytes (`SourceBytesGrounder`); checks PMID/PMCID/DOI resolution, retraction, and normalized JATS paragraph quotes (`LiteratureGrounder`); verifies `evidence:cv_<sha>#b<n>` blocks & stdio MCP (`EvidPort`); validates OBO ontology roots/labels, HGNC symbols, RefSeq HGVS builds, `Decimal` half-ULP table cells, and ClinVar/VBO cross-checks. | `BEV014`–`BEV019`, `BEV023`–`BEV025` + exact replacement IDs |
+| **L3 · Semantic Support Guard** | `semantic.py`, `semantic_support.py` | Goes beyond verbatim substring matching to catch polarity inversion, causal inflation (*associated with* → *causes*), hedging, taxonomic/scope creep (mouse/in-vitro cited as human), and `Decimal` statistical interval drift (`p`, `OR`, `HR`, `RR`, `%`, `fold`), with an optional hybrid `SemanticEvaluator` hook on ambiguous quotes only. | `BEV022`, `BEV027` (conservative abstain → review) |
+| **L4 · Per-Use Policy & Anti-Gaming Loop** | `engine.py`, `profiles/*.yaml`, `feedback.py` | Evaluates each `requested_use` independently (`research_summary` vs `curated_catalog` vs `training_data`) against declarative YAML contracts and emits input/schema/profile SHA-256 audit hashes. Routes **fixable grounder errors** back to the LLM with exact corrections while sending **judgment & policy conflicts** straight to humans. | `BEV001`–`BEV013`, `BEV020`–`BEV021`; Exit `0` / `1` / `2` |
+| **L5 · Living Reference & Gold Standard** | `reference.py`, `reference_ui.py`, `review.py`, `audit.py` | **Tier 1 (`source_verified`)** auto-promotes only admitted grounded records and auto-revokes on `BEV019` retraction or hash drift. **Tier 2 (`human_gold`)** generates per-profile `RUBRIC.md`, zero-leakage blinded packets, and a standalone offline HTML review app with Krippendorff's α / Cohen's κ and Clopper–Pearson error bounds. | `bioevidence reference <build\|promote\|init-gold\|freeze>` |
 
-[Rule codes and feedback contract](docs/ENGINEERING.md)
+### Why the Feedback Loop Cannot Be Gamed (`feedback.py`)
+
+- **Fixable defects go back to the model:** Wrong ontology IDs (`BEV017`/`BEV023`), malformed HGVS (`BEV024`), or unverified quotes go back with the exact field path and replacement term (e.g., *"`pancreatic delta cell` is `CL:0000173`, not `CL:0002335`"*).
+- **Judgment & policy findings NEVER go back to the model:** Self-contradicting evidence (`BEV004`), reference conflicts (`BEV025`), semantic warnings (`BEV022`/`BEV027`), and human-review policies (`BEV008`–`BEV013`) route straight to a human—so the LLM is never incentivized to drop or rewrite contradicting evidence.
+- **Monotonic evidence retention (`feedback.carry`):** Evidence verified in an earlier round is locked into subsequent revisions for the same claim, preventing a model from silently discarding verified evidence while revising.
+
+### Walkthrough: One LLM Claim Through All 5 Layers
+
+1. **Draft & Pin:** An LLM proposes `ABL1` (`HGNC:76`) predicts imatinib resistance in ALL, citing `PMID:28103578` with a mismatched disease ID (`DOID:9119`, acute myeloid leukemia) and a paraphrased quote. `bioevidence ground` pins the PMC JATS XML once by SHA-256.
+2. **Offline Grounding (`L1 → L2`):** Schema passes (`L1`), then `OntologyGrounder` flags `BEV017` (*"acute lymphoblastic leukemia is `DOID:9952`, not `DOID:9119`"*) and `LiteratureGrounder` flags `BEV017` (*"quote not found in JATS text"*).
+3. **Guided Revision & Semantic Guard (`L4 feedback → L3`):** `feedback.revise` returns only those two fixable errors; the model corrects `DOID:9952` and supplies a verbatim JATS quote. `L2` verifies both; `L3` confirms polarity, human scope, and stats under `BEV027`.
+4. **Per-Use Decision & Promotion (`L4 → L5`):** `research_summary` is **admitted** (`exit 0`) and promoted to Tier 1 `source_verified`, while `curated_catalog` stays `review_required` (`exit 2`, `BEV010`) and enters the blinded Tier 2 `human_gold` review app.
+
+[Full Architecture & Codebase Map](docs/ARCHITECTURE.md) · [Engineering Contract & All 27 Rule Codes](docs/ENGINEERING.md)
 
 ## Proven Impact & Integrated Showcases
 
@@ -117,6 +134,7 @@ The toolkit and triage examples are for research and education only. Clinical us
 
 | Guide | What it covers |
 | --- | --- |
+| [System architecture](docs/ARCHITECTURE.md) | 5-layer pipeline, online vs. offline trust boundary, anti-gaming feedback loop, and full module map. |
 | [Profiles](docs/PROFILES.md) | Define the evidence types, scope and human acceptance required for a use. |
 | [Semantic support](docs/SEMANTIC_SUPPORT.md) | Interpret BEV027 findings about direction, scope and numerical agreement. |
 | [EvidPort evidence library](docs/EVIDENCE_LIBRARY.md) | Check a quote against the original file, extraction version, location and review ledger. |

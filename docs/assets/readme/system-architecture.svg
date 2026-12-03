@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650"
+     role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+  <title id="title">BioAI Evidence Validator 5-Layer System Architecture</title>
+  <desc id="desc">Online source pinning into a content-addressed SHA-256 SnapshotStore feeds a 5-layer offline deterministic verification engine: Layer 1 LinkML schema and integrity, Layer 2 six offline source grounders, Layer 3 conservative semantic support, Layer 4 declarative per-use policy and anti-gaming feedback loop, and Layer 5 living source_verified and blinded human_gold reference layer.</desc>
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#03522D"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#197A56"/>
+    </marker>
+    <marker id="arrow-bright" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#29BA74"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="958" height="648" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="32" fill="#575757" font-size="13">System Architecture · End-to-End Verification &amp; Feedback Pipeline</text>
+  <text x="28" y="64" fill="#03522D" font-size="24" font-weight="700">How It Works: 5 Deterministic Layers Beyond LinkML</text>
+  <path d="M28 80 H932" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Row 1: Trust Boundary Strip -->
+  <!-- Online Acquisition -->
+  <rect x="28" y="94" width="288" height="76" rx="8" fill="#F7FAF8" stroke="#197A56" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <rect x="40" y="104" width="128" height="20" rx="4" fill="#197A56"/>
+  <text x="104" y="118" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">ONLINE · RUN ONCE</text>
+  <text x="40" y="143" fill="#03522D" font-size="14" font-weight="700">Source Pinning (bioevidence ground)</text>
+  <text x="40" y="161" fill="#575757" font-size="13">Europe PMC · Crossref · NCBI · OBO · HGNC</text>
+
+  <path d="M316 132 H346" fill="none" stroke="#197A56" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- SnapshotStore -->
+  <rect x="348" y="94" width="234" height="76" rx="8" fill="#D7FDEA" stroke="#03522D" stroke-width="1.5"/>
+  <rect x="360" y="104" width="144" height="20" rx="4" fill="#03522D"/>
+  <text x="432" y="118" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">CONTENT-ADDRESSED</text>
+  <text x="360" y="143" fill="#03522D" font-size="14" font-weight="700">SnapshotStore &amp; EvidPort</text>
+  <text x="360" y="161" fill="#197A56" font-size="13">Immutable SHA-256 bytes/blocks</text>
+
+  <path d="M582 132 H612" fill="none" stroke="#03522D" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+
+  <!-- Offline Boundary Banner -->
+  <rect x="614" y="94" width="318" height="76" rx="8" fill="#03522D"/>
+  <text x="630" y="119" fill="#FFFFFF" font-size="14" font-weight="700">100% OFFLINE VALIDATION ENGINE</text>
+  <text x="630" y="140" fill="#D7FDEA" font-size="13">$0 local CPU · 0.48 ms/item · Byte-verified</text>
+  <text x="630" y="159" fill="#A8F0B8" font-size="13">Selective hybrid LLM only on ambiguous quotes</text>
+
+  <!-- Feed arrow from SnapshotStore to Layer 2 -->
+  <path d="M465 170 V184 H355 V196" fill="none" stroke="#03522D" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <!-- Row 2: Layers 1 to 4 -->
+  <!-- Layer 1: Contract & Integrity -->
+  <rect x="28" y="198" width="182" height="266" rx="8" fill="#FFFFFF" stroke="#03522D" stroke-width="1.4"/>
+  <path d="M28 206 a8 8 0 0 1 8 -8 h166 a8 8 0 0 1 8 8 v28 h-182 z" fill="#03522D"/>
+  <text x="40" y="221" fill="#FFFFFF" font-size="14" font-weight="700">L1 · Contract</text>
+  <text x="40" y="255" fill="#03522D" font-size="13.5" font-weight="700">LinkML + Integrity</text>
+  <text x="40" y="278" fill="#212427" font-size="13">• YAML draft / JSON</text>
+  <text x="40" y="300" fill="#212427" font-size="13">• LinkML to JSON</text>
+  <text x="50" y="318" fill="#575757" font-size="13">Schema 2020-12</text>
+  <text x="40" y="341" fill="#212427" font-size="13">• Distinct IDs &amp; refs</text>
+  <text x="40" y="363" fill="#212427" font-size="13">• Scope &amp; profile bind</text>
+  <text x="40" y="385" fill="#212427" font-size="13">• Fast-fail on schema</text>
+  <rect x="38" y="416" width="162" height="38" rx="6" fill="#F7FAF8" stroke="#E2E8F0"/>
+  <text x="119" y="432" text-anchor="middle" fill="#03522D" font-size="12.5" font-weight="700">SCHEMA · INTEGRITY</text>
+  <text x="119" y="448" text-anchor="middle" fill="#575757" font-size="12.5">draft.py · engine.py</text>
+
+  <path d="M210 331 H226" fill="none" stroke="#03522D" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+
+  <!-- Layer 2: Six Offline Grounders -->
+  <rect x="228" y="198" width="254" height="266" rx="8" fill="#FFFFFF" stroke="#197A56" stroke-width="1.4"/>
+  <path d="M228 206 a8 8 0 0 1 8 -8 h238 a8 8 0 0 1 8 8 v28 h-254 z" fill="#197A56"/>
+  <text x="240" y="221" fill="#FFFFFF" font-size="14" font-weight="700">L2 · Offline Grounders (6)</text>
+  <text x="240" y="255" fill="#03522D" font-size="13.5" font-weight="700">Recompute from Pinned Bytes</text>
+  <text x="240" y="279" fill="#212427" font-size="13"><tspan font-weight="700">1. Bytes:</tspan> SHA-256 re-hash (BEV014)</text>
+  <text x="240" y="302" fill="#212427" font-size="13"><tspan font-weight="700">2. Literature:</tspan> JATS quote &amp; retract</text>
+  <text x="240" y="325" fill="#212427" font-size="13"><tspan font-weight="700">3. EvidPort:</tspan> PDF block &amp; stdio MCP</text>
+  <text x="240" y="348" fill="#212427" font-size="13"><tspan font-weight="700">4. Ontology:</tspan> OBO roots &amp; labels</text>
+  <text x="240" y="371" fill="#212427" font-size="13"><tspan font-weight="700">5. Gene/Var:</tspan> HGNC · RefSeq HGVS</text>
+  <text x="240" y="394" fill="#212427" font-size="13"><tspan font-weight="700">6. Table/Ref:</tspan> ULP &amp; ClinVar/VBO</text>
+  <rect x="238" y="416" width="234" height="38" rx="6" fill="#F7FAF8" stroke="#E2E8F0"/>
+  <text x="355" y="432" text-anchor="middle" fill="#03522D" font-size="12.5" font-weight="700">BEV014–019 · BEV023–025</text>
+  <text x="355" y="448" text-anchor="middle" fill="#575757" font-size="12.5">Emits exact replacement IDs</text>
+
+  <path d="M482 331 H498" fill="none" stroke="#197A56" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- Layer 3: Semantic Support -->
+  <rect x="500" y="198" width="196" height="266" rx="8" fill="#FFFFFF" stroke="#197A56" stroke-width="1.4"/>
+  <path d="M500 206 a8 8 0 0 1 8 -8 h180 a8 8 0 0 1 8 8 v28 h-196 z" fill="#197A56"/>
+  <text x="512" y="221" fill="#FFFFFF" font-size="14" font-weight="700">L3 · Semantic Guard</text>
+  <text x="512" y="255" fill="#03522D" font-size="13.5" font-weight="700">Beyond Verbatim Match</text>
+  <text x="512" y="279" fill="#212427" font-size="13">• Polarity &amp; negation</text>
+  <text x="512" y="302" fill="#212427" font-size="13">• Causal vs association</text>
+  <text x="512" y="325" fill="#212427" font-size="13">• Hedging cues</text>
+  <text x="512" y="348" fill="#212427" font-size="13">• Taxa / scope creep</text>
+  <text x="512" y="371" fill="#212427" font-size="13">• Decimal stat bounds</text>
+  <text x="522" y="390" fill="#575757" font-size="13">(p, OR, HR, %, fold)</text>
+  <rect x="510" y="416" width="176" height="38" rx="6" fill="#F7FAF8" stroke="#E2E8F0"/>
+  <text x="598" y="432" text-anchor="middle" fill="#03522D" font-size="12.5" font-weight="700">BEV022 · BEV027</text>
+  <text x="598" y="448" text-anchor="middle" fill="#575757" font-size="12.5">semantic_support.py</text>
+
+  <path d="M696 331 H712" fill="none" stroke="#03522D" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+
+  <!-- Layer 4: Policy & Per-Use Routing -->
+  <rect x="714" y="198" width="218" height="266" rx="8" fill="#FFFFFF" stroke="#03522D" stroke-width="1.4"/>
+  <path d="M714 206 a8 8 0 0 1 8 -8 h202 a8 8 0 0 1 8 8 v28 h-218 z" fill="#03522D"/>
+  <text x="726" y="221" fill="#FFFFFF" font-size="14" font-weight="700">L4 · Policy &amp; Routing</text>
+  <text x="726" y="255" fill="#03522D" font-size="13.5" font-weight="700">Per-Use YAML Contract</text>
+
+  <!-- 3 Outcome Boxes -->
+  <rect x="726" y="268" width="194" height="40" rx="6" fill="#D7FDEA" stroke="#29BA74"/>
+  <rect x="735" y="282" width="11" height="11" rx="2" fill="#29BA74"/>
+  <text x="753" y="286" fill="#03522D" font-size="13" font-weight="700">Exit 0 · Admitted</text>
+  <text x="753" y="302" fill="#197A56" font-size="12.5">Meets policy -&gt; L5 ledger</text>
+
+  <rect x="726" y="316" width="194" height="40" rx="6" fill="#F7FAF8" stroke="#197A56"/>
+  <rect x="735" y="330" width="11" height="11" rx="2" fill="#A8F0B8" stroke="#197A56"/>
+  <text x="753" y="334" fill="#03522D" font-size="13" font-weight="700">Exit 2 · Review</text>
+  <text x="753" y="350" fill="#575757" font-size="12.5">BEV004/08/25/27 -&gt; Human</text>
+
+  <rect x="726" y="364" width="194" height="40" rx="6" fill="#F7FAF8" stroke="#03522D"/>
+  <rect x="735" y="378" width="11" height="11" rx="2" fill="#03522D"/>
+  <text x="753" y="382" fill="#03522D" font-size="13" font-weight="700">Exit 1 · Rejected</text>
+  <text x="753" y="398" fill="#575757" font-size="12.5">Fixable defect -&gt; Feedback</text>
+
+  <rect x="724" y="416" width="198" height="38" rx="6" fill="#F7FAF8" stroke="#E2E8F0"/>
+  <text x="823" y="432" text-anchor="middle" fill="#03522D" font-size="12.5" font-weight="700">Input/Schema/Profile SHA</text>
+  <text x="823" y="448" text-anchor="middle" fill="#575757" font-size="12.5">profiles/*.yaml · engine.py</text>
+
+  <!-- Routing connectors between Row 2 and Row 3 -->
+  <!-- L4 -> L5 (Admitted / Review Queue) -->
+  <path d="M845 464 V496" fill="none" stroke="#03522D" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+  <!-- L4 -> Feedback Loop (Fixable Rejected) -->
+  <path d="M760 464 V480 H355 V496" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-bright)"/>
+  <!-- Feedback Loop -> L1 (Revised Record) -->
+  <path d="M119 498 V466" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-bright)"/>
+
+  <!-- Row 3: Anti-Gaming Feedback Loop & Layer 5 -->
+  <!-- Anti-Gaming Feedback Loop -->
+  <rect x="28" y="498" width="434" height="130" rx="8" fill="#F7FAF8" stroke="#29BA74" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="523" fill="#03522D" font-size="14.5" font-weight="700">Anti-Gaming Feedback Loop (feedback.py)</text>
+  <text x="44" y="547" fill="#212427" font-size="13">• Fixable defects (ID/label/quote) -&gt; LLM with exact fix</text>
+  <text x="44" y="569" fill="#212427" font-size="13">• Judgment &amp; policy flags -&gt; human only (never hide conflicts)</text>
+  <text x="44" y="591" fill="#197A56" font-size="13" font-weight="700">• feedback.carry locks verified evidence across revisions</text>
+  <text x="44" y="613" fill="#575757" font-size="13">Impact: 198/714 errors -&gt; 0/663 admitted after feedback</text>
+
+  <!-- Layer 5: Living Reference & Gold Standard -->
+  <rect x="482" y="498" width="450" height="130" rx="8" fill="#D7FDEA" stroke="#03522D" stroke-width="1.5"/>
+  <text x="498" y="523" fill="#03522D" font-size="14.5" font-weight="700">L5 · Living Reference &amp; Gold Standard (reference.py)</text>
+  <text x="498" y="547" fill="#212427" font-size="13">• Tier 1 source_verified: auto-promote + BEV019 auto-revoke</text>
+  <text x="498" y="569" fill="#212427" font-size="13">• Tier 2 human_gold: RUBRIC.md + offline blinded HTML app</text>
+  <text x="498" y="591" fill="#212427" font-size="13">• Inter-rater α/κ + Clopper–Pearson upper error bound</text>
+  <text x="498" y="613" fill="#03522D" font-size="13" font-weight="700">Strict boundary: source_verified is never labeled human_gold</text>
+</svg>

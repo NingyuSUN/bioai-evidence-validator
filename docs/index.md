@@ -24,6 +24,20 @@ From version 0.8.0 the package includes the grounders and the feedback loop desc
 Try it without installing anything:
 [quickstart notebook on Colab](https://colab.research.google.com/github/NingyuSUN/bioai-evidence-validator/blob/main/examples/quickstart.ipynb).
 
+## Architecture: How It Works
+
+**LinkML is only Layer 1 (the typed record contract).** BioAI Evidence Validator runs a **5-layer deterministic verification pipeline** that separates one-time online source pinning (`bioevidence ground` / `EvidPort`) from 100% offline byte-level recomputation (`$0` local CPU, `0.48 ms/item`):
+
+![BioAI Evidence Validator 5-Layer System Architecture](assets/readme/system-architecture.svg)
+
+1. **L1 · Contract & Integrity (`draft.py`, `engine.py`):** Compiles YAML drafts or JSON records against LinkML → JSON Schema Draft 2020-12 and fast-fails on broken references, duplicate IDs, or profile mismatches.
+2. **L2 · Six Offline Grounders (`grounding.py`, `literature.py`, `evidence_library.py`, `identifiers.py`, `tables.py`, `crosscheck.py`):** Re-hashes content-addressed `SnapshotStore` bytes (`BEV014`) and recomputes PMID/DOI resolution, retractions (`BEV019`), verbatim JATS/EvidPort quotes, OBO ontology roots/labels (`BEV016`/`017`/`023`/`024`), HGNC genes, RefSeq HGVS builds, `Decimal` half-ULP tables, and ClinVar/VBO cross-checks (`BEV025`).
+3. **L3 · Conservative Semantic Guard (`semantic.py`, `semantic_support.py`):** Checks verified quotes for polarity inversion, causal inflation, hedging, non-human scope creep, and `Decimal` statistical bounds (`BEV022`, `BEV027`), with an optional selective hybrid evaluator on ambiguous quotes.
+4. **L4 · Per-Use Policy & Anti-Gaming Feedback (`engine.py`, `profiles/*.yaml`, `feedback.py`):** Decides each `requested_use` independently (`0` admitted, `1` rejected, `2` review_required). Fixable grounder errors go back to the model with exact replacement IDs while `feedback.carry` locks verified evidence; judgment/policy conflicts (`BEV004`/`025`/`027`/`008`–`013`) route strictly to humans.
+5. **L5 · Living Reference & Blinded Gold Standard (`reference.py`, `reference_ui.py`, `review.py`, `audit.py`):** Auto-promotes admitted grounded records into a living `source_verified` ledger (with `BEV019` auto-revocation) and generates per-project blinded `human_gold` kits (`RUBRIC.md` + zero-CDN offline HTML review app + Krippendorff's α/Cohen's κ + Clopper–Pearson bounds).
+
+Read the full deep-dive and module map in [System Architecture](ARCHITECTURE.md) and the rule-by-rule [Engineering Contract](ENGINEERING.md).
+
 Explore four offline evaluations with authored or audited labels. Eight deterministic (`$0` local CPU), realistic text-only blind 3-vendor frontier LLM and hybrid baselines score 90 sealed items in
 [BioCuration-Bench v1](../evaluation/biocuration_bench/README.md), 18 arms (1,800 blind long-context calls across 6 frontier LLMs) score 300 real-paper items in
 [BioCuration-Bench v2](../evaluation/biocuration_bench_v2/README.md), and the [Biomedical LLM Hallucination Atlas](../evaluation/hallucination_atlas/README.md) audits 1,800 open-ended 3-vendor claims across 100 real Open Access PMC papers. The
