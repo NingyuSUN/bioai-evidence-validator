@@ -41,7 +41,7 @@ CROSSREF = "https://api.crossref.org/works/"
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 _BEFORE_CLOSE = re.compile(r"\s+([)\],.;:])")
 _AFTER_OPEN = re.compile(r"([(\[])\s+")
-_REFERENCE_TAIL = re.compile(r"\s*(\([^()]*\)\s*)*(?:[;:]|\.(?!\d)|$)")
+_REFERENCE_TAIL = re.compile(r"\s*(\([^()]*\)\s*)*(?:[;:]|\.|$)")
 MIN_QUOTE_WORDS = 5  # shorter quotes match almost anywhere and prove little
 TITLE_OVERLAP = 0.5  # word-set Jaccard below which a supplied title names a different paper
 _PUNCTUATION = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-",
@@ -55,6 +55,15 @@ def normalize(text: str) -> str:
     return _AFTER_OPEN.sub(r"\1", _BEFORE_CLOSE.sub(r"\1", text))
 
 
+def _is_decimal_point(text: str, index: int) -> bool:
+    return (
+        0 < index < len(text) - 1
+        and text[index] == "."
+        and text[index - 1].isdigit()
+        and text[index + 1].isdigit()
+    )
+
+
 def quote_in(quote: str, text: str) -> bool:
     """Whether a normalised quote is a substring of normalised text (so a quote may start or stop
     inside a sentence), or would be but for its final punctuation: where the text ends, or goes on with
@@ -64,13 +73,14 @@ def quote_in(quote: str, text: str) -> bool:
     start = text.find(quote)
     while start >= 0:
         end = start + len(quote)
-        if not (quote.endswith(".") and end < len(text) and text[end].isdigit()):
+        if not (quote.endswith(".") and _is_decimal_point(text, end - 1)):
             return True
         start = text.find(quote, start + 1)
     core = quote.rstrip(" .;:")
     start = text.find(core)
     while core and start >= 0:
-        if _REFERENCE_TAIL.match(text, start + len(core)):
+        match = _REFERENCE_TAIL.match(text, start + len(core))
+        if match and not (match.group(0).endswith(".") and _is_decimal_point(text, match.end() - 1)):
             return True
         start = text.find(core, start + 1)
     return False

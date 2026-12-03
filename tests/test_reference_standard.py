@@ -533,7 +533,8 @@ def test_layer_b_init_gold_zero_leakage_blinding_and_import_workflow(tmp_path: P
     monkeypatch.undo()
 
     # Test import_blinded_annotations error rejections (half-filled, unknown code, bad labels, empty)
-    blank_rows = list(csv.DictReader((rev_pkt / "blinded_annotations.blank.csv").open(encoding="utf-8")))
+    with (rev_pkt / "blinded_annotations.blank.csv").open(encoding="utf-8", newline="") as handle:
+        blank_rows = list(csv.DictReader(handle))
     ann_out = tmp_path / "annotations.csv"
 
     # 1. Completely blank CSV fails cleanly
@@ -660,7 +661,8 @@ def test_layer_b_init_gold_zero_leakage_blinding_and_import_workflow(tmp_path: P
 
     adj_csv = tmp_path / "adjudications.csv"
     assert main(["review", "adjudication-sheet", str(ann_out), "--output", str(adj_csv)]) == 0
-    adj_rows = list(csv.DictReader(adj_csv.open(encoding="utf-8")))
+    with adj_csv.open(encoding="utf-8", newline="") as handle:
+        adj_rows = list(csv.DictReader(handle))
     assert len(adj_rows) == 1
     for r in adj_rows:
         r.update(
@@ -736,7 +738,8 @@ def test_unified_two_tier_freeze_and_cli_end_to_end(tmp_path: Path, capsys: pyte
     ]) == 0
 
     key = json.loads((kit_dir / "maintainer" / "key.json").read_text(encoding="utf-8"))
-    blank = list(csv.DictReader((kit_dir / "reviewer_packet" / "blinded_annotations.blank.csv").open(encoding="utf-8")))
+    with (kit_dir / "reviewer_packet" / "blinded_annotations.blank.csv").open(encoding="utf-8", newline="") as handle:
+        blank = list(csv.DictReader(handle))
 
     # Overturn one source_verified control in human review to verify freeze excludes overturned controls from Tier 2!
     control_codes = [code for code, info in key["cases"].items() if info["stratum"] == "source_verified"]
@@ -785,7 +788,8 @@ def test_unified_two_tier_freeze_and_cli_end_to_end(tmp_path: Path, capsys: pyte
         "--profile-id", "literature-claim",
         "--output-dir", str(audit_dir),
     ]) == 0
-    audit_sheet = list(csv.DictReader((audit_dir / "audit_sheet.csv").open(encoding="utf-8")))
+    with (audit_dir / "audit_sheet.csv").open(encoding="utf-8", newline="") as handle:
+        audit_sheet = list(csv.DictReader(handle))
     audit_filled = [
         {
             **r,
@@ -1063,7 +1067,8 @@ def test_defensive_validations_and_freeze_modes(tmp_path: Path) -> None:
 
     # import_blinded_annotations validation checks (bad admission, missing metadata, dup in CSV, bad ISO, bad mins)
     key_obj = json.loads((all_cal_dir / "maintainer" / "key.json").read_text(encoding="utf-8"))
-    blank = list(csv.DictReader((all_cal_dir / "reviewer_packet" / "blinded_annotations.blank.csv").open(encoding="utf-8")))
+    with (all_cal_dir / "reviewer_packet" / "blinded_annotations.blank.csv").open(encoding="utf-8", newline="") as handle:
+        blank = list(csv.DictReader(handle))
     base_valid = {
         **blank[0],
         "mapping_label": "correct",

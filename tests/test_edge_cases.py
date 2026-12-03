@@ -63,6 +63,8 @@ def test_quote_in_does_not_truncate_decimal_numbers():
     assert not quote_in("Tumor size dropped by 12.", "Tumor size dropped by 12.8%.")
     assert quote_in("The adjusted p-value was 0.01.", "The adjusted p-value was 0.01 (Table 2).")
     assert quote_in("The adjusted p-value was 0.01.", "The adjusted p-value was 0.01; controls were unchanged.")
+    assert quote_in("Patients did not respond at relapse.", "Patients did not respond at relapse.16 The next cohort...")
+    assert quote_in("Patients did not respond at relapse.", "Patients did not respond at relapse (Table 1).16 Next...")
 
 
 def test_identifier_rejects_non_ascii_digits_and_accepts_http_dx_doi():
