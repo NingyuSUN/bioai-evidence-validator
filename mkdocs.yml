@@ -44,6 +44,7 @@ nav:
       - EvidPort evidence library: EVIDENCE_LIBRARY.md
       - Local MCP validation: EVIDENCE_MCP.md
       - Semantic support: SEMANTIC_SUPPORT.md
+      - Two-tier reference & gold standard: REFERENCE_STANDARD.md
       - Community profiles: community-profiles.md
       - Scope and limitations: LIMITATIONS.md
   - Benchmarks:
@@ -62,6 +63,7 @@ nav:
       - "LLM benchmark: models alone vs. with bioevidence": benchmarks/llm-benchmark.md
       - Single-cell cell-type annotation: benchmarks/singlecell.md
       - "AI extraction from openly licensed papers": benchmarks/civic-extraction.md
+      - Two-tier reference layer (3-domain demo): benchmarks/reference-layer.md
       - Building a gold standard: GOLD_STANDARD.md
       - Review tooling and templates: review-tooling.md
       - ClinVar expert-review kit: benchmarks/clinvar-review.md

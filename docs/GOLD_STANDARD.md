@@ -18,6 +18,16 @@ runtime admission rule, automatically approve a record, or overwrite evidence fi
 The existing record-level human adjudications and these independent evaluation labels
 have different purposes and must be stored separately.
 
+## Automated two-tier reference & blinded UI workflow
+
+For end-to-end CLI automation of this protocol—combining a living `source_verified`
+provenance ledger (with automatic `BEV019` retraction and hash-drift revocation),
+auto-generated project-tailored `RUBRIC.md` and standalone offline `review_app.html`
+blinded review kits, canonical CSV unblinding into `annotations.csv`, and unified
+SHA-256 release freezing—see [Two-Tier Reference & Gold-Standard Layer](REFERENCE_STANDARD.md)
+and the worked 3-domain demo in [`examples/reference_layer/`](../examples/reference_layer/README.md).
+Automated `source_verified` entries remain strictly separated from `human_gold` labels.
+
 ## Workflow states
 
 | State | Required work | Output |

@@ -1,0 +1,165 @@
+{
+  "contract_version": 1,
+  "offline_only": true,
+  "domains": [
+    {
+      "domain": "Biomedical Literature Curation",
+      "profile_id": "literature-claim",
+      "initial_ledger_counts": {
+        "active": 2,
+        "revoked": 0,
+        "review_queue": 2,
+        "by_tier": {
+          "source_verified": {
+            "active": 2,
+            "revoked": 0
+          },
+          "human_gold": {
+            "active": 0,
+            "revoked": 0
+          }
+        },
+        "by_use": {
+          "knowledge_base": {
+            "active": 0,
+            "revoked": 0,
+            "review_queue": 1
+          },
+          "research_summary": {
+            "active": 2,
+            "revoked": 0,
+            "review_queue": 1
+          }
+        }
+      },
+      "post_retraction_ledger_counts": {
+        "active": 2,
+        "revoked": 1,
+        "review_queue": 4,
+        "by_tier": {
+          "source_verified": {
+            "active": 2,
+            "revoked": 1
+          },
+          "human_gold": {
+            "active": 0,
+            "revoked": 0
+          }
+        },
+        "by_use": {
+          "knowledge_base": {
+            "active": 0,
+            "revoked": 0,
+            "review_queue": 1
+          },
+          "research_summary": {
+            "active": 2,
+            "revoked": 1,
+            "review_queue": 3
+          }
+        }
+      },
+      "revoked_case_ids": [
+        "bioev:lit-kcnq4-hearing"
+      ],
+      "revocation_codes": [
+        "BEV019"
+      ],
+      "evidport_citations_verified": 2,
+      "blinded_packet_cases": 4,
+      "frozen_tier_counts": {
+        "human_gold": 5,
+        "source_verified": 2
+      },
+      "frozen_revoked_excluded": 1,
+      "clopper_pearson_95_upper_bound": 0.776394,
+      "manifest_sha256": "3dc1d9d97a2e01aaf2cf9bb436846e47a29d38886e57fb5c2966ac3012e04753"
+    },
+    {
+      "domain": "Clinical Variant Triage",
+      "profile_id": "clinvar-germline",
+      "candidate_records": 8,
+      "ledger_counts": {
+        "active": 12,
+        "revoked": 0,
+        "review_queue": 12,
+        "by_tier": {
+          "source_verified": {
+            "active": 12,
+            "revoked": 0
+          },
+          "human_gold": {
+            "active": 0,
+            "revoked": 0
+          }
+        },
+        "by_use": {
+          "clinical_reference": {
+            "active": 4,
+            "revoked": 0,
+            "review_queue": 4
+          },
+          "expert_reference": {
+            "active": 2,
+            "revoked": 0,
+            "review_queue": 6
+          },
+          "research_summary": {
+            "active": 6,
+            "revoked": 0,
+            "review_queue": 2
+          }
+        }
+      },
+      "blinded_packet_cases": 6,
+      "frozen_tier_counts": {
+        "human_gold": 18,
+        "source_verified": 12
+      },
+      "manifest_sha256": "25623ac108e2119b22eec38555152f7dc711159e2d76c579f13e7b7e98002614"
+    },
+    {
+      "domain": "ClinGen Gene-Disease Validity",
+      "profile_id": "gene-disease-validity",
+      "ledger_counts": {
+        "active": 15,
+        "revoked": 0,
+        "review_queue": 3,
+        "by_tier": {
+          "source_verified": {
+            "active": 15,
+            "revoked": 0
+          },
+          "human_gold": {
+            "active": 0,
+            "revoked": 0
+          }
+        },
+        "by_use": {
+          "curated_catalog": {
+            "active": 7,
+            "revoked": 0,
+            "review_queue": 2
+          },
+          "research_summary": {
+            "active": 8,
+            "revoked": 0,
+            "review_queue": 1
+          }
+        }
+      },
+      "blinded_packet_cases": 6,
+      "frozen_tier_counts": {
+        "human_gold": 12,
+        "source_verified": 15
+      },
+      "manifest_sha256": "eb28b42a081ca260a00bb8f4a098c7c29281f0e90f71544b9dd5b232c8043ed2"
+    }
+  ],
+  "totals": {
+    "domains_verified": 3,
+    "active_source_verified": 29,
+    "resolved_human_gold": 35,
+    "revocations_triggered": 1
+  }
+}

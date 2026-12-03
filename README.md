@@ -102,6 +102,7 @@ The first two showcases compare deterministic `$0` local-CPU gates against reali
 | [ClinGen Gene–Disease Profile](community/profiles/gene-disease-validity/README.md) | Compare the research-summary and human-reviewed catalog decisions for the same assigned classification. |
 | [ClinVar germline](examples/clinvar_germline/README.md) | Follow 5,026 variants across pinned ClinVar snapshots and examine how dissenting submissions predict later reclassification. |
 | [VBO canine name mapping](examples/vbo_canine/README.md) | Inspect the ontology mappings and controls: zero of 160 injected faults or 48 forged sources admitted. |
+| [Project-Agnostic Reference & Gold-Standard Layer](examples/reference_layer/README.md) | Build a living `source_verified` provenance ledger (with `BEV019` retraction auto-revocation), generate blinded human review kits + standalone offline [Blind Review App demo](https://ningyusun.github.io/bioai-evidence-validator/reference_review_demo/), and freeze SHA-256-sealed two-tier releases across Literature/EvidPort, ClinVar, and ClinGen. [User guide](docs/REFERENCE_STANDARD.md) |
 
 To replay the extraction and single-cell scores offline from a checkout with the frozen dependencies installed, run
 

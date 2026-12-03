@@ -151,6 +151,7 @@ result rest on that alone (`BEV008`). The manually curated version of the same c
 | Know exactly what is checked | [Engineering contract](ENGINEERING.md) |
 | Map records to ECO, Biolink or VA-Spec | [Standards alignment](STANDARDS.md) |
 | Evaluate on my own project | [Building a gold standard](GOLD_STANDARD.md) |
+| Build a project-agnostic reference & gold-standard layer | [Two-tier reference guide](REFERENCE_STANDARD.md), [3-domain offline demo](../examples/reference_layer/README.md), [Blind Review App demo](https://ningyusun.github.io/bioai-evidence-validator/reference_review_demo/) |
 | See what is next | [AI validation roadmap](AI_VALIDATION_ROADMAP.md) |
 | Contribute | [Contributing](../CONTRIBUTING.md) |
 
