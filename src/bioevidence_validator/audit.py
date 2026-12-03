@@ -142,9 +142,12 @@ def audit_score(manifest: dict[str, Any], final: dict[Unit, dict[str, str]],
         recorded = (row.get("minutes_spent") or "").strip()
         if case and row["requested_use"] == use and recorded:
             try:
-                minutes[case["route"]] += float(recorded)
+                elapsed = float(recorded)
             except ValueError:
                 raise ValueError(f"{row['case_id']}: minutes_spent must be a number, not {recorded!r}") from None
+            if not math.isfinite(elapsed) or elapsed < 0:
+                raise ValueError(f"{row['case_id']}: minutes_spent must be finite and non-negative, not {recorded!r}")
+            minutes[case["route"]] += elapsed
             timed[case["route"]] += 1
     routes: dict[str, dict[str, Any]] = {}
     pending = []

@@ -41,7 +41,7 @@ CROSSREF = "https://api.crossref.org/works/"
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 _BEFORE_CLOSE = re.compile(r"\s+([)\],.;:])")
 _AFTER_OPEN = re.compile(r"([(\[])\s+")
-_REFERENCE_TAIL = re.compile(r"\s*(\([^()]*\)\s*)*([.;:]|$)")
+_REFERENCE_TAIL = re.compile(r"\s*(\([^()]*\)\s*)*(?:[;:]|\.(?!\d)|$)")
 MIN_QUOTE_WORDS = 5  # shorter quotes match almost anywhere and prove little
 TITLE_OVERLAP = 0.5  # word-set Jaccard below which a supplied title names a different paper
 _PUNCTUATION = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-",
@@ -59,8 +59,14 @@ def quote_in(quote: str, text: str) -> bool:
     """Whether a normalised quote is a substring of normalised text (so a quote may start or stop
     inside a sentence), or would be but for its final punctuation: where the text ends, or goes on with
     trailing parenthetical references such as `(Table 2, Fig. 3)` that the quote leaves out."""
-    if quote in text:
+    if not quote:
         return True
+    start = text.find(quote)
+    while start >= 0:
+        end = start + len(quote)
+        if not (quote.endswith(".") and end < len(text) and text[end].isdigit()):
+            return True
+        start = text.find(quote, start + 1)
     core = quote.rstrip(" .;:")
     start = text.find(core)
     while core and start >= 0:
@@ -73,12 +79,12 @@ def quote_in(quote: str, text: str) -> bool:
 def identifier(uri: str) -> str | None:
     """Canonical `pmid:`, `pmcid:` or `doi:` key for a publication URI, or None."""
     value = uri.strip()
-    for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/"):
+    for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "http://dx.doi.org/"):
         if value.lower().startswith(prefix):
             value = "doi:" + value[len(prefix):]
     scheme, _, rest = value.partition(":")
     scheme, rest = scheme.lower(), rest.strip()
-    if scheme == "pmid" and rest.isdigit():
+    if scheme == "pmid" and rest.isascii() and rest.isdigit():
         return f"pmid:{int(rest)}"
     if scheme == "pmcid" and re.fullmatch(r"(?i)pmc\d+", rest):
         return "pmcid:" + rest.upper()

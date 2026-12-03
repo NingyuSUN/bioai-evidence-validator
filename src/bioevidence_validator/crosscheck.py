@@ -53,7 +53,7 @@ class ReferenceGrounder:
 
     @classmethod
     def from_table(cls, data: bytes, **options: Any) -> ReferenceGrounder:
-        text = data.decode("utf-8")
+        text = data.decode("utf-8-sig")
         delimiter = "\t" if "\t" in text.partition("\n")[0] else ","
         return cls(csv.DictReader(io.StringIO(text), delimiter=delimiter), **options)
 

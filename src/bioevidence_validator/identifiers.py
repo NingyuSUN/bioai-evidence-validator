@@ -38,8 +38,11 @@ HUMAN = "NCBITaxon:9606"
 
 def pairs(text: str | None) -> dict[str, str]:
     """`key=value` pairs separated by `;`; empty when the text is not written that way."""
+    cleaned = (text or "").strip().rstrip(";").strip()
+    if not cleaned:
+        return {}
     out = {}
-    for part in (text or "").split(";"):
+    for part in cleaned.split(";"):
         key, sep, value = part.partition("=")
         if not sep or not key.strip():
             return {}
@@ -150,10 +153,16 @@ class Ontology:
 
     @cache  # noqa: B019 - one instance per pinned release, kept for the process
     def _ancestors(self, curie: str) -> frozenset[str]:
-        term = self.terms.get(curie)
-        found = {curie}
-        for parent in term.parents if term else []:
-            found |= self._ancestors(parent)
+        found: set[str] = set()
+        stack = [curie]
+        while stack:
+            current = stack.pop()
+            if current in found:
+                continue
+            found.add(current)
+            term = self.terms.get(current)
+            if term:
+                stack.extend(term.parents)
         return frozenset(found)
 
     def related(self, a: str, b: str) -> bool:
@@ -266,7 +275,7 @@ class Genes:
 
     @classmethod
     def from_hgnc(cls, data: bytes, version: str = "") -> Genes:
-        return cls(csv.DictReader(io.StringIO(data.decode("utf-8")), delimiter="\t"), version)
+        return cls(csv.DictReader(io.StringIO(data.decode("utf-8-sig")), delimiter="\t"), version)
 
     def problem(self, symbol: str) -> tuple[str, str] | None:
         """(rule code, message) for a symbol that is not an approved one."""
@@ -354,14 +363,15 @@ class Assemblies:
     def from_reports(cls, reports: Iterable[bytes]) -> Assemblies:
         sequences = {}
         for data in reports:
-            text = data.decode("utf-8")
+            text = data.decode("utf-8-sig")
             match = re.search(r"^# Assembly name:\s*(\S+)", text, re.M)
             build = (match.group(1) if match else "").split(".")[0]
             for line in text.splitlines():
                 cells = line.split("\t")
                 if line.startswith("#") or len(cells) < 9 or cells[6] == "na":
                     continue
-                sequences[cells[6]] = (build, cells[0], int(cells[8]) if cells[8].isdigit() else 0)
+                length = int(cells[8]) if cells[8].isascii() and cells[8].isdigit() else 0
+                sequences[cells[6]] = (build, cells[0], length)
         return cls(sequences)
 
 

@@ -57,7 +57,7 @@ class SnapshotStore:
     """Local source bytes, looked up by frozen SHA-256 and re-hashed when loaded (never trusted by name)."""
 
     def __init__(self, loaders: dict[str, Callable[[], bytes]] | None = None):
-        self._loaders = dict(loaders or {})
+        self._loaders = {key.lower(): loader for key, loader in (loaders or {}).items()}
         self._cache: dict[str, tuple[bytes | None, bool]] = {}
 
     @classmethod
@@ -75,11 +75,12 @@ class SnapshotStore:
         return cls(loaders)
 
     def _load(self, sha256: str) -> tuple[bytes | None, bool]:
-        if sha256 not in self._cache:
-            loader = self._loaders.get(sha256)
+        key = sha256.lower()
+        if key not in self._cache:
+            loader = self._loaders.get(key)
             data = loader() if loader else None
-            self._cache[sha256] = (data, data is not None and hashlib.sha256(data).hexdigest() == sha256)
-        return self._cache[sha256]
+            self._cache[key] = (data, data is not None and hashlib.sha256(data).hexdigest() == key)
+        return self._cache[key]
 
     def get(self, sha256: str) -> bytes | None:
         return self._load(sha256)[0]

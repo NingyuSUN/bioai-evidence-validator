@@ -26,10 +26,10 @@ from .identifiers import pairs
 
 
 def parse_table(data: bytes) -> tuple[list[str], list[dict[str, str]]]:
-    text = data.decode("utf-8")
+    text = data.decode("utf-8-sig")
     delimiter = "\t" if "\t" in text.partition("\n")[0] else ","
     reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
-    rows = [{k: (v or "").strip() for k, v in row.items()} for row in reader]
+    rows = [{k: (v or "").strip() for k, v in row.items() if k is not None} for row in reader]
     return list(reader.fieldnames or []), rows
 
 
@@ -41,7 +41,10 @@ def same_value(claimed: str, actual: str) -> bool:
     exponent = number.as_tuple().exponent
     if not isinstance(exponent, int) or not value.is_finite():
         return False
-    return abs(number - value) <= Decimal((0, (5,), exponent - 1))
+    try:
+        return abs(number - value) <= Decimal((0, (5,), exponent - 1))
+    except ArithmeticError:
+        return False
 
 
 class TableGrounder:
@@ -78,8 +81,9 @@ class TableGrounder:
                 add("BEV015", "The table's bytes for this frozen hash are not in the snapshot store.")
                 continue
             columns, rows = table
-            key, claims = pairs(item["locator"]), pairs(item.get("extracted_text"))
-            if not key or (item.get("extracted_text") and not claims):
+            extracted = (item.get("extracted_text") or "").strip()
+            key, claims = pairs(item["locator"]), pairs(extracted)
+            if not key or (extracted and not claims):
                 add("BEV024", "A table citation needs a locator, and any claimed values, written as key=value pairs.")
                 continue
             unknown = sorted(set(key) - set(columns)) + sorted(set(claims) - set(columns))

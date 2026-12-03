@@ -194,7 +194,7 @@ def _run(args) -> int:
     if args.command == "ground":
         if args.output.resolve() == args.input.resolve():
             raise ValueError("Output must not overwrite the input record")
-        record = json.loads(args.input.read_text(encoding="utf-8"),
+        record = json.loads(args.input.read_text(encoding="utf-8-sig"),
                             object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
         _check_depth(record)
         grounded, catalog = ground_record(record, args.snapshot_dir, http_fetch(args.email), refresh=args.refresh,
@@ -211,7 +211,7 @@ def _run(args) -> int:
         raise ValueError("Output must not overwrite an input, schema, or profile")
     if args.evidence_library and args.output and args.output.resolve().is_relative_to(args.evidence_library.resolve()):
         raise ValueError("Validation output must be outside the read-only evidence library")
-    record = json.loads(args.input.read_text(encoding="utf-8"),
+    record = json.loads(args.input.read_text(encoding="utf-8-sig"),
                         object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
     _check_depth(record)
     grounders: list = []

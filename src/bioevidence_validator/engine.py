@@ -166,7 +166,7 @@ def evaluate_profile(record: dict, profile: dict, verified: set[str] | None = No
     if statement["statement_status"] in {"rejected", "superseded"}:
         add("BEV001", "error", "A rejected or superseded statement is ineligible.", "$.statement.statement_status")
     for index, source in enumerate(record["source_artifacts"]):
-        if source.get("observed_sha256") and source["observed_sha256"] != source["sha256"]:
+        if source.get("observed_sha256") and source["observed_sha256"].lower() != source["sha256"].lower():
             add("BEV002", "error", "Observed source hash differs from the frozen hash.", f"$.source_artifacts[{index}].observed_sha256")
     for key, value, path in [("predicates", statement["predicate"], "$.statement.predicate"),
                              ("subject_types", statement["subject"]["entity_type"], "$.statement.subject.entity_type"),
