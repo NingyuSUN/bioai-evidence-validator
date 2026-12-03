@@ -249,8 +249,10 @@ def test_render_review_app_offline_xss_escaping_and_strict_blinding() -> None:
             [node_bin, "--input-type=commonjs", "--check"],
             input=inline_scripts[0],
             text=True,
+            encoding="utf-8",
             capture_output=True,
             check=False,
+            timeout=30,
         )
         assert proc.returncode == 0, proc.stderr
 
