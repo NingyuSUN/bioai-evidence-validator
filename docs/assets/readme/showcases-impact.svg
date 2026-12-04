@@ -1,100 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="424" viewBox="0 0 960 424"
-     role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-  <title id="title">BioCuration-Bench, ACMG/AMP Clinical Triage and the ClinGen Gene-Disease Profile</title>
-  <desc id="desc">On 90 sealed synthetic items, naked text-only blind frontier LLMs score J = 0.822 to 0.844 with 16.7% to 18.9% hallucination leakage at 3.3 to 10.4 seconds per item; the deterministic full trust stack reaches J = 0.933 and 4.8% leakage in 0.48 ms at $0 local CPU, and the selective 3-vendor hybrid reaches J = 0.956 with 100% specificity. On 28 ACMG/AMP cases, unguarded replay scores 22/28 with 6/6 false P/LP calls, naked 3-vendor LLMs score 21/28 to 27/28, and EvidPort + BEV027 grounded triage reaches 28/28 (100.0%) with 0/6 false P/LP calls. Seven ClinGen validity tiers enforce separate research-summary and human-reviewed catalog policies.</desc>
-  <rect x="1" y="1" width="958" height="422" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <path d="M320 24v376 M640 24v376" stroke="#E2E8F0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="si-title si-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, 'DejaVu Sans', Helvetica Neue, Arial, sans-serif">
+  <title id="si-title">BioAI Evidence Validator Real-Data Benchmarks: BioCuration-Bench v2, Hallucination Atlas, and ACMG-Triage v2</title>
+  <desc id="si-desc">Three real-data 3-vendor benchmarks totaling 4,800 blind frontier LLM calls. BioCuration-Bench v2 across 300 sealed PMC items reaches J = 0.987 (100% recall, 0.0% leakage, $1.29 per 1k) versus naked LLMs at J = 0.500 to 0.907 while saving 36.3% of LLM calls. Biomedical LLM Hallucination Atlas across 100 PMC papers and 1,800 wild claims flags 9.8% (4.4% causal inflation, 3.3% scope omission, 1.4% quote alteration, 1.0% numeric drift) with 100% of quote defects caught at $0 CPU. ACMG-Triage v2 across 200 real ClinVar variants lifts P/LP vs B/LB macro-F1 from 51.4% to 69.1%, cuts critical reversals from 2.7% to 0.4% (0.0% at 2/3 consensus), and cuts unverified citations from 40.9% to 0.0%.</desc>
 
-  <!-- Column eyebrows (>= 13px floor) -->
-  <g fill="#575757" font-size="13.5">
-    <text x="26" y="36">Realistic text-only LLM + hybrid</text>
-    <text x="346" y="36">28-case 3-vendor clinical eval</text>
-    <text x="666" y="36">Curation policy</text>
-  </g>
+  <rect x="1" y="1" width="958" height="438" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M1 13q0-12 12-12h934q12 0 12 12v51H1Z" fill="#EDF4EF"/>
+  <path d="M1 64H959" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="26" y="32" font-size="19.5" font-weight="700" fill="#03522D">Real-Data Multi-Vendor Benchmarks · 4,800 Blind Frontier LLM Calls</text>
+  <text x="26" y="53" font-size="13.5" font-weight="400" fill="#575757">OpenAI, Anthropic &amp; Google evaluated blind vs deterministic $0 EvidPort + BEV027 + YAML policy gates</text>
+  <path d="M320 76v348 M640 76v348" stroke="#E2E8F0" stroke-width="1"/>
 
-  <!-- Column headers -->
-  <g fill="#03522D" font-size="25" font-weight="700">
-    <text x="26" y="74">BioCuration-Bench
-      <tspan x="26" y="104" font-size="21" fill="#197A56">90 Sealed Items</tspan>
-    </text>
-    <text x="346" y="74">ACMG/AMP
-      <tspan x="346" y="104">Clinical Triage</tspan>
-    </text>
-    <text x="666" y="74">ClinGen
-      <tspan x="666" y="104">Gene-Disease Profile</tspan>
-    </text>
-  </g>
-  <path d="M26 124H294 M346 124H614 M666 124H934" stroke="#197A56"/>
+  <!-- Column 1: BioCuration-Bench v2 -->
+  <text x="26" y="96" font-size="13.5" font-weight="600" fill="#575757">300 sealed items · 1,800 calls</text>
+  <text x="26" y="126" font-size="21" font-weight="700" fill="#03522D">BioCuration-Bench v2</text>
+  <path d="M26 142H292" stroke="#197A56" stroke-width="1.5"/>
 
-  <!-- Headline numbers -->
-  <g font-weight="700">
-    <text x="26" y="178" font-size="37" fill="#03522D">J = 0.956</text>
-    <g font-size="37" aria-label="22/28 to 28/28">
-      <text x="346" y="178" fill="#197A56">22/28</text>
-      <path d="M460 165h24m-6-6 6 6-6 6" fill="none" stroke="#212427" stroke-width="1.7"/>
-      <text x="498" y="178" fill="#03522D">28/28</text>
-    </g>
-    <text x="666" y="178" font-size="40" fill="#197A56">7</text>
-  </g>
-  <text x="704" y="175" font-size="16" font-weight="600" fill="#212427">validity tiers</text>
+  <text x="26" y="186" font-size="32" font-weight="700" fill="#03522D">J = 0.987</text>
+  <text x="26" y="210" font-size="13.5" font-weight="400" fill="#575757">Stack + Gemini 4 Neon ($1.29 / 1k)</text>
 
-  <!-- Sub-captions -->
-  <g fill="#575757" font-size="14.5">
-    <text x="26" y="207">Hybrid gate (95.6% rec, 100% spec)
-      <tspan x="26" y="227">Local stack ($0, 0.48 ms): J = 0.933</tspan>
-    </text>
-    <text x="346" y="207">Grounded 5-class accuracy
-      <tspan x="346" y="227">EvidPort + BEV027 + Bayesian</tspan>
-    </text>
-    <text x="666" y="207">One assigned class,
-      <tspan x="666" y="227">two intended uses</tspan>
-    </text>
-  </g>
+  <text x="26" y="250" font-size="13.5" font-weight="600" fill="#212427">Naked 6-LLM J</text>
+  <text x="292" y="250" font-size="13.5" font-weight="700" fill="#575757" text-anchor="end">0.500 - 0.907</text>
+  <path d="M26 264H292" stroke="#E2E8F0" stroke-width="1"/>
 
-  <!-- Left & middle metric rows -->
-  <g fill="#212427" font-size="14.5" font-weight="600">
-    <text x="26" y="269">Naked text-only J</text>
-    <text x="26" y="315">Hallucination leak</text>
-    <text x="26" y="361">Local CPU vs API</text>
-    <text x="346" y="269">Naked 3-vendor LLMs</text>
-    <text x="346" y="315">False P/LP calls</text>
-    <text x="346" y="361">Invalid claims caught</text>
-  </g>
-  <g fill="#03522D" text-anchor="end" font-size="14.5" font-weight="700">
-    <text x="294" y="269">0.822 - 0.844</text>
-    <g aria-label="16.7% to 4.8%">
-      <text x="218" y="315" fill="#575757">16.7%</text>
-      <path d="M226 310h20m-5-4 5 4-5 4" fill="none" stroke="#212427" stroke-width="1.5"/>
-      <text x="294" y="315">4.8%</text>
-    </g>
-    <text x="294" y="361">0.48 ms vs 3-10 s</text>
+  <text x="26" y="290" font-size="13.5" font-weight="600" fill="#212427">Hybrid recall / leak</text>
+  <text x="292" y="290" font-size="13.5" font-weight="700" fill="#03522D" text-anchor="end">100% / 0.0%</text>
+  <path d="M26 304H292" stroke="#E2E8F0" stroke-width="1"/>
 
-    <text x="614" y="269">21/28 - 27/28</text>
-    <g aria-label="6/6 to 0/6">
-      <text x="548" y="315" fill="#575757">6/6</text>
-      <path d="M557 310h21m-5-4 5 4-5 4" fill="none" stroke="#212427" stroke-width="1.5"/>
-      <text x="614" y="315">0/6</text>
-    </g>
-    <text x="614" y="361">7/7 (100%)</text>
-  </g>
-  <path d="M26 286H294 M26 332H294 M26 378H294 M346 286H614 M346 332H614 M346 378H614" stroke="#E2E8F0"/>
+  <text x="26" y="330" font-size="13.5" font-weight="600" fill="#212427">$0 CPU stack (1.4 ms)</text>
+  <text x="292" y="330" font-size="13.5" font-weight="700" fill="#197A56" text-anchor="end">J = 0.727</text>
+  <path d="M26 344H292" stroke="#E2E8F0" stroke-width="1"/>
 
-  <!-- Footnotes (>= 13px floor) -->
-  <g fill="#575757" font-size="13">
-    <text x="26" y="401">Catches PDF hazards + Claude scope leak</text>
-    <text x="346" y="401">15 ACMG rules · Brier = 0.0013</text>
-  </g>
+  <text x="26" y="370" font-size="13.5" font-weight="600" fill="#212427">LLM calls short-circuited</text>
+  <text x="292" y="370" font-size="13.5" font-weight="700" fill="#03522D" text-anchor="end">36.3%</text>
+  <path d="M26 384H292" stroke="#E2E8F0" stroke-width="1"/>
 
-  <!-- Right column policy tiers -->
-  <g fill="#212427" font-size="15.5" font-weight="700">
-    <text x="666" y="269">Research summary</text>
-    <text x="666" y="335">Human-reviewed catalog</text>
-  </g>
-  <g fill="#575757" font-size="14.5">
-    <text x="666" y="292">Trace the classification to its source.</text>
-    <text x="666" y="358">Add the assessment and
-      <tspan x="666" y="379">human acceptance.</tspan>
-    </text>
-  </g>
-  <path d="M666 310H934" stroke="#E2E8F0"/>
+  <text x="26" y="414" font-size="13" font-weight="400" fill="#575757">105 OA PMC XMLs + real retractions</text>
+
+  <!-- Column 2: Hallucination Atlas -->
+  <text x="346" y="96" font-size="13.5" font-weight="600" fill="#575757">100 PMC papers · 1,800 claims</text>
+  <text x="346" y="126" font-size="21" font-weight="700" fill="#03522D">Hallucination Atlas</text>
+  <path d="M346 142H612" stroke="#197A56" stroke-width="1.5"/>
+
+  <text x="346" y="186" font-size="32" font-weight="700" fill="#197A56">9.8%</text>
+  <text x="434" y="184" font-size="16" font-weight="700" fill="#212427">wild claims flagged</text>
+  <text x="346" y="210" font-size="13.5" font-weight="400" fill="#575757">177 / 1,800 flagged · 90.2% clean</text>
+
+  <text x="346" y="250" font-size="13.5" font-weight="600" fill="#212427">Causal inflation</text>
+  <text x="612" y="250" font-size="13.5" font-weight="700" fill="#212427" text-anchor="end">4.4%</text>
+  <path d="M346 264H612" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="346" y="290" font-size="13.5" font-weight="600" fill="#212427">Scope / dose omission</text>
+  <text x="612" y="290" font-size="13.5" font-weight="700" fill="#212427" text-anchor="end">3.3%</text>
+  <path d="M346 304H612" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="346" y="330" font-size="13.5" font-weight="600" fill="#212427">Quote / numeric drift</text>
+  <text x="612" y="330" font-size="13.5" font-weight="700" fill="#575757" text-anchor="end">1.4% / 1.0%</text>
+  <path d="M346 344H612" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="346" y="370" font-size="13.5" font-weight="600" fill="#212427">$0 quote defect catch</text>
+  <text x="612" y="370" font-size="13.5" font-weight="700" fill="#03522D" text-anchor="end">100% (25/25)</text>
+  <path d="M346 384H612" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="346" y="414" font-size="13" font-weight="400" fill="#575757">26.6% total defects caught at $0 CPU</text>
+
+  <!-- Column 3: ACMG-Triage v2 -->
+  <text x="666" y="96" font-size="13.5" font-weight="600" fill="#575757">200 ClinVar alleles · 1,200 calls</text>
+  <text x="666" y="126" font-size="21" font-weight="700" fill="#03522D">ACMG-Triage v2</text>
+  <path d="M666 142H930" stroke="#197A56" stroke-width="1.5"/>
+
+  <text x="666" y="186" font-size="27" font-weight="700" fill="#575757">51.4%</text>
+  <path d="M754 176H776" fill="none" stroke="#212427" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M770 172L776 176L770 180" fill="none" stroke="#212427" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="784" y="186" font-size="30" font-weight="700" fill="#03522D">69.1%</text>
+  <text x="666" y="210" font-size="13.5" font-weight="400" fill="#575757">P/LP vs B/LB macro-F1 (+17.7 pp)</text>
+
+  <text x="666" y="250" font-size="13.5" font-weight="600" fill="#212427">Critical reversals</text>
+  <text x="856" y="250" font-size="13.5" font-weight="700" fill="#575757" text-anchor="end">2.7%</text>
+  <path d="M864 245H880" fill="none" stroke="#212427" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M875 242L880 245L875 248" fill="none" stroke="#212427" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="930" y="250" font-size="13.5" font-weight="700" fill="#03522D" text-anchor="end">0.4%</text>
+  <path d="M666 264H930" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="666" y="290" font-size="13.5" font-weight="600" fill="#212427">2/3 consensus errors</text>
+  <text x="930" y="290" font-size="13.5" font-weight="700" fill="#03522D" text-anchor="end">0.0% (0/160)</text>
+  <path d="M666 304H930" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="666" y="330" font-size="13.5" font-weight="600" fill="#212427">Unverified cites</text>
+  <text x="856" y="330" font-size="13.5" font-weight="700" fill="#575757" text-anchor="end">40.9%</text>
+  <path d="M864 325H880" fill="none" stroke="#212427" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M875 322L880 325L875 328" fill="none" stroke="#212427" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="930" y="330" font-size="13.5" font-weight="700" fill="#03522D" text-anchor="end">0.0%</text>
+  <path d="M666 344H930" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="666" y="370" font-size="13.5" font-weight="600" fill="#212427">Brier score</text>
+  <text x="852" y="370" font-size="13.5" font-weight="700" fill="#575757" text-anchor="end">0.170</text>
+  <path d="M860 365H876" fill="none" stroke="#212427" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M871 362L876 365L871 368" fill="none" stroke="#212427" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="930" y="370" font-size="13.5" font-weight="700" fill="#03522D" text-anchor="end">0.082</text>
+  <path d="M666 384H930" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="666" y="414" font-size="13" font-weight="400" fill="#575757">19 Mendelian genes · Tavtigian 15-rule</text>
 </svg>
