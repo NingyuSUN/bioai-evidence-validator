@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" role="img" aria-labelledby="sa-title sa-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, 'DejaVu Sans', Helvetica Neue, Arial, sans-serif">
-  <title id="sa-title">BioAI Evidence Validator 5-Layer System Architecture</title>
-  <desc id="sa-desc">Online source pinning into a content-addressed SHA-256 SnapshotStore feeds a 5-layer offline deterministic verification engine: Layer 1 LinkML schema and integrity, Layer 2 six offline source grounders, Layer 3 conservative semantic support, Layer 4 declarative per-use policy and anti-gaming feedback loop, and Layer 5 living source_verified and blinded human_gold reference layer.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="746" viewBox="0 0 960 746" role="img" aria-labelledby="sa-title sa-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, 'DejaVu Sans', Helvetica Neue, Arial, sans-serif">
+  <title id="sa-title">BioAI Evidence Validator 5-Layer System Architecture and Gold-Standard Back-Loop</title>
+  <desc id="sa-desc">Online source pinning into a content-addressed SHA-256 SnapshotStore feeds a 5-layer offline deterministic verification engine: Layer 1 LinkML schema and integrity, Layer 2 offline source and reference-standard grounders, Layer 3 conservative semantic support, Layer 4 declarative per-use policy and anti-gaming feedback loop, and Layer 5 living source_verified and blinded human_gold reference layer with a closed L5-to-L2 Gold-Standard Back-Loop via --reference-standard and bioevidence reference calibrate that never weakens base byte verification.</desc>
 
   <!-- Outer Frame -->
-  <rect x="1" y="1" width="958" height="648" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="1" y="1" width="958" height="744" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="28" y="32" fill="#575757" font-size="13.5" font-weight="600">System Architecture · End-to-End Verification &amp; Anti-Gaming Feedback Pipeline</text>
-  <text x="28" y="64" fill="#03522D" font-size="24" font-weight="700">How It Works: 5 Deterministic Layers Beyond LinkML</text>
+  <text x="28" y="32" fill="#575757" font-size="13.5" font-weight="600">System Architecture · End-to-End Verification, Anti-Gaming Feedback &amp; Gold-Standard Back-Loop</text>
+  <text x="28" y="64" fill="#03522D" font-size="23.5" font-weight="700">How It Works: 5 Deterministic Layers + Self-Improving Back-Loop</text>
   <path d="M28 80H932" stroke="#E2E8F0" stroke-width="1.2"/>
 
   <!-- Row 1: Trust Boundary Strip -->
@@ -60,20 +60,21 @@
   <path d="M210 331H225" fill="none" stroke="#03522D" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M220 327L226 331L220 335" fill="none" stroke="#03522D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Layer 2: Six Offline Grounders -->
-  <rect x="228" y="198" width="254" height="266" rx="8" fill="#FFFFFF" stroke="#197A56" stroke-width="1.4"/>
+  <!-- Layer 2: Offline Grounders + ReferenceStandardGrounder -->
+  <rect x="228" y="198" width="254" height="266" rx="8" fill="#FFFFFF" stroke="#197A56" stroke-width="1.5"/>
   <path d="M228 206a8 8 0 0 1 8-8h238a8 8 0 0 1 8 8v28h-254z" fill="#197A56"/>
-  <text x="240" y="221" fill="#FFFFFF" font-size="14" font-weight="700">L2 · Offline Grounders (6)</text>
-  <text x="240" y="255" fill="#03522D" font-size="13.5" font-weight="700">Recompute from Pinned Bytes</text>
-  <text x="240" y="279" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">1. Bytes:</tspan> SHA-256 re-hash (BEV014)</text>
-  <text x="240" y="302" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">2. Literature:</tspan> JATS quote &amp; retract</text>
-  <text x="240" y="325" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">3. EvidPort:</tspan> PDF block &amp; stdio MCP</text>
-  <text x="240" y="348" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">4. Ontology:</tspan> OBO roots &amp; labels</text>
-  <text x="240" y="371" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">5. Gene/Var:</tspan> HGNC · RefSeq HGVS</text>
-  <text x="240" y="394" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">6. Table/Ref:</tspan> ULP &amp; ClinVar/VBO</text>
-  <rect x="238" y="414" width="234" height="40" rx="6" fill="#F7FAF8" stroke="#E2E8F0"/>
+  <text x="240" y="221" fill="#FFFFFF" font-size="14" font-weight="700">L2 · Offline Grounders</text>
+  <text x="240" y="253" fill="#03522D" font-size="13.5" font-weight="700">Pinned Bytes + Gold Precedent</text>
+  <text x="240" y="274" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">1. Bytes:</tspan> SHA-256 re-hash (BEV014)</text>
+  <text x="240" y="294" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">2. Literature:</tspan> JATS quote &amp; retract</text>
+  <text x="240" y="314" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">3. EvidPort:</tspan> PDF block &amp; stdio MCP</text>
+  <text x="240" y="334" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">4. Ontology:</tspan> OBO roots &amp; labels</text>
+  <text x="240" y="354" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">5. Gene/Var:</tspan> HGNC · RefSeq HGVS</text>
+  <text x="240" y="374" fill="#212427" font-size="13" font-weight="400"><tspan font-weight="700">6. Table/Ref:</tspan> ULP &amp; ClinVar/VBO</text>
+  <text x="240" y="395" fill="#03522D" font-size="13" font-weight="700">7. Gold Loop: --reference-standard</text>
+  <rect x="238" y="414" width="234" height="40" rx="6" fill="#D7FDEA" stroke="#29BA74"/>
   <text x="355" y="431" text-anchor="middle" fill="#03522D" font-size="13" font-weight="700">BEV014-019 · BEV023-025</text>
-  <text x="355" y="448" text-anchor="middle" fill="#575757" font-size="13" font-weight="400">Emits exact replacement IDs</text>
+  <text x="355" y="448" text-anchor="middle" fill="#197A56" font-size="13" font-weight="600">Exact IDs + precedent memory</text>
 
   <path d="M482 331H497" fill="none" stroke="#197A56" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M492 327L498 331L492 335" fill="none" stroke="#197A56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -123,28 +124,60 @@
   <text x="821" y="448" text-anchor="middle" fill="#575757" font-size="13" font-weight="400">profiles/*.yaml · engine.py</text>
 
   <!-- Routing connectors between Row 2 and Row 3 -->
-  <path d="M845 464V494" fill="none" stroke="#03522D" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M841 488L845 494L849 488" fill="none" stroke="#03522D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- L4 -> L5 -->
+  <path d="M845 464V496" fill="none" stroke="#03522D" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M841 490L845 496L849 490" fill="none" stroke="#03522D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M760 464V480H355V494" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M351 488L355 494L359 488" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- L4 -> Anti-Gaming Feedback Loop (clean bridge gap across x=470 back-loop trunk) -->
+  <path d="M760 464V482H479" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M461 482H260V496" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 490L260 496L264 490" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M119 498V468" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-dasharray="5 3" stroke-linecap="round"/>
+  <!-- Anti-Gaming Feedback Loop -> L1 -->
+  <path d="M119 500V468" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-dasharray="5 3" stroke-linecap="round"/>
   <path d="M115 474L119 468L123 474" fill="none" stroke="#29BA74" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Row 3: Anti-Gaming Feedback Loop & Layer 5 -->
-  <rect x="28" y="498" width="434" height="130" rx="8" fill="#F7FAF8" stroke="#29BA74" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="44" y="523" fill="#03522D" font-size="14.5" font-weight="700">Anti-Gaming Feedback Loop (feedback.py)</text>
-  <text x="44" y="547" fill="#212427" font-size="13" font-weight="400">- Fixable defects (ID/label/quote) return exact fix to LLM</text>
-  <text x="44" y="569" fill="#212427" font-size="13" font-weight="400">- Judgment &amp; policy flags go to humans (never hidden)</text>
-  <text x="44" y="591" fill="#197A56" font-size="13" font-weight="700">- feedback.carry locks verified evidence across revisions</text>
-  <text x="44" y="613" fill="#575757" font-size="13" font-weight="600">Impact: 198/714 first errors cut to 0/663 admitted</text>
+  <!-- Row 3: Anti-Gaming Feedback Loop & Layer 5 (with central x=446..494 corridor for L5->L2 trunk) -->
+  <rect x="28" y="500" width="418" height="126" rx="8" fill="#F7FAF8" stroke="#29BA74" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="42" y="524" fill="#03522D" font-size="14" font-weight="700">Anti-Gaming Feedback Loop (feedback.py)</text>
+  <text x="42" y="547" fill="#212427" font-size="13" font-weight="400">- Fixable defects (ID/label/quote) return exact fix to LLM</text>
+  <text x="42" y="568" fill="#212427" font-size="13" font-weight="400">- Judgment &amp; policy flags go to humans (never hidden)</text>
+  <text x="42" y="589" fill="#197A56" font-size="13" font-weight="700">- feedback.carry locks verified evidence across revisions</text>
+  <text x="42" y="610" fill="#575757" font-size="13" font-weight="600">Impact: 198/714 first errors cut to 0/663 admitted</text>
 
   <!-- Layer 5: Living Reference & Gold Standard -->
-  <rect x="480" y="498" width="450" height="130" rx="8" fill="#D7FDEA" stroke="#03522D" stroke-width="1.5"/>
-  <text x="496" y="523" fill="#03522D" font-size="14.5" font-weight="700">L5 · Living Reference &amp; Gold Standard (reference.py)</text>
-  <text x="496" y="547" fill="#212427" font-size="13" font-weight="400">- Tier 1 source_verified: auto-promote + BEV019 auto-revoke</text>
-  <text x="496" y="569" fill="#212427" font-size="13" font-weight="400">- Tier 2 human_gold: RUBRIC.md + offline blinded HTML app</text>
-  <text x="496" y="591" fill="#212427" font-size="13" font-weight="400">- Inter-rater alpha / kappa + Clopper-Pearson error bound</text>
-  <text x="496" y="613" fill="#03522D" font-size="13" font-weight="700">Strict boundary: source_verified is never human_gold</text>
+  <rect x="494" y="500" width="436" height="126" rx="8" fill="#D7FDEA" stroke="#03522D" stroke-width="1.5"/>
+  <text x="508" y="524" fill="#03522D" font-size="14" font-weight="700">L5 · Living Reference &amp; Gold Standard (reference.py)</text>
+  <text x="508" y="547" fill="#212427" font-size="13" font-weight="400">- Tier 1 source_verified: auto-promote + BEV019 auto-revoke</text>
+  <text x="508" y="568" fill="#212427" font-size="13" font-weight="400">- Tier 2 human_gold: RUBRIC.md + offline blinded HTML app</text>
+  <text x="508" y="589" fill="#212427" font-size="13" font-weight="400">- Inter-rater alpha / kappa + Clopper-Pearson error bound</text>
+  <text x="508" y="610" fill="#03522D" font-size="13" font-weight="700">Freeze seals reference_standard.json + manifest.json</text>
+
+  <!-- L5 -> Row 4 Back-Loop connector and Row 4 -> L2 Gold-Standard Back-Loop upward arrow -->
+  <path d="M712 626V649" fill="none" stroke="#03522D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M707 643L712 650L717 643" fill="none" stroke="#03522D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M470 652V468" fill="none" stroke="#03522D" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M464.5 475L470 467L475.5 475" fill="none" stroke="#03522D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="450" y="539" width="40" height="48" rx="6" fill="#03522D"/>
+  <text x="470" y="553.5" text-anchor="middle" fill="#A8F0B8" font-size="13" font-weight="700">L2</text>
+  <path d="M470 568V558" fill="none" stroke="#A8F0B8" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M466 562L470 557.5L474 562" fill="none" stroke="#A8F0B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="470" y="581.5" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">L5</text>
+
+  <!-- Row 4: Safety Invariant Card (left) & Self-Improving Gold-Standard Back-Loop Banner (right) -->
+  <rect x="28" y="652" width="182" height="78" rx="8" fill="#03522D"/>
+  <text x="40" y="674" fill="#A8F0B8" font-size="13" font-weight="700">SAFETY INVARIANT</text>
+  <text x="40" y="696" fill="#FFFFFF" font-size="13.5" font-weight="700">Precedent only:</text>
+  <text x="40" y="716" fill="#D7FDEA" font-size="13" font-weight="600">0 L1-L4 byte bypasses</text>
+
+  <rect x="228" y="652" width="702" height="78" rx="8" fill="#D7FDEA" stroke="#03522D" stroke-width="1.8"/>
+  <rect x="242" y="663" width="154" height="22" rx="4" fill="#03522D"/>
+  <text x="264" y="678.5" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">L5</text>
+  <path d="M280 674.5H297" fill="none" stroke="#A8F0B8" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M292 671L298 674.5L292 678" fill="none" stroke="#A8F0B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="346" y="678.5" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">L2 LOOP</text>
+  <text x="406" y="679" fill="#03522D" font-size="14" font-weight="700">Gold-Standard Back-Loop (--reference-standard &amp; reference calibrate)</text>
+  <text x="242" y="701" fill="#212427" font-size="13" font-weight="600">Catches repeat human_gold rejections, polarity conflicts (BEV025) &amp; revoked sources (BEV019)</text>
+  <text x="242" y="720" fill="#197A56" font-size="13" font-weight="700">bioevidence reference calibrate: Clopper-Pearson bounds, policy advice &amp; regression_cases.jsonl</text>
 </svg>

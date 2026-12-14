@@ -5,7 +5,9 @@ __version__ = "0.9.0"
 from .draft import build_record, draft_json_schema, load_draft  # noqa: E402
 from .engine import validate_record  # noqa: E402
 from .reference import (  # noqa: E402
+    ReferenceStandardGrounder,
     build_reference_standard,
+    calibrate_reference_standard,
     freeze_reference_standard,
     import_blinded_annotations,
     init_gold_packet,
@@ -14,8 +16,10 @@ from .reference import (  # noqa: E402
 
 __all__ = [
     "__version__",
+    "ReferenceStandardGrounder",
     "build_record",
     "build_reference_standard",
+    "calibrate_reference_standard",
     "draft_json_schema",
     "freeze_reference_standard",
     "import_blinded_annotations",

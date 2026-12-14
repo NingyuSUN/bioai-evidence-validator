@@ -41,6 +41,9 @@ def _add_validation_flags(target: argparse.ArgumentParser) -> None:
     target.add_argument("--genes", type=Path, help="A pinned HGNC complete set (TSV); check human gene symbols")
     target.add_argument("--assembly-report", type=Path, action="append", default=[],
                         help="A pinned NCBI assembly report; check HGVS variants and genome builds (repeatable)")
+    target.add_argument("--reference-standard", type=Path, action="append", default=[],
+                        help="Frozen reference_standard.json release (dir or file) or reference_standard.jsonl ledger "
+                             "for deterministic back-loop precedent checks (repeatable)")
 
 
 def parser() -> argparse.ArgumentParser:
@@ -200,6 +203,39 @@ def parser() -> argparse.ArgumentParser:
     ref_freeze.add_argument("--audit-confidence", type=float, default=0.95)
     ref_freeze.add_argument("--file", type=Path, action="append", default=[], help="Extra file to hash (repeatable)")
     ref_freeze.add_argument("--overwrite", action="store_true")
+
+    ref_calibrate = ref_steps.add_parser(
+        "calibrate",
+        help="Calibrate predictions or live records against frozen human_gold and export sealed regression cases",
+    )
+    ref_calibrate.add_argument(
+        "reference",
+        nargs="?",
+        type=Path,
+        default=None,
+        help="Frozen reference_standard.json file or release directory containing human_gold entries",
+    )
+    cal_source = ref_calibrate.add_mutually_exclusive_group(required=True)
+    cal_source.add_argument("--predictions", type=Path, help="Predictions CSV to calibrate against human_gold")
+    cal_source.add_argument(
+        "--records",
+        type=Path,
+        nargs="+",
+        action="extend",
+        help="Candidate record/draft file(s) or directory(ies) to live-evaluate against --profile and grounders",
+    )
+    ref_calibrate.add_argument("--output-dir", type=Path, required=True)
+    ref_calibrate.add_argument("--confidence", type=float, default=0.95)
+    ref_calibrate.add_argument("--method", help="Method name to select when --predictions holds multiple methods")
+    ref_calibrate.add_argument(
+        "--split",
+        choices=["all", "calibration", "development", "test"],
+        default="all",
+        help="Evaluate all human_gold units (default) or restrict to one split",
+    )
+    ref_calibrate.add_argument("--calibrated-at", help="Optional ISO 8601 timestamp for reproducible reports")
+    ref_calibrate.add_argument("--overwrite", action="store_true")
+    _add_validation_flags(ref_calibrate)
     return result
 
 
@@ -274,6 +310,8 @@ def _construct_grounders(args) -> tuple[list[Any], Any]:
         grounders.append(GeneGrounder(Genes.from_hgnc(args.genes.read_bytes(), args.genes.name)))
     if args.assembly_report:
         grounders.append(VariantGrounder(Assemblies.from_reports(path.read_bytes() for path in args.assembly_report)))
+    for ref_path in getattr(args, "reference_standard", None) or []:
+        grounders.append(reference_module.ReferenceStandardGrounder(ref_path))
     return grounders, library_grounder
 
 
@@ -335,10 +373,54 @@ def _reference(args) -> int:
         )
         return 0
 
+    if step == "calibrate":
+        target_ref = args.reference
+        if target_ref is None:
+            if args.predictions is not None and len(args.reference_standard) == 1:
+                target_ref = args.reference_standard[0]
+            else:
+                raise ValueError(
+                    "Supply the frozen reference_standard.json path or release directory to calibrate against"
+                )
+        selected_profile = profile_path(args.profile)
+        cal_protected: list[Path] = [target_ref, args.schema, selected_profile, default_schema_path()]
+        if args.predictions is not None:
+            cal_protected.append(args.predictions)
+        if args.records:
+            cal_protected.extend(args.records)
+        cal_protected.extend(args.reference_standard or [])
+        _protect_output_dir(args.output_dir, cal_protected, args.evidence_library)
+        cal_grounders, _ = _construct_grounders(args) if args.records else ([], None)
+        report = rf.calibrate_reference_standard(
+            target_ref,
+            output_dir=args.output_dir,
+            predictions_path=args.predictions,
+            records=args.records,
+            profile=args.profile,
+            schema_path=args.schema,
+            grounders=cal_grounders,
+            semantic_support=args.semantic_support,
+            method=args.method,
+            split=args.split,
+            confidence=args.confidence,
+            calibrated_at=args.calibrated_at,
+            overwrite=args.overwrite,
+        )
+        ov = report["overall"]
+        print(
+            f"Calibrated against {ov['n_gold']} human_gold unit(s) in {args.output_dir}: "
+            f"tp={ov['tp']}, fp={ov['fp']}, tn={ov['tn']}, fn={ov['fn']}, "
+            f"regression_cases={report['regression_cases_count']}"
+        )
+        return 0
+
     selected_profile = profile_path(args.profile)
     protected = [args.schema, selected_profile, default_schema_path()]
     if args.input is not None:
         protected.append(args.input)
+    for ref_p in args.reference_standard or []:
+        if step != "promote" or (ref_p.is_dir() and (ref_p / "reference_standard.json").exists()) or ref_p.suffix.lower() == ".json":
+            protected.append(ref_p)
     _protect_output_dir(args.output_dir, protected, args.evidence_library)
     grounders, _ = _construct_grounders(args)
 
@@ -452,7 +534,7 @@ def _run(args) -> int:
         return 0
 
     selected_profile = profile_path(args.profile)
-    protected = [args.input, args.schema, selected_profile, default_schema_path()]
+    protected = [args.input, args.schema, selected_profile, default_schema_path(), *(args.reference_standard or [])]
     if args.accept_independent_reading and not args.evidence_library:
         raise ValueError("--accept-independent-reading requires --evidence-library")
     if args.output and args.output.resolve() in {p.resolve() for p in protected}:

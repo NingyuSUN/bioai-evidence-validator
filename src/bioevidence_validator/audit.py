@@ -60,6 +60,9 @@ def upper_bound(errors: int, n: int, confidence: float = 0.95) -> float | None:
     return math.ceil(high * 1e6) / 1e6  # rounded up, never below the exact bound
 
 
+clopper_pearson_upper = upper_bound
+
+
 def sample_size(target: float, confidence: float = 0.95, errors: int = 0) -> int:
     """The smallest audit that bounds the error rate below `target` if it finds at most `errors` errors."""
     if not 0 < target < 1:

@@ -1,6 +1,6 @@
 # System Architecture & How It Works
 
-**LinkML is only Layer 1 (the typed record contract).** What actually catches biomedical LLM hallucinations is a **5-layer deterministic verification pipeline** that separates one-time online source pinning from 100% offline byte-level recomputation, combines six domain grounders with a conservative semantic guard, enforces per-use YAML admission policies with an anti-gaming feedback loop, and promotes verified claims into a living two-tier reference & gold-standard layer.
+**LinkML is only Layer 1 (the typed record contract).** What actually catches biomedical LLM hallucinations is a **5-layer deterministic verification pipeline** that separates one-time online source pinning from 100% offline byte-level recomputation, combines offline source and reference-standard grounders with a conservative semantic guard, enforces per-use YAML admission policies with an anti-gaming feedback loop, and closes a **Self-Improving Gold-Standard Back-Loop (`L5 -> L2`)** so human adjudications and source revocations harden future validation runs without ever weakening base byte checks.
 
 ![BioAI Evidence Validator 5-Layer System Architecture](assets/readme/system-architecture.svg)
 
@@ -24,11 +24,13 @@ flowchart LR
     PIN["Online Pinning (once)<br/>Europe PMC · Crossref · NCBI · OBO · HGNC"] --> SS["SnapshotStore & EvidPort<br/>Content-Addressed SHA-256 Bytes"]
     SS --> L2
     L1 -->|"SCHEMA / INTEGRITY fail -> Reject"| OUT1["Exit 1 · Rejected"]
-    L1 -->|"Valid structure"| L2["L2 · Six Offline Grounders<br/>Bytes · Literature · EvidPort<br/>Ontology · Gene/Var · Table/Ref"]
+    L1 -->|"Valid structure"| L2["L2 · Offline Grounders<br/>Bytes · Literature · EvidPort<br/>Ontology · Gene/Var · Table/Ref<br/>+ ReferenceStandardGrounder"]
     L2 --> L3["L3 · Semantic Support Guard<br/>Polarity · Causal · Hedging<br/>Taxa · Decimal Stat Bounds"]
     L3 --> L4["L4 · Per-Use Policy Gate<br/>Declarative YAML Profiles<br/>(research_summary vs catalog)"]
     L4 -->|"Exit 0 · Admitted"| L5A["L5 Tier 1 · source_verified<br/>Living Ledger + BEV019 Auto-Revoke"]
     L4 -->|"Exit 2 · Review Required<br/>(BEV004/08/25/27)"| L5B["L5 Tier 2 · human_gold<br/>Blinded HTML App + RUBRIC.md<br/>α/κ + Clopper-Pearson Bound"]
+    L5A -->|"freeze + --reference-standard<br/>(precedent only, 0 byte bypass)"| L2
+    L5B -->|"freeze / reference calibrate<br/>(BEV025/019 + regression_cases.jsonl)"| L2
     L4 -->|"Exit 1 · Fixable Grounder Defect<br/>(BEV016/17/23/24)"| FB["Anti-Gaming Feedback Loop<br/>Exact Replacement ID + feedback.carry"]
     FB -->|"Revised Record"| L1
 ```
@@ -43,9 +45,9 @@ flowchart LR
 - **LinkML-to-JSON-Schema compilation:** Compiles the packaged LinkML schema (`bioevidence_core.yaml`, plus any domain extension) into Draft 2020-12 JSON Schema (`JsonSchemaGenerator(..., mergeimports=True)`). Every claim carries typed `subject`, `predicate`, `object`, explicit `scope` (e.g. `NCBITaxon:9606`, `GRCh38`), `source_artifacts` with frozen SHA-256, `evidence_items` with inspectable locators, directional `evidence_lines` (`supports` / `contradicts`), `adjudications`, and `requested_uses`.
 - **Fail-fast integrity checks (`SCHEMA`, `RECORD_INTEGRITY`):** Rejects duplicate JSON keys, nonfinite numbers, nesting deeper than 100 levels, duplicate IDs, dangling or unused evidence references, unsupported uses, or profile mismatches before any grounder runs.
 
-### Layer 2 — Six Offline Content-Addressed Grounders (`grounding.py`, `literature.py`, `evidence_library.py`, `identifiers.py`, `tables.py`, `crosscheck.py`, `definitions.py`)
+### Layer 2 — Offline Content-Addressed & Precedent Grounders (`grounding.py`, `literature.py`, `evidence_library.py`, `identifiers.py`, `tables.py`, `crosscheck.py`, `reference.py`, `definitions.py`)
 
-Grounders run strictly offline against pinned bytes and emit structured `Finding` objects (`rule_id`, `severity`, `message`, `field_path`, `blocking_uses`) plus the set of `verified_items`:
+Grounders run strictly offline against pinned bytes (plus fail-closed, manifest-sealed reference standards when `--reference-standard` is configured) and emit structured `Finding` objects (`rule_id`, `severity`, `message`, `field_path`, `blocking_uses`) plus the set of `verified_items`:
 
 | Grounder | Module | What It Recomputes Offline | Rule Codes | Actionable Correction Returned |
 | --- | --- | --- | --- | --- |
@@ -55,6 +57,7 @@ Grounders run strictly offline against pinned bytes and emit structured `Finding
 | **Ontology** | `identifiers.py` | Validates terms against pinned OBO releases (CL, DOID, MONDO, HPO, UBERON) with cycle-safe ancestor traversal against `roots`, obsolete-term detection, and exact label/synonym matching. | `BEV016`, `BEV017`, `BEV023`, `BEV024` | Names the exact replacement ID or the real term matching the label |
 | **Genes & Variants** | `identifiers.py` | Checks human gene symbols/HGNC IDs against pinned HGNC sets (previous symbols, aliases, casing) and RefSeq HGVS coordinates against pinned NCBI assembly reports (`GRCh37`/`GRCh38` bounds & build consistency). | `BEV015`–`BEV017`, `BEV023`, `BEV024` | Returns approved HGNC symbol or valid assembly build |
 | **Tables, Cross-Check & Definitions** | `tables.py`, `crosscheck.py`, `definitions.py` | Recomputes cited TSV/CSV cells using `decimal.Decimal` half-ULP tolerance; cross-checks claims against pinned reference resources (ClinVar, VBO); optional experimental ontology marker definitions. | `BEV017`, `BEV025`, `BEV026` | Reports exact mismatched cell value or conflicting reference entry |
+| **Gold-Standard Precedent (`--reference-standard`)** | `reference.py` (`ReferenceStandardGrounder`) | Verifies required sibling `manifest.json` / `ledger_manifest.json` SHA-256 seals fail-closed (integrity against corruption/partial edits; Python `allow_unsealed=True` only for explicit test opt-in) and checks incoming claims against frozen `human_gold` rejections/overturns (`BEV025`), symmetric opposing-predicate contradictions (`BEV025`), and `revoked` source URIs/citations/hashes (`BEV019` retraction or `BEV025` drift). Precedent-only (`is_precedent_only=True`): emits zero `verified_items` and **never** bypasses base grounders. | `BEV019`, `BEV025` | Routes directly to human review (`feedback.JUDGMENT`) or rejects retracted sources |
 
 ### Layer 3 — Conservative Semantic Support Guard (`semantic.py`, `semantic_support.py`)
 
@@ -81,6 +84,10 @@ Rather than hardcoding one static gold-standard script per dataset, Layer 5 prov
 - **Tier 1 (`source_verified`):** `build` and `promote` idempotently append only fully admitted, grounder-verified records into a living provenance ledger (`source_verified.jsonl`), routing flagged or conflicting records to `review_queue.jsonl`. When an upstream paper retracts (`BEV019`) or source bytes drift (`BEV014`/`BEV002`), `promote` automatically marks affected entries `status="revoked"` while preserving full audit history.
 - **Tier 2 (`human_gold`):** `init-gold` generates a zero-leakage blinded review kit tailored to the project's profile—splitting `development`/`test` without group leakage, stratifying quarantined items alongside `source_verified` controls under opaque `CASE-001` codes (`assert_packet_blinded`), and rendering a tailored `RUBRIC.md` plus a zero-CDN, single-file offline browser review app (`review_app.html`).
 - **Statistical audit & unified freeze:** `import-annotations` unblinds and validates reviewer CSVs via `review.py`; `freeze` publishes a SHA-256-sealed release keeping `human_gold` (with Krippendorff's $\alpha$ / Cohen's $\kappa$) strictly separate from `source_verified`, paired with `audit-sample` / `audit-score` for exact **Clopper–Pearson upper error bounds** on auto-admitted records.
+- **Self-Improving Gold-Standard Back-Loop (`L5 -> L2`) & Calibration (`--reference-standard`, `bioevidence reference calibrate`):**
+  - **Runtime precedent enforcement (`--reference-standard <path>`, repeatable):** Feeds one or more frozen release directories (`reference_standard.json` + required `manifest.json`) or ledgers (`reference_standard.jsonl` + required `ledger_manifest.json`) back into Layer 2 via `ReferenceStandardGrounder`, verifying `manifest_sha256` and file digests fail-closed on load (unkeyed SHA-256 integrity check, not cryptographic signing). Repeat subtle hallucinations rejected in `human_gold` and opposing-predicate claims emit `BEV025` (placed in `feedback.JUDGMENT` so models cannot game them away), while citations to `revoked` entries emit `BEV019` (retraction) or `BEV025` (hash drift/overturn).
+  - **Closed-loop calibration (`bioevidence reference calibrate`):** Evaluates `--predictions <csv>` or live `--records <path...>` against frozen `human_gold`, computing per-use `tp`, `fp`, `tn`, `fn`, Youden's $J$, `false_admit_rate`, exact Clopper–Pearson upper bounds, rule-hit breakdowns, and actionable profile/grounder hardening recommendations (`calibration_report.json`, `calibration_report.md`), while sealing every false admit or overturned case into `regression_cases.jsonl`.
+  - **Strict safety invariant:** Precedent is strictly one-way tightening (`is_precedent_only = True`). Matching an admitted `human_gold` or `source_verified` entry **never** grants `verified_items`, **never** satisfies `BEV020`, and **never** bypasses or weakens Layer 1–4 byte, quote, ontology, HGVS, semantic, or policy checks.
 
 ---
 
@@ -103,7 +110,7 @@ Rather than hardcoding one static gold-standard script per dataset, Layer 5 prov
 | `semantic.py` | L3 | Lightweight semantic cue checks (`BEV022`: negation, hedging, non-human taxa) |
 | `semantic_support.py` | L3 | Conservative single-assertion semantic support grammar (`BEV027`) + `SemanticEvaluator` protocol |
 | `feedback.py` | L4 | Asymmetric error routing (`EXPERT` vs fixable), `feedback.carry`, and `feedback.revise` loop |
-| `reference.py` | L5 | Project-agnostic two-tier reference standard (`build`, `promote`, `init-gold`, `import-annotations`, `freeze`) |
+| `reference.py` | L2 & L5 | Two-tier reference standard (`build`, `promote`, `init-gold`, `import-annotations`, `freeze`), `ReferenceStandardGrounder` (`--reference-standard`), and `calibrate_reference_standard` (`calibrate`) |
 | `reference_ui.py` | L5 | Dynamic per-profile `RUBRIC.md` and zero-CDN offline blinded `review_app.html` generator |
 | `review.py` & `audit.py` | L5 | Annotation validation, Krippendorff's $\alpha$ / Cohen's $\kappa$, adjudication sheets, Clopper–Pearson bounds |
 | `cli.py` | All | Unified `bioevidence` CLI (`build`, `ground`, `validate`, `review`, `reference`, `profiles`, `mcp`) |

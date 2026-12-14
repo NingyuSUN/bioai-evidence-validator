@@ -46,7 +46,7 @@ evidence items), and duplicate source/item/line/adjudication IDs cannot be admit
 | BEV022 | Semantic cue: a quote supporting a positive claim is negated, hedged (optional), or only about animals or cells for a human-scoped item | Review |
 | BEV023 | Grounding: a cited identifier is obsolete, withdrawn, or not its current name (a previous gene symbol or alias) | Reject |
 | BEV024 | Grounding: a cited identifier is malformed, or of the wrong kind for its place (e.g. not a cell type) | Reject |
-| BEV025 | Cross-check: a pinned reference resource contradicts the claim or its supporting evidence | Review |
+| BEV025 | Cross-check: a pinned reference resource or frozen `--reference-standard` (`human_gold` rejection/overturn, opposing-predicate conflict, or non-retraction revocation) contradicts the claim or its supporting evidence | Review |
 | BEV026 | Definition check: measurements contradict a marker the ontology defines the claimed term to have or lack | Review |
 | BEV027 | Opt-in semantic support: a supporting quote needs review for grounding, uncertainty or disagreement | Review |
 
@@ -183,6 +183,32 @@ bioevidence validate record.json --ontology cl-basic.obo --term-root cell_type=C
 `TableGrounder` and `ReferenceGrounder` need their configuration (evidence types, keys, relation) and are
 used from Python.
 
+- `ReferenceStandardGrounder` (`reference`, CLI `--reference-standard <path>`, repeatable) closes the
+  gold-standard back-loop from frozen or ledger `bioevidence reference` outputs back into Layer 2:
+  - accepts a frozen release directory (`reference_standard.json` + required `manifest.json`), a
+    `reference_standard.json` file (with required sibling `manifest.json`), or a `reference_standard.jsonl`
+    ledger (file or directory + required sibling `ledger_manifest.json`); both canonical `manifest_sha256`
+    seals and target `files[name]` SHA-256 digests are verified fail-closed on load (`ValueError` if missing,
+    blank, or mismatched; CLI `--reference-standard` is always fail-closed, while Python callers may opt into
+    unsealed test fixtures only via `allow_unsealed=True`). Unkeyed SHA-256 seals guarantee integrity against
+    accidental corruption or partial edits, not cryptographic authenticity against an actor rewriting both
+    the data file and its manifest;
+  - **human-gold rejection / overturn memory (`BEV025`, review):** flags records matching a `human_gold`
+    entry with `admission_label == "rejected"` or `mapping_label == "incorrect"` (by canonical
+    `record_sha256` for a requested use, canonical `(subject.id, predicate, object.id)` with compatible
+    scope, or normalized `(source_uri_or_sha256, extracted_text)`), citing `entry_id`, verdict and
+    rationale. Because `BEV025` is in `feedback.JUDGMENT`, the finding goes straight to a person and is
+    never fed back to the proposer to game around;
+  - **polarity contradiction (`BEV025`, review):** flags records whose `(subject.id, object.id)` carries an
+    opposing predicate (`OPPOSING_PREDICATE_PAIRS` + `not_`/`does_not_` symmetry) against an admitted
+    `human_gold` or active `source_verified` entry;
+  - **revoked source memory (`BEV019` reject for retraction; `BEV025` review for hash drift/overturn):**
+    flags records citing a canonical source identifier (`pmid:`, `pmcid:`, `doi:`,
+    `evidence:cv_<64hex>#...`) or `sha256` whose reference entry has `status == "revoked"`;
+  - **strict safety invariant (`is_precedent_only = True`):** precedent never emits `verified_items`,
+    never satisfies `BEV020`, and never bypasses or weakens Layer 1–4 schema, byte (`BEV014`), quote
+    (`BEV017`), ontology/gene/HGVS, semantic (`BEV022`/`BEV027`), or profile policy checks.
+
 ### Ontology definitions as checks
 
 Many Cell Ontology terms are defined by marker proteins. A CD8-positive, alpha-beta T cell `has plasma membrane
@@ -302,8 +328,14 @@ It fails on rejected or unreadable files, and on review-required files unless
 `fail-on: rejected` is set.
 
 `review` implements the [gold-standard protocol](GOLD_STANDARD.md) on its CSV formats and is
-separate from validation: reference labels evaluate decisions and never become admission
-rules. `check` rejects blank fields, unknown columns or labels, malformed hashes, times and
+separate from validation: reference labels evaluate decisions and never weaken admission
+rules. When explicitly supplied via `--reference-standard <path>`, frozen `human_gold` rejections,
+polarity conflicts and `revoked` sources tighten Layer 2 precedent checks (`BEV025` / `BEV019`)
+without ever relaxing base verification, while `bioevidence reference calibrate` (`calibrate_reference_standard`)
+scores `--predictions` or live `--records` against `human_gold` to emit per-use precision/recall/Youden's $J$,
+exact Clopper–Pearson upper error bounds, profile/grounder hardening recommendations
+(`calibration_report.json`, `calibration_report.md`), and sealed `regression_cases.jsonl`
+([reference layer guide](REFERENCE_STANDARD.md)). `check` rejects blank fields, unknown columns or labels, malformed hashes, times and
 JSON, duplicate annotation IDs, a reviewer labelling a case-use twice, and reviewers of one
 case-use bound to different records, profiles, groups or splits. `agreement` reports
 Krippendorff's nominal α (bootstrap 95% interval, fixed seed) and, for two reviewers, Cohen's κ.

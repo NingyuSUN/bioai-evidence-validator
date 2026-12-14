@@ -73,7 +73,7 @@
       },
       "frozen_revoked_excluded": 1,
       "clopper_pearson_95_upper_bound": 0.776394,
-      "manifest_sha256": "3dc1d9d97a2e01aaf2cf9bb436846e47a29d38886e57fb5c2966ac3012e04753"
+      "manifest_sha256": "00a1a99c05ad267d7a66bd6e6049d48e8c50ad3377ac59bf98d60a77b45a201b"
     },
     {
       "domain": "Clinical Variant Triage",
@@ -116,7 +116,7 @@
         "human_gold": 18,
         "source_verified": 12
       },
-      "manifest_sha256": "25623ac108e2119b22eec38555152f7dc711159e2d76c579f13e7b7e98002614"
+      "manifest_sha256": "79a500724fac543b570b4d0e319038fa85cacafe966b3b03aa99bb9c61eb8128"
     },
     {
       "domain": "ClinGen Gene-Disease Validity",
@@ -153,13 +153,89 @@
         "human_gold": 12,
         "source_verified": 15
       },
-      "manifest_sha256": "eb28b42a081ca260a00bb8f4a098c7c29281f0e90f71544b9dd5b232c8043ed2"
+      "manifest_sha256": "3e7c6416c4f7466bf575a20d92220c76bf1234dfbfcc06c4c91a062976c86fbc"
     }
   ],
+  "backloop_flywheel": {
+    "round2_probes": {
+      "subtle_hallucination_repeat": {
+        "without_reference_standard": "admitted",
+        "with_reference_standard": "review_required",
+        "triggered_rules": [
+          "BEV025"
+        ]
+      },
+      "polarity_contradiction": {
+        "without_reference_standard": "admitted",
+        "with_reference_standard": "review_required",
+        "triggered_rules": [
+          "BEV025"
+        ]
+      },
+      "revoked_source_memory": {
+        "without_reference_standard": "admitted",
+        "with_reference_standard": "rejected",
+        "triggered_rules": [
+          "BEV019"
+        ]
+      }
+    },
+    "calibration_before_backloop": {
+      "overall": {
+        "n_gold": 5,
+        "tp": 2,
+        "fp": 1,
+        "tn": 0,
+        "fn": 2,
+        "precision": 0.666667,
+        "recall": 0.5,
+        "specificity": 0.0,
+        "youden_j": -0.5,
+        "false_admit_rate": 1.0,
+        "admitted_error_rate": 0.333333,
+        "clopper_pearson_upper": 0.86465,
+        "admitted_error_clopper_pearson_upper": 0.86465,
+        "false_admit_clopper_pearson_upper": 1.0
+      },
+      "recommendation_targets": [
+        "--reference-standard",
+        "verified_evidence_types",
+        "--semantic-support",
+        "require_human_acceptance"
+      ],
+      "regression_cases_count": 1
+    },
+    "calibration_after_backloop": {
+      "overall": {
+        "n_gold": 5,
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "specificity": 1.0,
+        "youden_j": 0.25,
+        "false_admit_rate": 0.0,
+        "admitted_error_rate": 0.0,
+        "clopper_pearson_upper": 0.95,
+        "admitted_error_clopper_pearson_upper": 0.95,
+        "false_admit_clopper_pearson_upper": 0.95
+      },
+      "recommendation_targets": [
+        "require_human_acceptance"
+      ],
+      "regression_cases_count": 1
+    }
+  },
   "totals": {
     "domains_verified": 3,
     "active_source_verified": 29,
     "resolved_human_gold": 35,
-    "revocations_triggered": 1
+    "revocations_triggered": 1,
+    "round2_backloop_interceptions": 3,
+    "false_admits_before_backloop": 1,
+    "false_admits_after_backloop": 0,
+    "sealed_regression_cases": 1
   }
 }

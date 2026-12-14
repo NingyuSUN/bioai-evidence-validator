@@ -27,6 +27,7 @@ from typing import Any
 
 from bioevidence_validator import cli
 from bioevidence_validator import review as review_module
+from bioevidence_validator.draft import build_record, load_draft
 from bioevidence_validator.literature import EUROPE_PMC, _search_url, ground_record
 from bioevidence_validator.reference import BLINDED_EXPORT_COLUMNS, assert_packet_blinded
 
@@ -86,7 +87,7 @@ def _epmc_hit(pmid: str, pmcid: str, title: str, *, retracted: bool = False) -> 
     return json.dumps(payload).encode("utf-8")
 
 
-def _run_cli(argv: list[str]) -> str:
+def _run_cli_with_code(argv: list[str], *, allowed_codes: set[int]) -> tuple[int, str]:
     buf = io.StringIO()
     err = io.StringIO()
     try:
@@ -94,9 +95,14 @@ def _run_cli(argv: list[str]) -> str:
             code = cli.main(argv)
     except SystemExit as exc:
         raise RuntimeError(f"CLI {argv} exited with {exc.code}: {err.getvalue().strip()}") from exc
-    if code != 0:
+    if code not in allowed_codes:
         raise RuntimeError(f"CLI {argv} exited with {code}: {err.getvalue().strip() or buf.getvalue().strip()}")
-    return buf.getvalue()
+    return code, buf.getvalue()
+
+
+def _run_cli(argv: list[str]) -> str:
+    _, out = _run_cli_with_code(argv, allowed_codes={0})
+    return out
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -135,10 +141,10 @@ def _simulate_two_blinded_reviewers_and_adjudicate(
         ev_types = {ev.get("evidence_type") for ev in evidence_items}
         refs_json = json.dumps([ev["id"] for ev in evidence_items[:2]] or [case["sources"][0]["id"]])
 
-        base_map = "uncertain" if has_contradiction else "correct"
+        base_map = "incorrect" if has_contradiction else "correct"
         for use in case["requested_uses"]:
             if has_contradiction:
-                adm_a = "review_required"
+                adm_a = "rejected"
             elif use in {"knowledge_base", "curated_catalog"}:
                 adm_a = "admitted" if (has_quotes or "evidence_assessment" in ev_types) else "review_required"
             elif use == "expert_reference":
@@ -639,6 +645,199 @@ def _run_domain_3_clingen_validity(work_dir: Path) -> dict[str, Any]:
     }
 
 
+def _run_backloop_flywheel(work_dir: Path) -> dict[str, Any]:
+    """Demonstrate the Round-2 closed Gold-Standard Back-Loop and calibration guard."""
+    flywheel_dir = work_dir / "backloop_flywheel"
+    flywheel_dir.mkdir(parents=True, exist_ok=True)
+
+    d1_dir = work_dir / "domain1_literature"
+    d1_snap_v1 = d1_dir / "snapshots_v1"
+    d1_frozen = d1_dir / "frozen"
+    d1_candidates = _read_jsonl(d1_dir / "inputs" / "all_candidates.jsonl")
+    by_id = {r["record_id"]: r for r in d1_candidates}
+
+    d3_dir = work_dir / "domain3_gene_disease_validity"
+    d3_snap = d3_dir / "snapshots"
+    d3_frozen = d3_dir / "frozen"
+    d3_profile = REPO_ROOT / "community" / "profiles" / "gene-disease-validity" / "profile.yaml"
+    d3_definitive_draft = REPO_ROOT / "community" / "profiles" / "gene-disease-validity" / "cases" / "definitive.yaml"
+
+    # 1. Repeat subtle hallucination: drops contradicting paragraph #p2 from ABCA4 corneal claim,
+    #    keeping only verbatim paragraph #p1 ("...without anterior corneal abnormalities.").
+    abca4_orig = by_id["bioev:lit-abca4-corneal-conflict"]
+    subtle_repeat = {
+        **abca4_orig,
+        "record_id": "bioev:lit-round2-abca4-corneal-repeat",
+        "statement": {
+            **abca4_orig["statement"],
+            "evidence_lines": [abca4_orig["statement"]["evidence_lines"][0]],
+        },
+        "evidence_items": [abca4_orig["evidence_items"][0]],
+    }
+    subtle_path = flywheel_dir / "round2_subtle_repeat.json"
+    subtle_path.write_text(json.dumps(subtle_repeat, indent=2) + "\n", encoding="utf-8")
+
+    code_base_1, out_base_1 = _run_cli_with_code(
+        ["validate", str(subtle_path), "--profile", "literature-claim", "--snapshot-dir", str(d1_snap_v1)],
+        allowed_codes={0},
+    )
+    rep_base_1 = json.loads(out_base_1)
+    assert code_base_1 == 0 and rep_base_1["overall_status"] == "admitted"
+
+    code_bl_1, out_bl_1 = _run_cli_with_code(
+        [
+            "validate", str(subtle_path),
+            "--profile", "literature-claim",
+            "--snapshot-dir", str(d1_snap_v1),
+            "--reference-standard", str(d1_frozen),
+            "--reference-standard", str(d3_frozen),
+        ],
+        allowed_codes={2},
+    )
+    rep_bl_1 = json.loads(out_bl_1)
+    assert code_bl_1 == 2 and rep_bl_1["overall_status"] == "review_required"
+    assert "BEV025" in {f["rule_id"] for f in rep_bl_1["findings"]}
+
+    # 2. Polarity contradiction: flips SYN:SYNLD1 gene-disease validity from `definitive` to `refuted`.
+    definitive_rec = build_record(load_draft(d3_definitive_draft), base_dir=d3_definitive_draft.parent)
+    polarity_flip = {
+        **definitive_rec,
+        "record_id": "SYN:round2-validity-polarity-flip",
+        "statement": {
+            **definitive_rec["statement"],
+            "predicate": "refuted",
+        },
+        "adjudications": [],
+        "requested_uses": ["research_summary"],
+    }
+    polarity_path = flywheel_dir / "round2_polarity_flip.json"
+    polarity_path.write_text(json.dumps(polarity_flip, indent=2) + "\n", encoding="utf-8")
+
+    code_base_2, out_base_2 = _run_cli_with_code(
+        ["validate", str(polarity_path), "--profile", str(d3_profile), "--snapshot-dir", str(d3_snap)],
+        allowed_codes={0},
+    )
+    rep_base_2 = json.loads(out_base_2)
+    assert code_base_2 == 0 and rep_base_2["overall_status"] == "admitted"
+
+    code_bl_2, out_bl_2 = _run_cli_with_code(
+        [
+            "validate", str(polarity_path),
+            "--profile", str(d3_profile),
+            "--snapshot-dir", str(d3_snap),
+            "--reference-standard", str(d1_frozen),
+            "--reference-standard", str(d3_frozen),
+        ],
+        allowed_codes={2},
+    )
+    rep_bl_2 = json.loads(out_bl_2)
+    assert code_bl_2 == 2 and rep_bl_2["overall_status"] == "review_required"
+    assert "BEV025" in {f["rule_id"] for f in rep_bl_2["findings"]}
+
+    # 3. Revoked source memory: new KCNQ4 follow-up record citing retracted pmid:1002 against unrefreshed snap_v1.
+    kcnq4_orig = by_id["bioev:lit-kcnq4-hearing"]
+    revoked_cite = {
+        **kcnq4_orig,
+        "record_id": "bioev:lit-round2-kcnq4-followup",
+        "statement": {
+            **kcnq4_orig["statement"],
+            "predicate": "contributes_to",
+        },
+    }
+    revoked_path = flywheel_dir / "round2_revoked_source.json"
+    revoked_path.write_text(json.dumps(revoked_cite, indent=2) + "\n", encoding="utf-8")
+
+    code_base_3, out_base_3 = _run_cli_with_code(
+        ["validate", str(revoked_path), "--profile", "literature-claim", "--snapshot-dir", str(d1_snap_v1)],
+        allowed_codes={0},
+    )
+    rep_base_3 = json.loads(out_base_3)
+    assert code_base_3 == 0 and rep_base_3["overall_status"] == "admitted"
+
+    code_bl_3, out_bl_3 = _run_cli_with_code(
+        [
+            "validate", str(revoked_path),
+            "--profile", "literature-claim",
+            "--snapshot-dir", str(d1_snap_v1),
+            "--reference-standard", str(d1_frozen),
+        ],
+        allowed_codes={1},
+    )
+    rep_bl_3 = json.loads(out_bl_3)
+    assert code_bl_3 == 1 and rep_bl_3["overall_status"] == "rejected"
+    assert "BEV019" in {f["rule_id"] for f in rep_bl_3["findings"]}
+
+    # 4. Closed-loop calibration & regression benchmark export (`bioevidence reference calibrate`):
+    #    Evaluate candidate batch where the ABCA4 corneal case lacks its explicit contradicting line
+    #    before vs. after enabling `--reference-standard`.
+    subtle_same_case = {**subtle_repeat, "record_id": "bioev:lit-abca4-corneal-conflict"}
+    cal_candidates = [
+        subtle_same_case if r["record_id"] == "bioev:lit-abca4-corneal-conflict" else r
+        for r in d1_candidates
+    ]
+    cal_records_path = flywheel_dir / "round2_calibration_candidates.jsonl"
+    _write_jsonl(cal_records_path, cal_candidates)
+
+    cal_before_dir = flywheel_dir / "calibration_before_backloop"
+    _run_cli([
+        "reference", "calibrate", str(d1_frozen),
+        "--records", str(cal_records_path),
+        "--profile", "literature-claim",
+        "--snapshot-dir", str(d1_snap_v1),
+        "--calibrated-at", FROZEN_AT,
+        "--output-dir", str(cal_before_dir),
+    ])
+    cal_before = json.loads((cal_before_dir / "calibration_report.json").read_text(encoding="utf-8"))
+    reg_before = _read_jsonl(cal_before_dir / "regression_cases.jsonl")
+    assert (cal_before_dir / "calibration_report.md").is_file()
+    assert cal_before["overall"]["fp"] == 1
+    assert len(reg_before) == 1
+
+    cal_after_dir = flywheel_dir / "calibration_after_backloop"
+    _run_cli([
+        "reference", "calibrate", str(d1_frozen),
+        "--records", str(cal_records_path),
+        "--profile", "literature-claim",
+        "--snapshot-dir", str(d1_snap_v1),
+        "--reference-standard", str(d1_frozen),
+        "--calibrated-at", FROZEN_AT,
+        "--output-dir", str(cal_after_dir),
+    ])
+    cal_after = json.loads((cal_after_dir / "calibration_report.json").read_text(encoding="utf-8"))
+    assert cal_after["overall"]["fp"] == 0
+    assert cal_after["overall"]["false_admit_rate"] == 0.0
+
+    return {
+        "round2_probes": {
+            "subtle_hallucination_repeat": {
+                "without_reference_standard": rep_base_1["overall_status"],
+                "with_reference_standard": rep_bl_1["overall_status"],
+                "triggered_rules": sorted({f["rule_id"] for f in rep_bl_1["findings"]}),
+            },
+            "polarity_contradiction": {
+                "without_reference_standard": rep_base_2["overall_status"],
+                "with_reference_standard": rep_bl_2["overall_status"],
+                "triggered_rules": sorted({f["rule_id"] for f in rep_bl_2["findings"]}),
+            },
+            "revoked_source_memory": {
+                "without_reference_standard": rep_base_3["overall_status"],
+                "with_reference_standard": rep_bl_3["overall_status"],
+                "triggered_rules": sorted({f["rule_id"] for f in rep_bl_3["findings"]}),
+            },
+        },
+        "calibration_before_backloop": {
+            "overall": cal_before["overall"],
+            "recommendation_targets": [r["target"] for r in cal_before["recommendations"]],
+            "regression_cases_count": cal_before["regression_cases_count"],
+        },
+        "calibration_after_backloop": {
+            "overall": cal_after["overall"],
+            "recommendation_targets": [r["target"] for r in cal_after["recommendations"]],
+            "regression_cases_count": cal_after["regression_cases_count"],
+        },
+    }
+
+
 def run_all_demos(
     *,
     work_dir: Path | None = None,
@@ -654,11 +853,13 @@ def run_all_demos(
         lit_summary, lit_html_path = _run_domain_1_literature(effective_work)
         clinvar_summary = _run_domain_2_clinvar(effective_work)
         validity_summary = _run_domain_3_clingen_validity(effective_work)
+        backloop_summary = _run_backloop_flywheel(effective_work)
 
         summary_payload: dict[str, Any] = {
             "contract_version": 1,
             "offline_only": True,
             "domains": [lit_summary, clinvar_summary, validity_summary],
+            "backloop_flywheel": backloop_summary,
             "totals": {
                 "domains_verified": 3,
                 "active_source_verified": (
@@ -672,6 +873,10 @@ def run_all_demos(
                     + validity_summary["frozen_tier_counts"]["human_gold"]
                 ),
                 "revocations_triggered": len(lit_summary["revoked_case_ids"]),
+                "round2_backloop_interceptions": 3,
+                "false_admits_before_backloop": backloop_summary["calibration_before_backloop"]["overall"]["fp"],
+                "false_admits_after_backloop": backloop_summary["calibration_after_backloop"]["overall"]["fp"],
+                "sealed_regression_cases": backloop_summary["calibration_before_backloop"]["regression_cases_count"],
             },
         }
 
