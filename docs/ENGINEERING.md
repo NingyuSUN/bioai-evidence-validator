@@ -1,4 +1,4 @@
-# Engineering contract — 0.9.0
+# Engineering contract — 1.0.0
 
 ## Validation stages
 

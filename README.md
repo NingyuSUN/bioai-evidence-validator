@@ -1,12 +1,12 @@
 <h1 align="center">
-  <img src="docs/assets/readme/hero-banner.svg" width="100%" alt="BioAI Evidence Validator v0.9.0. Deterministic gate catches 100% of flawed AI bio claims: 198 of 714 first claims had an identifier, name or quotation error, and 0 of 663 admitted claims had one after feedback. 12 of 12 fabricated quotations caught. BioCuration-Bench v2 J = 0.987 across 300 real papers with 0% leak.">
+  <img src="https://raw.githubusercontent.com/NingyuSUN/bioai-evidence-validator/main/docs/assets/readme/hero-banner.svg" width="100%" alt="BioAI Evidence Validator v1.0.0. Deterministic gate catches 100% of flawed AI bio claims: 198 of 714 first claims had an identifier, name or quotation error, and 0 of 663 admitted claims had one after feedback. 12 of 12 fabricated quotations caught. BioCuration-Bench v2 J = 0.987 across 300 real papers with 0% leak.">
 </h1>
 
 <p align="center">
-  <a href="https://pypi.org/project/bioai-evidence-validator/0.9.0/"><img src="https://img.shields.io/badge/PyPI-v0.9.0-197A56?style=flat-square&amp;labelColor=212427" alt="PyPI v0.9.0"></a>
+  <a href="https://pypi.org/project/bioai-evidence-validator/1.0.0/"><img src="https://img.shields.io/badge/PyPI-v1.0.0-197A56?style=flat-square&amp;labelColor=212427" alt="PyPI v1.0.0"></a>
   <a href="https://github.com/NingyuSUN/bioai-evidence-validator/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/NingyuSUN/bioai-evidence-validator/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=03522D" alt="CI on main"></a>
   <a href="https://ningyusun.github.io/bioai-evidence-validator/"><img src="https://img.shields.io/badge/docs-leaderboards-03522D?style=flat-square&amp;labelColor=212427" alt="Docs and leaderboards"></a>
-  <a href="https://github.com/NingyuSUN/bioai-evidence-validator/blob/v0.9.0/pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%2B-197A56?style=flat-square&amp;labelColor=212427" alt="Python 3.11+"></a>
+  <a href="https://github.com/NingyuSUN/bioai-evidence-validator/blob/v1.0.0/pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%2B-197A56?style=flat-square&amp;labelColor=212427" alt="Python 3.11+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-03522D?style=flat-square&amp;labelColor=212427" alt="Apache-2.0 license"></a>
 </p>
 
@@ -34,7 +34,7 @@
 
 ```sh
 pip install bioai-evidence-validator
-curl -fsSLO https://raw.githubusercontent.com/NingyuSUN/bioai-evidence-validator/v0.9.0/examples/literature_claim/llm_only.json
+curl -fsSLO https://raw.githubusercontent.com/NingyuSUN/bioai-evidence-validator/v1.0.0/examples/literature_claim/llm_only.json
 bioevidence validate llm_only.json --profile literature-claim
 # -> "overall_status": "review_required", "reason_codes": ["BEV008"]  (exit code 2; 0=admit, 1=reject, 3=config)
 ```
@@ -51,7 +51,7 @@ print(report["overall_status"], report["use_decisions"][0]["reason_codes"])  # r
 ```
 
 ```yaml
-- uses: NingyuSUN/bioai-evidence-validator@v0.9.0
+- uses: NingyuSUN/bioai-evidence-validator@v1.0.0
   with: { files: "records/**/*.yaml", format: draft, profile: literature-claim, fail-on: review }
 ```
 
@@ -62,7 +62,7 @@ print(report["overall_status"], report["use_decisions"][0]["reason_codes"])  # r
 **LinkML is only Layer 1 (the typed record contract).** A **5-layer deterministic verification pipeline** separates one-time online source pinning (`bioevidence ground` / `EvidPort`) from 100% offline byte-level recomputation (`$0` local CPU, `0.48 ms/item`):
 
 <p align="center">
-  <img src="docs/assets/readme/system-architecture.svg" width="100%" alt="BioAI Evidence Validator 5-layer architecture and Gold-Standard Back-Loop: online source pinning into a content-addressed SHA-256 SnapshotStore feeds Layer 1 LinkML contract and integrity, Layer 2 offline source and reference-standard grounders, Layer 3 conservative semantic support, Layer 4 declarative per-use policy with an anti-gaming feedback loop, and Layer 5 a living source_verified and blinded human_gold reference layer feeding precedent back into Layer 2 via --reference-standard and bioevidence reference calibrate without ever weakening base byte verification.">
+  <img src="https://raw.githubusercontent.com/NingyuSUN/bioai-evidence-validator/main/docs/assets/readme/system-architecture.svg" width="100%" alt="BioAI Evidence Validator 5-layer architecture and Gold-Standard Back-Loop: online source pinning into a content-addressed SHA-256 SnapshotStore feeds Layer 1 LinkML contract and integrity, Layer 2 offline source and reference-standard grounders, Layer 3 conservative semantic support, Layer 4 declarative per-use policy with an anti-gaming feedback loop, and Layer 5 a living source_verified and blinded human_gold reference layer feeding precedent back into Layer 2 via --reference-standard and bioevidence reference calibrate without ever weakening base byte verification.">
 </p>
 
 | Layer | Core Modules | Deterministic Guarantee | Rule Codes / CLI |
@@ -86,7 +86,7 @@ print(report["overall_status"], report["use_decisions"][0]["reason_codes"])  # r
 ## Real-Data Benchmarks & Integrated Showcases
 
 <p align="center">
-  <img src="docs/assets/readme/showcases-impact.svg" width="100%" alt="Real-data multi-vendor benchmarks across 4,800 blind frontier LLM calls: BioCuration-Bench v2 reaches J = 0.987 (100% recall, 0.0% leakage) on 300 sealed PMC items; Hallucination Atlas flags 9.8% (177 of 1,800) wild claims across 100 PMC papers with 100% of quote defects caught at $0 CPU; ACMG-Triage v2 lifts P/LP vs B/LB macro-F1 from 51.4% to 69.1% and cuts critical reversals by 84.6% across 200 ClinVar variants.">
+  <img src="https://raw.githubusercontent.com/NingyuSUN/bioai-evidence-validator/main/docs/assets/readme/showcases-impact.svg" width="100%" alt="Real-data multi-vendor benchmarks across 4,800 blind frontier LLM calls: BioCuration-Bench v2 reaches J = 0.987 (100% recall, 0.0% leakage) on 300 sealed PMC items; Hallucination Atlas flags 9.8% (177 of 1,800) wild claims across 100 PMC papers with 100% of quote defects caught at $0 CPU; ACMG-Triage v2 lifts P/LP vs B/LB macro-F1 from 51.4% to 69.1% and cuts critical reversals by 84.6% across 200 ClinVar variants.">
 </p>
 
 | Benchmark / Showcase | Scale & Verification Result |

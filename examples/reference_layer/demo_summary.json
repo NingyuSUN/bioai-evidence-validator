@@ -73,7 +73,7 @@
       },
       "frozen_revoked_excluded": 1,
       "clopper_pearson_95_upper_bound": 0.776394,
-      "manifest_sha256": "00a1a99c05ad267d7a66bd6e6049d48e8c50ad3377ac59bf98d60a77b45a201b"
+      "manifest_sha256": "91d0f9857a237a74e724cec9ee35be60a6b303a5f75e980847108b76b907d026"
     },
     {
       "domain": "Clinical Variant Triage",
@@ -116,7 +116,7 @@
         "human_gold": 18,
         "source_verified": 12
       },
-      "manifest_sha256": "79a500724fac543b570b4d0e319038fa85cacafe966b3b03aa99bb9c61eb8128"
+      "manifest_sha256": "18e2c18522076961e5d3e61f58b681fc6358e4b6df0fb95965aa07613a519946"
     },
     {
       "domain": "ClinGen Gene-Disease Validity",
@@ -153,7 +153,7 @@
         "human_gold": 12,
         "source_verified": 15
       },
-      "manifest_sha256": "3e7c6416c4f7466bf575a20d92220c76bf1234dfbfcc06c4c91a062976c86fbc"
+      "manifest_sha256": "dcc4a09e5345bd657ea0ed30331fdd96ab9d35161a7094275ba07e9a4ab72fbb"
     }
   ],
   "backloop_flywheel": {

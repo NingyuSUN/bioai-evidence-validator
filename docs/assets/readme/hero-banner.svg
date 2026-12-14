@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="bh-title bh-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, 'DejaVu Sans', Helvetica Neue, Arial, sans-serif">
   <title id="bh-title">BioAI Evidence Validator: deterministic gate catching flawed AI biomedical claims</title>
-  <desc id="bh-desc">BioAI Evidence Validator v0.9.0 on PyPI under Apache-2.0 with 5 validation layers, 27 rule codes, and 6 offline grounders. Five-step pipeline: AI Record, Rules and Schema, 6 Grounders, BEV027 Semantic, and Per-Use Gate, returning fixable findings to the proposer. Headline results: 28% raw AI error rate (198 of 714 first claims), 0% flawed claims admitted after feedback (0 of 663), 100% fabricated quotes caught (12 of 12 EvidPort controls), and BioCuration-Bench v2 J = 0.987 across 300 real papers with 0% leak.</desc>
+  <desc id="bh-desc">BioAI Evidence Validator v1.0.0 on PyPI under Apache-2.0 with 5 validation layers, 27 rule codes, and 7 offline grounders. Five-step pipeline: AI Record, Rules and Schema, 7 Grounders, BEV027 Semantic, and Per-Use Gate, returning fixable findings to the proposer. Headline results: 28% raw AI error rate (198 of 714 first claims), 0% flawed claims admitted after feedback (0 of 663), 100% fabricated quotes caught (12 of 12 EvidPort controls), and BioCuration-Bench v2 J = 0.987 across 300 real papers with 0% leak.</desc>
   <defs>
     <clipPath id="bh-clip"><rect x="1" y="1" width="958" height="458" rx="12"/></clipPath>
   </defs>
@@ -15,13 +15,13 @@
   <text x="24" y="56" font-size="27" font-weight="700" fill="#FFFFFF">BioAI Evidence
     <tspan x="24" y="88">Validator</tspan>
   </text>
-  <text x="24" y="118" font-size="14" font-weight="600" fill="#A8F0B8">PyPI · v0.9.0 · Python 3.11+</text>
+  <text x="24" y="118" font-size="14" font-weight="600" fill="#A8F0B8">PyPI · v1.0.0 · Python 3.11+</text>
   <path d="M24 142H226 M24 198H226 M24 254H226 M24 310H226" fill="none" stroke="#197A56" stroke-width="1"/>
   <text x="24" y="176" font-size="16" font-weight="700" fill="#FFFFFF">5</text>
   <text x="74" y="176" font-size="15.5" font-weight="400" fill="#FFFFFF">validation layers</text>
   <text x="24" y="232" font-size="16" font-weight="700" fill="#FFFFFF">27</text>
   <text x="74" y="232" font-size="15.5" font-weight="400" fill="#FFFFFF">rule codes</text>
-  <text x="24" y="288" font-size="16" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="24" y="288" font-size="16" font-weight="700" fill="#FFFFFF">7</text>
   <text x="74" y="288" font-size="15.5" font-weight="400" fill="#FFFFFF">offline grounders</text>
   <text x="24" y="344" font-size="16" font-weight="700" fill="#FFFFFF">Apache-2.0</text>
   <text x="126" y="344" font-size="15" font-weight="400" fill="#A8F0B8">license</text>
@@ -63,7 +63,7 @@
 
   <text x="326" y="238" font-size="14" font-weight="600" fill="#212427" text-anchor="middle">AI Record</text>
   <text x="452" y="238" font-size="14" font-weight="600" fill="#212427" text-anchor="middle">Rules &amp; Schema</text>
-  <text x="578" y="238" font-size="14" font-weight="600" fill="#212427" text-anchor="middle">6 Grounders</text>
+  <text x="578" y="238" font-size="14" font-weight="600" fill="#212427" text-anchor="middle">7 Grounders</text>
   <text x="704" y="238" font-size="14" font-weight="600" fill="#212427" text-anchor="middle">BEV027 Semantic</text>
   <text x="830" y="238" font-size="14" font-weight="600" fill="#212427" text-anchor="middle">Per-Use Gate</text>
 

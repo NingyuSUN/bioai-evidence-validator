@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+## 1.0.0 — Real-paper benchmarks, project-agnostic reference layer, and deterministic gold-standard back-loop
+
+### Gold-Standard Back-Loop & Two-Tier Reference Layer (Layer 5 -> Layer 2)
+- Add the project-agnostic **two-tier Reference & Blinded Gold-Standard Layer** (`bioevidence reference build | promote | init-gold | import-annotations | freeze`, `reference_ui.py`), combining a living Tier 1 `source_verified` ledger (with automatic `BEV019` retraction/hash-drift revocation) and a blinded Tier 2 `human_gold` offline HTML review packet (inter-rater Krippendorff's alpha / Cohen's kappa and reproducible 3-domain demo in `examples/reference_layer/`).
+- Wire the deterministic **Gold-Standard Back-Loop (`L5 -> L2`)**:
+  - Add fail-closed `ReferenceStandardGrounder` (`is_precedent_only=True`) and repeatable `--reference-standard <path>` across `bioevidence validate` and `bioevidence reference` subcommands, intercepting repeated human-gold rejections/overturns (`BEV025`, routed straight to humans via `feedback.JUDGMENT`), polarity contradictions (`BEV025`), and revoked/retracted sources (`BEV019` / `BEV025`) without ever weakening Layer 1–4 byte, quote, identifier, or policy checks.
+  - Seal `ledger_manifest.json` with canonical `manifest_sha256` and require verified sibling manifests fail-closed on CLI load.
+  - Add `bioevidence reference calibrate` to evaluate records or predictions against frozen `human_gold`, emit `calibration_report.json` / `calibration_report.md` with exact Clopper–Pearson upper error bounds and hardening advice, and seal replayable `regression_cases.jsonl`.
+
+### Real-Paper Multi-Vendor Benchmarks (4,800 Blind Frontier LLM Calls)
+- Add **BioCuration-Bench v2** (`evaluation/biocuration_bench_v2/`): 300 SHA-256-sealed real-paper items (105 Open Access PMC XMLs, 1,800 blind 3-vendor calls across OpenAI, Anthropic, and Google); `full_trust_stack + gemini_4_neon_low` reaches **Youden's J = 0.987** (`100%` recall, `0.0%` hallucination leakage, `$1.29/1k`) while short-circuiting **36.3%** (`109/300`) of LLM calls at `$0` local CPU vs `J = 0.500–0.907` (`1.9%` retraction recall) for naked LLMs.
+- Add **ACMG-Triage v2** (`examples/acmg_triage_v2/`): 200 real GRCh38 ClinVar alleles across 19 genes (1,200 blind 3-vendor calls); `EvidPort + BEV027 + Tavtigian` lifts binary `P/LP vs B/LB` macro-F1 from **51.4% to 69.1%**, cuts critical clinical reversals by **84.6%** (**2.7% to 0.4%**; **0.0%** at `2/3` vendor consensus), halves Brier (**0.170 to 0.082**), and cuts admitted unverified citations from **40.9% to 0.0%**.
+- Add the **Biomedical LLM Hallucination Atlas** (`evaluation/hallucination_atlas/`): 100 Open Access PMC papers (1,800 wild 3-vendor claims) surfacing **9.8%** (`177/1,800`) provenance/semantic defects with `100%` of quote defects caught at `$0` local CPU by `EvidPort + BEV027`.
+- Add 3-vendor frontier LLM evaluations to BioCuration-Bench v1 and ACMG/AMP v1 with text-only fairness alignment.
+
+### Core Hardening, Cross-Platform Reliability & Architecture Docs
+- Handle scientific notation cleanly in `TableGrounder` numeric comparisons (#52); harden quote decimal boundaries while preserving JATS superscript citations, harden SHA-256 casing, cyclic OBO graphs, audit inputs, and cross-platform Windows UTF-8 / resource-handle hygiene across Python 3.11–3.14.
+- Add the 5-layer system architecture walkthrough and 960px BCG-green visual diagrams (`README.md`, `docs/ARCHITECTURE.md`, `docs/REFERENCE_STANDARD.md`, `docs/LIMITATIONS.md`).
+
 ## 0.9.0 — Semantic support, ClinGen profile, BioCuration-Bench and ACMG triage
 
 - Add the integrated **BioCuration-Bench** evaluation harness (`evaluation/biocuration_bench/`),
